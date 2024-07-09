@@ -1,0 +1,17 @@
+# Application definition
+
+INSTALLED_APPS = [
+    "app",
+    "a12n",
+    "users",
+    "rest_framework",
+    "django_filters",
+    "drf_spectacular",
+    "axes",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+]
