@@ -15,7 +15,6 @@ CI = env("CI", cast=bool, default=False)
 include(
     "conf/api.py",
     "conf/auth.py",
-    "conf/boilerplate.py",
     "conf/db.py",
     "conf/healthchecks.py",
     "conf/http.py",
