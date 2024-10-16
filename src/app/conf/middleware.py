@@ -8,5 +8,4 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "app.middleware.real_ip.real_ip_middleware",
-    "axes.middleware.AxesMiddleware",
 ]
