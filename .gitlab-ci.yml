@@ -42,4 +42,4 @@ test-within-ci-image:
     - make test_coverage
     - make security_check
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
