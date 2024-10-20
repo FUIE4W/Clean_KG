@@ -5,6 +5,13 @@
   become: yes
   gather_facts: False
   tasks:
+  - name: Ensure directories exist
+    file:
+      path: "{{ item }}"
+      state: directory
+    with_items:
+      - /data/pgbouncer
+      - /opt/clean
   - name: Copy pgbouncer.ini
     template:
       src: ./templates/pgbouncer/pgbouncer.ini.j2
@@ -22,7 +29,7 @@
   - name: Copy docker compose file
     template:
       src: ./templates/docker/docker-compose.yml.j2
-      dest: /data/docker/docker-compose.yml
+      dest: /opt/clean/docker-compose.yml
       owner: root
       group: root
       mode: 0644

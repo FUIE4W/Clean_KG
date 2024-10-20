@@ -64,6 +64,8 @@ deploy-dev:
   stage: deploy
   environment: dev
   image: python:3.13
+  variables:
+    ANSIBLE_HOST_KEY_CHECKING: "False"
   before_script:
     - pip install ansible-core
     - mkdir -p .ssh
@@ -93,6 +95,8 @@ deploy-prod:
   stage: deploy
   environment: prod
   image: python:3.13
+  variables:
+    ANSIBLE_HOST_KEY_CHECKING: "False"
   before_script:
     - pip install ansible-core
     - mkdir -p .ssh
