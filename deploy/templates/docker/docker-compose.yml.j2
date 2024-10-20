@@ -17,7 +17,7 @@ x-shared-environment: &shared-environment
   DJANGO_SETTINGS_MODULE: "app.settings"
 
   # Secret key
-  SECRET_KEY: "$SECRET_KEY"
+  SECRET_KEY: "{{ lookup('ansible.builtin.env', 'SECRET_KEY') }}"
 
   # TLS
   USE_TLS: "0"
@@ -34,15 +34,15 @@ x-shared-environment: &shared-environment
   # db
   POSTGRES_HOST: "pgbouncer"
   POSTGRES_PORT: "5432"
-  POSTGRES_DB: "$POSTGRES_DB"
-  POSTGRES_USER: "$POSTGRES_USER"
-  POSTGRES_PASSWORD: "$POSTGRES_PASSWORD"
+  POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+  POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
+  POSTGRES_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
 
   # Email
-  EMAIL_HOST: "$EMAIL_HOST"
-  EMAIL_HOST_USER: "$EMAIL_HOST_USER"
-  EMAIL_HOST_PASSWORD: "$EMAIL_HOST_PASSWORD"
-  EMAIL_PORT: "$EMAIL_PORT"
+  EMAIL_HOST: "{{ lookup('ansible.builtin.env', 'EMAIL_HOST') }}"
+  EMAIL_HOST_USER: "{{ lookup('ansible.builtin.env', 'EMAIL_HOST_USER') }}"
+  EMAIL_HOST_PASSWORD: "{{ lookup('ansible.builtin.env', 'EMAIL_HOST_PASSWORD') }}"
+  EMAIL_PORT: "{{ lookup('ansible.builtin.env', 'EMAIL_PORT') }}"
   DEFAULT_FROM_EMAIL: "set-me"
 
   # redis
@@ -59,8 +59,8 @@ x-shared-environment: &shared-environment
   # Celery
   CELERY_RESULT_BACKEND: "redis://redis:6379/2"
   CELERY_BROKER_URL: "redis://redis:6379/3"
-  CELERY_FLOWER_USER: "$CELERY_FLOWER_USER"
-  CELERY_FLOWER_PASSWORD: "$CELERY_FLOWER_PASSWORD"
+  CELERY_FLOWER_USER: "{{ lookup('ansible.builtin.env', 'CELERY_FLOWER_USER') }}"
+  CELERY_FLOWER_PASSWORD: "{{ lookup('ansible.builtin.env', 'CELERY_FLOWER_PASSWORD') }}"
   CELERY_BEAT_LOG_LEVEL: "INFO"
   CELERY_LOG_LEVEL: "INFO"
   CELERY_CONCURENCY: "16"
@@ -87,8 +87,6 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - /data/redis:/data
-    ports:
-      - 6379:6379
 
   postgres:
     <<: *base-image
@@ -97,12 +95,10 @@ services:
     container_name: postgres
     volumes:
       - /data/postgres:/var/lib/postgresql/data
-    ports:
-      - 5432:5432
     environment:
-      POSTGRES_DB: "db_name"
-      POSTGRES_USER: "db_user"
-      POSTGRES_PASSWORD: "db_password"
+      POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+      POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
+      POSTGRES_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
 
   pgbouncer:
     <<: *base-image
@@ -115,18 +111,15 @@ services:
     environment:
       POSTGRESQL_HOST: "postgres"
       POSTGRESQL_PORT: "5432"
-      POSTGRESQL_DB: "db_name"
-      POSTGRESQL_USER: "db_user"
-      POSTGRESQL_PASSWORD: "db_password"
+      POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+      POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
+      POSTGRES_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
 
   app: &app
     <<: *base-image
     hostname: app
     container_name: app
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
-      target: api
+    image: "{{ lookup('ansible.builtin.env', 'CI_REGISTRY_IMAGE') }}:{{ lookup('ansible.builtin.env', 'CI_COMMIT_REF_SLUG') }}"
     volumes:
       - ./src:/app/src
       - /data/static:/app/static

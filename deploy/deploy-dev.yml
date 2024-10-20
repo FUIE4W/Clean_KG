@@ -1,10 +1,28 @@
 ---
-- name: Deploy
+- name: Deploy Docker Compose
   hosts:
   - dev
   become: yes
   gather_facts: False
   tasks:
-  - name: Debug
-    debug:
-      msg: "Deploying to dev"
+  - name: Copy pgbouncer.ini
+    template:
+      src: ./templates/pgbouncer/pgbouncer.ini.j2
+      dest: /data/pgbouncer/pgbouncer.ini
+      owner: root
+      group: root
+      mode: 0644
+  - name: Copy pgbouncer userlist.txt
+    template:
+      src: ./templates/pgbouncer/userlist.txt.j2
+      dest: /data/pgbouncer/userlist.txt
+      owner: root
+      group: root
+      mode: 0644
+  - name: Copy docker compose file
+    template:
+      src: ./templates/docker/docker-compose.yml.j2
+      dest: /data/docker/docker-compose.yml
+      owner: root
+      group: root
+      mode: 0644
