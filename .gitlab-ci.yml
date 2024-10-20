@@ -70,7 +70,7 @@ deploy-dev:
     - cd deploy
     - pip install ansible-core
     - mkdir -p .ssh
-    - echo "${ANSIBLE_SSH_PRIVATE_KEY:q}" > .ssh/private_key
+    - echo "${ANSIBLE_SSH_PRIVATE_KEY}" | tr -d '\r' > .ssh/private_key
     - chmod 400 .ssh/private_key
   script:
     - ansible-playbook -i hosts.yml deploy-dev.yml
@@ -103,7 +103,7 @@ deploy-prod:
     - cd deploy
     - pip install ansible-core
     - mkdir -p .ssh
-    - echo "${ANSIBLE_SSH_PRIVATE_KEY:q}" > .ssh/private_key
+    - echo "${ANSIBLE_SSH_PRIVATE_KEY}" | tr -d '\r' > .ssh/private_key
     - chmod 400 .ssh/private_key
   script:
     - ansible-playbook -i hosts.yml deploy-prod.yml
