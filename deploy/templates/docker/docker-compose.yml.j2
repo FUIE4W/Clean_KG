@@ -121,7 +121,6 @@ services:
     container_name: app
     image: "{{ lookup('ansible.builtin.env', 'CI_REGISTRY_IMAGE') }}:{{ lookup('ansible.builtin.env', 'CI_COMMIT_REF_SLUG') }}-{{ lookup('ansible.builtin.env', 'CI_COMMIT_SHA') }}"
     volumes:
-      - ./src:/app/src
       - /data/static:/app/static
       - /data/media:/app/media
     healthcheck:
