@@ -33,3 +33,9 @@
       owner: root
       group: root
       mode: 0644
+  - name: Docker login
+    shell: echo "{{ lookup('env', 'CI_REGISTRY_PASSWORD') }}"| docker login -u "{{ lookup('env', 'CI_REGISTRY_USER') }}" "{{ lookup('env', 'CI_REGISTRY') }}" --password-stdin
+  - name: Docker compose down
+    shell: cd /opt/clean && docker-compose down
+  - name: Docker compose up
+    shell: cd /opt/clean && docker-compose up -d
