@@ -1,0 +1,10 @@
+---
+- name: Deploy
+  hosts:
+  - prod
+  become: yes
+  gather_facts: False
+  tasks:
+  - name: Debug
+    debug:
+      msg: "Deploying to prod"

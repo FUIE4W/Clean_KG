@@ -62,8 +62,13 @@ deploy-dev:
   stage: deploy
   before_script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+    - pip install ansible-core
+    - mkdir -p .ssh
+    - echo "${ANSIBLE_SSH_PRIVATE_KEY:q}" > .ssh/private_key
+    - chmod 400 .ssh/private_key
   script:
-    - echo "Deploy" # TODO: Add deployment script
+    - cd deploy
+    - ansible-playbook -i hosts.yml deploy-dev.yml
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
 
@@ -85,7 +90,12 @@ deploy-prod:
   stage: deploy
   before_script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+    - pip install ansible-core
+    - mkdir -p .ssh
+    - echo "${ANSIBLE_SSH_PRIVATE_KEY:q}" > .ssh/private_key
+    - chmod 400 .ssh/private_key
   script:
-    - echo "Deploy" # TODO: Add deployment script
+    - cd deploy
+    - ansible-playbook -i hosts.yml deploy-prod.yml
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
