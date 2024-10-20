@@ -1,0 +1,45 @@
+stages:
+  - build
+  - test
+  - deploy
+
+
+################### development CI ##############################
+
+
+.dind:
+  image: docker:27.3.1
+  services:
+  - name: docker:27.3.1-dind
+    alias: docker
+
+
+build-ci-image:
+  extends: .dind
+  stage: build
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG --target dev -f docker/Dockerfile .;
+    - docker push $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      changes:
+        paths:
+          - docker/Dockerfile
+          - pyproject.toml
+          - poetry.lock
+    - when: never
+
+
+test-within-ci-image:
+  stage: test
+  image: $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
+  script:
+    - make format_check
+    - make static
+    - make test
+    - make test_coverage
+    - make security_check
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"

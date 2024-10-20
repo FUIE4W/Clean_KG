@@ -1,5 +1,5 @@
 [flake8]
-ignore = E501, E265, F811, PT001, DJ05, SIM113, SIM102, E902
+ignore = E501, W503, E203
 max-line-length = 100
 exclude = .*, __pycache__
 filename = *.py

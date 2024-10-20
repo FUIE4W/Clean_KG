@@ -1,0 +1,171 @@
+version: '3.10'
+
+
+networks:
+  default: {}
+
+
+x-shared-environment: &shared-environment
+  # Environment
+  ENV: "DEV"
+
+  # Modes
+  DEBUG: "1"
+  ALLOWED_HOSTS: "*"
+
+  # Settings
+  DJANGO_SETTINGS_MODULE: "app.settings"
+
+  # Secret key
+  SECRET_KEY: "$SECRET_KEY"
+
+  # TLS
+  USE_TLS: "0"
+
+  # Static & Media
+  STATIC_URL: "/static/"
+  STATIC_ROOT: "/app/static"
+  MEDIA_URL: "/media/"
+  MEDIA_ROOT: "/app/media"
+
+  # Timezone
+  TZ: "UTC"
+
+  # db
+  POSTGRES_HOST: "pgbouncer"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "$POSTGRES_DB"
+  POSTGRES_USER: "$POSTGRES_USER"
+  POSTGRES_PASSWORD: "$POSTGRES_PASSWORD"
+
+  # Email
+  EMAIL_HOST: "$EMAIL_HOST"
+  EMAIL_HOST_USER: "$EMAIL_HOST_USER"
+  EMAIL_HOST_PASSWORD: "$EMAIL_HOST_PASSWORD"
+  EMAIL_PORT: "$EMAIL_PORT"
+  DEFAULT_FROM_EMAIL: "set-me"
+
+  # redis
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+  # Cache
+  CACHE_DEFAULT_LOCATION: "redis://redis:6379/1"
+
+  # Gunicorn
+  GUNICORN_WORKERS: "2"
+  GUNICORN_TIMEOUT: "300"
+
+  # Celery
+  CELERY_RESULT_BACKEND: "redis://redis:6379/2"
+  CELERY_BROKER_URL: "redis://redis:6379/3"
+  CELERY_FLOWER_USER: "$CELERY_FLOWER_USER"
+  CELERY_FLOWER_PASSWORD: "$CELERY_FLOWER_PASSWORD"
+  CELERY_BEAT_LOG_LEVEL: "INFO"
+  CELERY_LOG_LEVEL: "INFO"
+  CELERY_CONCURENCY: "16"
+
+
+x-base-image: &base-image
+  restart: unless-stopped
+  environment:
+    <<: *shared-environment
+  networks:
+    default: {}
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+
+services:
+  redis:
+    <<: *base-image
+    hostname: redis
+    container_name: redis
+    image: redis:7.4.1
+    command: redis-server --appendonly yes
+    volumes:
+      - /data/redis:/data
+    ports:
+      - 6379:6379
+
+  postgres:
+    <<: *base-image
+    image: "postgres:17.0-alpine"
+    hostname: postgres
+    container_name: postgres
+    volumes:
+      - /data/postgres:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_DB: "db_name"
+      POSTGRES_USER: "db_user"
+      POSTGRES_PASSWORD: "db_password"
+
+  pgbouncer:
+    <<: *base-image
+    hostname: pgbouncer
+    container_name: pgbouncer
+    image: bitnami/pgbouncer:1.23.1
+    volumes:
+      - /data/pgbouncer/userlist.txt:/bitnami/pgbouncer/conf/userlist.txt
+      - /data/pgbouncer/pgbouncer.ini:/bitnami/pgbouncer/conf/pgbouncer.ini
+    environment:
+      POSTGRESQL_HOST: "postgres"
+      POSTGRESQL_PORT: "5432"
+      POSTGRESQL_DB: "db_name"
+      POSTGRESQL_USER: "db_user"
+      POSTGRESQL_PASSWORD: "db_password"
+
+  app: &app
+    <<: *base-image
+    hostname: app
+    container_name: app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: api
+    volumes:
+      - ./src:/app/src
+      - /data/static:/app/static
+      - /data/media:/app/media
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/healthchecks"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    ports:
+      - 8000:8000
+    depends_on:
+      - postgres
+      - redis
+      - pgbouncer
+
+  app-celery-worker:
+    <<: *app
+    hostname: app-celery-worker
+    container_name: app-celery-worker
+    environment:
+      <<: *shared-environment
+    command: start.celery.sh
+    healthcheck: {}
+    ports: []
+
+  app-celery-beat:
+    <<: *app
+    hostname: app-celery-beat
+    container_name: app-celery-beat
+    command: start.celery-beat.sh
+    healthcheck: {}
+    ports: []
+
+  app-celery-flower:
+    <<: *app
+    hostname: app-celery-flower
+    container_name: app-celery-flower
+    command: start.celery-flower.sh
+    healthcheck: {}
+    ports:
+      - 5555:5555

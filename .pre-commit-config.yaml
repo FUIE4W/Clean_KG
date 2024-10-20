@@ -1,7 +1,7 @@
 # See https://pre-commit.com for more information
 default_language_version:
   # default language version for each language used in the repository
-  python: python3.12
+  python: python3.13
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -19,15 +19,23 @@ repos:
       - id: check-docstring-first
       - id: check-json
       - id: check-yaml
-        exclude: (charts/.*|.gitlab-ci.yml)
+        exclude: (helm_chart/.*|.gitlab-ci.yml)
       - id: detect-private-key
   - repo: local
     hooks:
-      - id: lint
-        name: make lint
-        entry: make lint
+      - id: format_check
+        name: make format_check
+        entry: make format_check
         language: system
-        stages: [commit]
+        stages: [pre-commit]
+        pass_filenames: false
+  - repo: local
+    hooks:
+      - id: static
+        name: make static
+        entry: make static
+        language: system
+        stages: [pre-commit]
         pass_filenames: false
   - repo: local
     hooks:
@@ -35,7 +43,7 @@ repos:
         name: make test
         entry: make test
         language: system
-        stages: [commit]
+        stages: [pre-commit]
         pass_filenames: false
   - repo: local
     hooks:
@@ -43,5 +51,5 @@ repos:
         name: make scan
         entry: make scan
         language: system
-        stages: [commit]
+        stages: [pre-commit]
         pass_filenames: false

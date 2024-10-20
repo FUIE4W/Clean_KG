@@ -2,15 +2,19 @@
 #
 # Settings are split into multiple files using http://github.com/sobolevn/django-split-settings
 
-from app.conf.environ import env
 from split_settings.tools import include
 
+from app.conf.environ import env
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = env("SECRET_KEY")
+SECRET_KEY = env("SECRET_KEY", cast=str, default="secret-key")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env("DEBUG", cast=bool, default=False)
+TESTING = env("TESTING", cast=bool, default=False)
 CI = env("CI", cast=bool, default=False)
+
+ROOT_URLCONF = "app.urls"
 
 include(
     "conf/api.py",
@@ -29,7 +33,11 @@ include(
     "conf/timezone.py",
 )
 
-try:
-    from app.settings_local import *
-except ImportError:
-    pass
+
+if TESTING:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": ":memory:",
+        },
+    }

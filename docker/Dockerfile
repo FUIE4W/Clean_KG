@@ -1,6 +1,4 @@
-ARG PYTHON_VERSION
-
-FROM python:$PYTHON_VERSION
+FROM python:3.13 AS base
 
 ## Base setup
 ENV LANG C.UTF-8
@@ -13,9 +11,10 @@ ENV PYTHONPATH "${PYTHONPATH}:/app/src/"
 
 WORKDIR $ROOT
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends gettext \
-  && apt-get clean
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    gettext \
+    && rm -rf /var/lib/apt/lists/*
 
 # Install poetry
 RUN pip install poetry
@@ -32,7 +31,33 @@ COPY docker/commands $ROOT/commands
 RUN chmod +x $ROOT/commands/*
 ENV PATH="$ROOT/commands:$PATH"
 
-ADD src $ROOT/src
+
+FROM base AS dev
+
+## Base setup
+ENV LANG C.UTF-8
+ENV LC_ALL C.UTF-8
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONFAULTHANDLER 1
+ENV PYTHONUNBUFFERED 1
+ENV ROOT /app
+ENV PYTHONPATH "${PYTHONPATH}:/app/src/"
+
+RUN poetry install --no-root --with dev
+
+
+FROM base AS api
+
+## Base setup
+ENV LANG C.UTF-8
+ENV LC_ALL C.UTF-8
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONFAULTHANDLER 1
+ENV PYTHONUNBUFFERED 1
+ENV ROOT /app
+ENV PYTHONPATH "${PYTHONPATH}:/app/src/"
+
+COPY src $ROOT/src
 
 WORKDIR $ROOT/src
 

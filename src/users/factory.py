@@ -1,5 +1,6 @@
-from app.testing import register
 from django.contrib.auth.models import AnonymousUser
+
+from app.testing import register
 
 
 @register

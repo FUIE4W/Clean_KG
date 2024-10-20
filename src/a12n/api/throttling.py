@@ -1,5 +1,6 @@
-from app.api.throttling import ConfigurableThrottlingMixin
 from rest_framework.throttling import AnonRateThrottle
+
+from app.api.throttling import ConfigurableThrottlingMixin
 
 
 class AuthAnonRateThrottle(ConfigurableThrottlingMixin, AnonRateThrottle):

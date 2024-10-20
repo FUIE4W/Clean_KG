@@ -5,13 +5,6 @@ networks:
   default: {}
 
 
-volumes:
-  postgres-data: {}
-  redis-data: {}
-  media-data: {}
-  static-data: {}
-
-
 x-shared-environment: &shared-environment
   # Environment
   ENV: "DEV"
@@ -39,13 +32,11 @@ x-shared-environment: &shared-environment
   TZ: "UTC"
 
   # db
-  DATABASE_URL: "psql://db-user:db-pass@local-postgres:5432/db-name"
-  POSTGRES_HOST: "postgres"
+  POSTGRES_HOST: "pgbouncer"
   POSTGRES_PORT: "5432"
-  POSTGRES_DB: "db-name"
-  POSTGRES_USER: "db-user"
-  POSTGRES_PASSWORD: "db-pass"
-  POSTGRES_CONN_MAX_AGE: "1800"
+  POSTGRES_DB: "db_name"
+  POSTGRES_USER: "db_user"
+  POSTGRES_PASSWORD: "db_password"
 
   # Email
   EMAIL_HOST: "set-me"
@@ -59,15 +50,24 @@ x-shared-environment: &shared-environment
   REDIS_PORT: "6379"
 
   # Cache
-  CACHE_DEFAULT_LOCATION: "redis://local-redis:6379/1"
+  CACHE_DEFAULT_LOCATION: "redis://redis:6379/1"
 
   # Gunicorn
   GUNICORN_WORKERS: "2"
   GUNICORN_TIMEOUT: "300"
 
+  # Celery
+  CELERY_RESULT_BACKEND: "redis://redis:6379/2"
+  CELERY_BROKER_URL: "redis://redis:6379/3"
+  CELERY_FLOWER_USER: "flower"
+  CELERY_FLOWER_PASSWORD: "flower"
+  CELERY_BEAT_LOG_LEVEL: "INFO"
+  CELERY_LOG_LEVEL: "INFO"
+  CELERY_CONCURENCY: "2"
+
 
 x-base-image: &base-image
-  restart: always
+  restart: unless-stopped
   environment:
     <<: *shared-environment
   networks:
@@ -82,37 +82,108 @@ services:
   redis:
     <<: *base-image
     hostname: redis
-    image: redis:7.2.5
+    container_name: redis
+    image: redis:7.4.1
     command: redis-server --appendonly yes
     volumes:
-      - redis-data:/data
+      - .data/redis:/data
+    ports:
+      - 6379:6379
 
   postgres:
     <<: *base-image
-    image: "postgres:16.3-alpine"
+    image: "postgres:17.0-alpine"
     hostname: postgres
+    container_name: postgres
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - .data/postgres:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
     environment:
-      POSTGRES_DB: "db-name"
-      POSTGRES_USER: "db-user"
-      POSTGRES_PASSWORD: "db-pass"
+      POSTGRES_DB: "db_name"
+      POSTGRES_USER: "db_user"
+      POSTGRES_PASSWORD: "db_password"
+
+  pgbouncer:
+    <<: *base-image
+    hostname: pgbouncer
+    container_name: pgbouncer
+    image: bitnami/pgbouncer:1.23.1
+    volumes:
+      - ./docker/configs/pgbouncer/userlist.txt:/bitnami/pgbouncer/conf/userlist.txt
+      - ./docker/configs/pgbouncer/pgbouncer.ini:/bitnami/pgbouncer/conf/pgbouncer.ini
+    environment:
+      POSTGRESQL_HOST: "postgres"
+      POSTGRESQL_PORT: "5432"
+      POSTGRESQL_DB: "db_name"
+      POSTGRESQL_USER: "db_user"
+      POSTGRESQL_PASSWORD: "db_password"
 
   app: &app
     <<: *base-image
     hostname: app
+    container_name: app
     build:
       context: .
       dockerfile: docker/Dockerfile
-      args:
-        - PYTHON_VERSION=3.12
+      target: api
     volumes:
       - ./src:/app/src
-      - media-data:/app/media
-      - static-data:/app/static
-    command: start.sh
+      - .data/static:/app/static
+      - .data/media:/app/media
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/healthchecks"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     ports:
       - 8000:8000
     depends_on:
       - postgres
       - redis
+      - pgbouncer
+
+  app-celery-worker:
+    <<: *app
+    hostname: app-celery-worker
+    container_name: app-celery-worker
+    environment:
+      <<: *shared-environment
+    command: start.celery.sh
+    healthcheck: {}
+    ports: []
+
+  app-celery-beat:
+    <<: *app
+    hostname: app-celery-beat
+    container_name: app-celery-beat
+    command: start.celery-beat.sh
+    healthcheck: {}
+    ports: []
+
+  app-celery-flower:
+    <<: *app
+    hostname: app-celery-flower
+    container_name: app-celery-flower
+    command: start.celery-flower.sh
+    healthcheck: {}
+    ports:
+      - 5555:5555
+
+  dev:
+    <<: *app
+    hostname: dev
+    container_name: dev
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: dev
+    profiles:
+      - development
+    tty: true
+    stdin_open: true
+    command: /bin/bash
+    volumes:
+      - .:/app
+      - .data/static:/app/static
+      - .data/media:/app/media
