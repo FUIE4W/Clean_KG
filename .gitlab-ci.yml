@@ -54,8 +54,8 @@ build-dev:
   before_script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG --target api -f docker/Dockerfile .;
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHA --target api -f docker/Dockerfile .;
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHA
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
 
@@ -76,6 +76,8 @@ deploy-dev:
     - ansible-playbook -i hosts.yml deploy-dev.yml
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
+      when: manual
+  manual_confirmation: 'Are you sure you want to deploy?'
 
 
 build-prod:
@@ -85,8 +87,8 @@ build-prod:
   before_script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG --target api -f docker/Dockerfile .;
-    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHA --target api -f docker/Dockerfile .;
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG-$CI_COMMIT_SHA
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -107,3 +109,5 @@ deploy-prod:
     - ansible-playbook -i hosts.yml deploy-prod.yml
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  manual_confirmation: 'Are you sure you want to deploy?'
