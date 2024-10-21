@@ -6,7 +6,13 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from users.api.serializers import UserSerializer, UserPhoneSerializer, ResetActivateSerializer, ActivationSerializer
+from users.api.serializers import (
+    UserSerializer,
+    UserPhoneSerializer,
+    ResetActivateSerializer,
+    ActivationSerializer,
+    LoginSerializer
+)
 from users.models import User
 
 
@@ -38,7 +44,7 @@ class UserRegistrationView(GenericAPIView):
         return Response({'detail': _("Код выслан на phone")})
 
 
-class ResetActivateView(GenericAPIView):
+class ResetOtpView(GenericAPIView):
     serializer_class = ResetActivateSerializer
 
     def post(self, request, *args, **kwargs):
@@ -47,7 +53,7 @@ class ResetActivateView(GenericAPIView):
         return Response({'detail': _("Код выслан на phone")})
 
 
-class ActivationView(GenericAPIView):
+class ActivationOtpView(GenericAPIView):
     serializer_class = ActivationSerializer
 
     def post(self, request, *args, **kwargs):
@@ -56,3 +62,12 @@ class ActivationView(GenericAPIView):
         user = serializer.save()
         refresh = RefreshToken.for_user(user)
         return Response(data={'refresh': str(refresh), 'access': str(refresh.access_token)}, status=status.HTTP_200_OK)
+
+
+class LoginView(GenericAPIView):
+    serializer_class = LoginSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer_class()(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response({'detail': _("Код выслан на phone")})
