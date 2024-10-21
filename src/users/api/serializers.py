@@ -77,3 +77,16 @@ class ActivationSerializer(serializers.Serializer):
         user.is_active = True
         user.save()
         return user
+
+
+class LoginSerializer(serializers.Serializer):
+    phone = serializers.CharField()
+
+    def validate_phone(self, phone):
+        phone = phone.lower()
+        try:
+            user = User.objects.get(phone=phone, is_active=True)
+        except User.DoesNotExist:
+            raise serializers.ValidationError(_('Пользователь не найден'))
+        send_phone_activation_code_task.delay(user.id)
+        return phone
