@@ -28,7 +28,7 @@ include(
     "conf/templates.py",
     "conf/timezone.py",
 )
-
+ROOT_URLCONF = "app.urls"
 try:
     from app.settings_local import *
 except ImportError:

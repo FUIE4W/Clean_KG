@@ -18,3 +18,16 @@ class UserSerializer(serializers.ModelSerializer):
 
     def get_remote_addr(self, obj):
         return self.context["request"].META["REMOTE_ADDR"]
+
+
+class UserPhoneSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("phone", "first_name", "last_name")
+
+    def create(self, validated_data):
+        validated_data['is_active'] = False
+        instance = super().create(validated_data)
+        # send_phone_activation_code_task.delay(instance.id)
+        instance.save()
+        return instance
