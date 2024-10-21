@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from users.models import User
+from users.tasks import send_phone_activation_code_task
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -28,6 +29,6 @@ class UserPhoneSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         validated_data['is_active'] = False
         instance = super().create(validated_data)
-        # send_phone_activation_code_task.delay(instance.id)
+        send_phone_activation_code_task.delay(instance.id)
         instance.save()
         return instance

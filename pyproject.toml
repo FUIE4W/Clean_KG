@@ -31,6 +31,7 @@ boto3 = "^1.24.80"
 djangorestframework-simplejwt = "^5.3.1"
 astroid = "^3.2.2"
 pytest-django = "^4.8.0"
+pyotp = "^2.9.0"
 
 [tool.poetry.group.dev.dependencies]
 flake8 = "^7.1.0"

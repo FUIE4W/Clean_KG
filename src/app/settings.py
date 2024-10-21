@@ -27,6 +27,7 @@ include(
     "conf/sentry.py",
     "conf/templates.py",
     "conf/timezone.py",
+    "conf/sms.py",
 )
 ROOT_URLCONF = "app.urls"
 try:
