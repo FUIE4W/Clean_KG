@@ -27,6 +27,17 @@ class UserSerializer(serializers.ModelSerializer):
         return self.context["request"].META["REMOTE_ADDR"]
 
 
+class UserUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = (
+            "first_name",
+            "last_name",
+            'telegram',
+            'avatar'
+        )
+
+
 class UserPhoneSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
