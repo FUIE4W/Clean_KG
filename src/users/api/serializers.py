@@ -1,6 +1,8 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
-from users.models import User
+from rest_framework.generics import get_object_or_404
+
+from users.models import User, ActivationCode
 from users.tasks import send_phone_activation_code_task
 
 
@@ -49,3 +51,29 @@ class ResetActivateSerializer(serializers.Serializer):
             raise serializers.ValidationError(_('Пользователь уже активирован'))
         send_phone_activation_code_task.delay(user.id)
         return phone
+
+
+class ActivationSerializer(serializers.Serializer):
+    code = serializers.CharField()
+
+    def validate(self, attrs):
+        code = attrs.get('code')
+        try:
+            code_obj = ActivationCode.objects.get(code=code, verified=False)
+        except ActivationCode.DoesNotExist:
+            raise serializers.ValidationError({'code': _('Код не существует')})
+
+        if not ActivationCode.objects.timeout(code=code):
+            raise serializers.ValidationError(
+                {'code': _("Код просрочен")})
+        else:
+            attrs['user'] = get_object_or_404(User, phone=code_obj.phone)
+        code_obj.verified = True
+        code_obj.save(update_fields=["verified"])
+        return attrs
+
+    def create(self, validated_data):
+        user = validated_data.get('user')
+        user.is_active = True
+        user.save()
+        return user
