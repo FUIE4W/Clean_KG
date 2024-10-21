@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from users.api.serializers import UserSerializer, UserPhoneSerializer
+from users.api.serializers import UserSerializer, UserPhoneSerializer, ResetActivateSerializer
 from users.models import User
 
 
@@ -32,4 +32,13 @@ class UserRegistrationView(GenericAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
 
+        return Response({'detail': _("Код выслан на phone")})
+
+
+class ResetActivateView(GenericAPIView):
+    serializer_class = ResetActivateSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer_class()(data=request.data)
+        serializer.is_valid(raise_exception=True)
         return Response({'detail': _("Код выслан на phone")})
