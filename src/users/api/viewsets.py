@@ -1,7 +1,7 @@
 from drf_spectacular.utils import extend_schema
 from django.utils.translation import gettext_lazy as _
 from rest_framework import status
-from rest_framework.generics import GenericAPIView
+from rest_framework.generics import GenericAPIView, UpdateAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -11,7 +11,7 @@ from users.api.serializers import (
     UserPhoneSerializer,
     ResetActivateSerializer,
     ActivationSerializer,
-    LoginSerializer
+    LoginSerializer, UserUpdateSerializer
 )
 from users.models import User
 
@@ -31,6 +31,14 @@ class SelfView(GenericAPIView):
 
     def get_queryset(self):
         return User.objects.filter(is_active=True)
+
+
+class SelfUpdateView(UpdateAPIView):
+    queryset = User.objects.filter(is_active=True)
+    serializer_class = UserUpdateSerializer
+
+    def get_object(self) -> User:
+        return self.get_queryset().get(pk=self.request.user.pk)
 
 
 class UserRegistrationView(GenericAPIView):
