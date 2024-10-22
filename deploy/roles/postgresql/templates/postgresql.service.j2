@@ -1,0 +1,27 @@
+[Unit]
+Description=PostgreSQL database server
+Documentation=man:postgres(1)
+After=network.target
+
+[Service]
+Type=forking
+
+# User and group the database runs as
+User=postgres
+Group=postgres
+
+# Location of the data directory
+Environment=PGDATA=/var/lib/pgsql/17/data
+
+# The database binary location
+ExecStart=/usr/bin/pg_ctl start -D ${PGDATA} -s -w -t 300
+ExecStop=/usr/bin/pg_ctl stop -D ${PGDATA} -s -m fast
+ExecReload=/usr/bin/pg_ctl reload -D ${PGDATA} -s
+
+# Prevents Postgres from crashing after a failure
+Restart=on-failure
+RestartSec=5s
+TimeoutSec=300
+
+[Install]
+WantedBy=multi-user.target

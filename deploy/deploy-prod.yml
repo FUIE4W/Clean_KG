@@ -1,41 +1,80 @@
 ---
 - name: Deploy Docker Compose
   hosts:
-  - prod
-  become: yes
-  gather_facts: False
+    - prod
+  become: true
+  gather_facts: false
   tasks:
-  - name: Ensure directories exist
-    file:
-      path: "{{ item }}"
-      state: directory
-    with_items:
-      - /data/pgbouncer
-      - /opt/clean
-  - name: Copy pgbouncer.ini
-    template:
-      src: ./templates/pgbouncer/pgbouncer.ini.j2
-      dest: /data/pgbouncer/pgbouncer.ini
-      owner: root
-      group: root
-      mode: 0644
-  - name: Copy pgbouncer userlist.txt
-    template:
-      src: ./templates/pgbouncer/userlist.txt.j2
-      dest: /data/pgbouncer/userlist.txt
-      owner: root
-      group: root
-      mode: 0644
-  - name: Copy docker compose file
-    template:
-      src: ./templates/docker/docker-compose.yml.j2
-      dest: /opt/clean/docker-compose.yml
-      owner: root
-      group: root
-      mode: 0644
-  - name: Docker login
-    shell: echo "{{ lookup('env', 'CI_REGISTRY_PASSWORD') }}"| docker login -u "{{ lookup('env', 'CI_REGISTRY_USER') }}" "{{ lookup('env', 'CI_REGISTRY') }}" --password-stdin
-  - name: Docker compose down
-    shell: cd /opt/clean && docker compose down
-  - name: Docker compose up
-    shell: cd /opt/clean && docker compose up -d
+    # Deploy Nginx
+    - name: Check if tls certificate is present
+      ansible.builtin.stat:
+        path: /opt/certs/api.clean.kg.conf.crt
+      register: api_clean_kg_cert
+
+    - name: Generate self-signed certificate if not present
+      ansible.builtin.command: >
+        openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+          -keyout /opt/certs/api.clean.kg.conf.key \
+          -out /opt/certs/api.clean.kg.conf.crt \
+          -subj "/C=KG/ST=Bishkek/L=Bishkek/O=Clean.kg/OU=IT Department/CN=api.clean.kg"
+      when: not api_clean_kg_cert.stat.exists
+      changed_when: false
+
+    - name: Copy nginx configuration file
+      ansible.builtin.template:
+        src: api.clean.kg.conf.j2
+        dest: /etc/nginx/conf.d/api.clean.kg.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+    # Deploy Docker Compose
+    - name: Ensure directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      with_items:
+        - /data/pgbouncer
+        - /opt/clean
+
+    - name: Copy pgbouncer.ini
+      ansible.builtin.template:
+        src: ./templates/pgbouncer/pgbouncer.ini.j2
+        dest: /data/pgbouncer/pgbouncer.ini
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Copy pgbouncer userlist.txt
+      ansible.builtin.template:
+        src: ./templates/pgbouncer/userlist.txt.j2
+        dest: /data/pgbouncer/userlist.txt
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Copy docker compose file
+      ansible.builtin.template:
+        src: ./templates/docker/docker-compose.yml.j2
+        dest: /opt/clean/docker-compose.yml
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Docker login
+      community.docker.docker_login:
+        registry_url: "{{ lookup('env', 'CI_REGISTRY') }}"
+        username: "{{ lookup('env', 'CI_REGISTRY_USER') }}"
+        password: "{{ lookup('env', 'CI_REGISTRY_PASSWORD') }}"
+
+    - name: Docker compose down
+      community.docker.docker_compose:
+        project_src: /opt/clean
+        state: absent
+
+    - name: Docker compose up
+      community.docker.docker_compose:
+        project_src: /opt/clean
+        state: present
+        restarted: true

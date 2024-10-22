@@ -88,18 +88,6 @@ services:
     volumes:
       - /data/redis:/data
 
-  postgres:
-    <<: *base-image
-    image: "postgres:17.0-alpine"
-    hostname: postgres
-    container_name: postgres
-    volumes:
-      - /data/postgres:/var/lib/postgresql/data
-    environment:
-      POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
-      POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
-      POSTGRES_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
-
   pgbouncer:
     <<: *base-image
     hostname: pgbouncer
@@ -108,8 +96,10 @@ services:
     volumes:
       - /data/pgbouncer/userlist.txt:/bitnami/pgbouncer/conf/userlist.txt
       - /data/pgbouncer/pgbouncer.ini:/bitnami/pgbouncer/conf/pgbouncer.ini
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      POSTGRESQL_HOST: "postgres"
+      POSTGRESQL_HOST: "host.docker.internal"
       POSTGRESQL_PORT: "5432"
       POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
       POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"

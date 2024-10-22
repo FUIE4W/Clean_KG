@@ -1,0 +1,188 @@
+---
+- name: Install dependencies
+  ansible.builtin.dnf:
+    name:
+      - "@Development Tools"
+      - libicu-devel
+      - readline-devel
+      - perl
+    state: present
+
+- name: Git checkout postgres
+  ansible.builtin.git:
+    repo: https://github.com/postgres/postgres.git
+    dest: /opt/postgres
+    version: REL_17_STABLE
+  failed_when: false
+
+- name: Check if postgres binary is present
+  ansible.builtin.stat:
+    path: /usr/pgsql-17/bin/postgres
+  register: postgres_binary
+
+- name: Configure postgres
+  ansible.builtin.shell:
+    chdir: /opt/postgres
+    cmd: |
+      ./configure \
+        --enable-rpath \
+        --prefix=/usr/pgsql-17 \
+        --includedir=/usr/pgsql-17/include \
+        --mandir=/usr/pgsql-17/share/man \
+        --datadir=/usr/pgsql-17/share \
+        --libdir=/usr/pgsql-17/lib \
+        --with-icu \
+        --with-includes=/usr/include \
+        --with-libraries=/usr/lib64 \
+        --enable-nls \
+        --with-system-tzdata=/usr/share/zoneinfo \
+        --sysconfdir=/etc/sysconfig/pgsql \
+        --docdir=/usr/pgsql-17/doc \
+        --htmldir=/usr/pgsql-17/doc/html
+    creates: /opt/postgres/config.status
+  when: not postgres_binary.stat.exists
+
+- name: "PostgreSQL: make"
+  community.general.make:
+    chdir: /opt/postgres
+  when: not postgres_binary.stat.exists
+
+- name: "PostgreSQL: make install"
+  community.general.make:
+    chdir: /opt/postgres
+    target: install
+  when: not postgres_binary.stat.exists
+
+- name: Add postgresql binaries
+  ansible.builtin.file:
+    src: '/usr/pgsql-17/bin/{{ item.file }}'
+    dest: '/usr/bin/{{ item.file }}'
+    state: link
+  loop:
+    - file: clusterdb
+    - file: createuser
+    - file: dropuser
+    - file: pg_archivecleanup
+    - file: pg_checksums
+    - file: pg_controldata
+    - file: pg_dump
+    - file: pg_isready
+    - file: pg_recvlogical
+    - file: pg_restore
+    - file: pg_test_fsync
+    - file: pg_upgrade
+    - file: pg_waldump
+    - file: postgres
+    - file: psql
+    - file: vacuumdb
+    - file: createdb
+    - file: dropdb
+    - file: initdb
+    - file: pg_amcheck
+    - file: pg_basebackup
+    - file: pg_config
+    - file: pg_ctl
+    - file: pg_dumpall
+    - file: pg_receivewal
+    - file: pg_resetwal
+    - file: pg_rewind
+    - file: pg_test_timing
+    - file: pg_verifybackup
+    - file: pgbench
+    - file: reindexdb
+
+- name: Git checkout pgaudit
+  ansible.builtin.git:
+    repo: https://github.com/pgaudit/pgaudit.git
+    dest: /opt/postgres/contrib/pgaudit
+    version: 'REL_17_STABLE'
+  failed_when: false
+
+- name: Install pgaudit
+  community.general.make:
+    chdir: /opt/postgres/contrib/pgaudit
+    target: install
+    params:
+      USE_PGXS: 1
+      PG_CONFIG: /usr/bin/pg_config
+
+- name: Install pg_stat_statements
+  community.general.make:
+    chdir: /opt/postgres/contrib/pg_stat_statements
+    target: install
+    params:
+      USE_PGXS: 1
+      PG_CONFIG: /usr/bin/pg_config
+
+- name: Create postgres group
+  ansible.builtin.group:
+    name: postgres
+
+- name: Create postgres user
+  ansible.builtin.user:
+    name: postgres
+    group: postgres
+    shell: /bin/bash
+
+- name: Create postgres data directory
+  ansible.builtin.file:
+    path: /var/lib/pgsql/17/data
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: '0700'
+
+- name: Initialize postgres data directory
+  become: true
+  become_user: postgres
+  ansible.builtin.command:
+    cmd: initdb -D /var/lib/pgsql/17/data
+    creates: /var/lib/pgsql/17/data/PG_VERSION
+
+- name: Copy postgresql service file
+  ansible.builtin.template:
+    src: postgresql.service.j2
+    dest: /etc/systemd/system/postgresql.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Start postgresql
+  ansible.builtin.systemd:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Copy postgresql.conf
+  ansible.builtin.template:
+    src: postgresql.conf.j2
+    dest: /var/lib/pgsql/17/data/postgresql.conf
+    owner: postgres
+    group: postgres
+    mode: '0600'
+
+- name: Copy pg_hba.conf
+  ansible.builtin.template:
+    src: pg_hba.conf.j2
+    dest: /var/lib/pgsql/17/data/pg_hba.conf
+    owner: postgres
+    group: postgres
+    mode: '0600'
+
+- name: Copy postgresql service file
+  ansible.builtin.template:
+    src: postgresql.service.j2
+    dest: /etc/systemd/system/postgresql.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Restart postgresql
+  ansible.builtin.systemd:
+    name: postgresql
+    state: restarted
+    enabled: true

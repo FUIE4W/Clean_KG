@@ -1,0 +1,33 @@
+---
+- name: Install nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Start nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Ensure /opt/certs directory exists
+  ansible.builtin.file:
+    path: /opt/certs
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Check nginx configuration
+  ansible.builtin.command: 'nginx -t'
+  changed_when: false
+
+- name: Reload nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: reloaded
+
+- name: Restart nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: restarted
