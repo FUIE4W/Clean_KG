@@ -63,10 +63,14 @@
         mode: '0644'
 
     - name: Docker login
-      community.docker.docker_login:
-        registry_url: "{{ lookup('env', 'CI_REGISTRY') }}"
-        username: "{{ lookup('env', 'CI_REGISTRY_USER') }}"
-        password: "{{ lookup('env', 'CI_REGISTRY_PASSWORD') }}"
+      ansible.builtin.shell:
+        cmd: >
+          set -o pipefail && echo "{{ lookup('env', 'CI_REGISTRY_PASSWORD') }}" | \
+          docker login \
+            -u "{{ lookup('env', 'CI_REGISTRY_USER') }}" \
+            "{{ lookup('env', 'CI_REGISTRY') }}" \
+            --password-stdin
+      changed_when: false
 
     - name: Docker compose down
       community.docker.docker_compose:
