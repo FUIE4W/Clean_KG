@@ -31,6 +31,7 @@ include(
     "conf/sentry.py",
     "conf/templates.py",
     "conf/timezone.py",
+    "conf/sms.py",
 )
 
 
