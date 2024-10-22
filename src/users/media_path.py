@@ -2,6 +2,6 @@ import uuid
 
 
 def user_avatar_upload_path(instance, filename: str) -> str:
-    ext = filename.split('.')[-1]
+    ext = filename.split(".")[-1]
     filename = f"{uuid.uuid4()}.{ext}"
-    return f'avatar/{filename}'
+    return f"avatar/{filename}"

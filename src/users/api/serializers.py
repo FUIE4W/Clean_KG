@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
-from users.models import User, ActivationCode
+from users.models import ActivationCode, User
 from users.tasks import send_phone_activation_code_task
 
 
@@ -30,12 +30,7 @@ class UserSerializer(serializers.ModelSerializer):
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = (
-            "first_name",
-            "last_name",
-            'telegram',
-            'avatar'
-        )
+        fields = ("first_name", "last_name", "telegram", "avatar")
 
 
 class UserPhoneSerializer(serializers.ModelSerializer):
@@ -44,7 +39,7 @@ class UserPhoneSerializer(serializers.ModelSerializer):
         fields = ("phone", "first_name", "last_name")
 
     def create(self, validated_data):
-        validated_data['is_active'] = False
+        validated_data["is_active"] = False
         instance = super().create(validated_data)
         send_phone_activation_code_task.delay(instance.id)
         instance.save()
@@ -59,7 +54,7 @@ class ResetActivateSerializer(serializers.Serializer):
         try:
             user = User.objects.get(phone=phone, is_active=False)
         except User.DoesNotExist:
-            raise serializers.ValidationError(_('Пользователь уже активирован'))
+            raise serializers.ValidationError(_("Пользователь уже активирован"))
         send_phone_activation_code_task.delay(user.id)
         return phone
 
@@ -68,23 +63,22 @@ class ActivationSerializer(serializers.Serializer):
     code = serializers.CharField()
 
     def validate(self, attrs):
-        code = attrs.get('code')
+        code = attrs.get("code")
         try:
             code_obj = ActivationCode.objects.get(code=code, verified=False)
         except ActivationCode.DoesNotExist:
-            raise serializers.ValidationError({'code': _('Код не существует')})
+            raise serializers.ValidationError({"code": _("Код не существует")})
 
         if not ActivationCode.objects.timeout(code=code):
-            raise serializers.ValidationError(
-                {'code': _("Код просрочен")})
+            raise serializers.ValidationError({"code": _("Код просрочен")})
         else:
-            attrs['user'] = get_object_or_404(User, phone=code_obj.phone)
+            attrs["user"] = get_object_or_404(User, phone=code_obj.phone)
         code_obj.verified = True
         code_obj.save(update_fields=["verified"])
         return attrs
 
     def create(self, validated_data):
-        user = validated_data.get('user')
+        user = validated_data.get("user")
         user.is_active = True
         user.save()
         return user
@@ -98,6 +92,6 @@ class LoginSerializer(serializers.Serializer):
         try:
             user = User.objects.get(phone=phone, is_active=True)
         except User.DoesNotExist:
-            raise serializers.ValidationError(_('Пользователь не найден'))
+            raise serializers.ValidationError(_("Пользователь не найден"))
         send_phone_activation_code_task.delay(user.id)
         return phone

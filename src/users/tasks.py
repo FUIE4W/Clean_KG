@@ -1,7 +1,7 @@
 from celery import Task
-from app.celery import app as celery_app
 
-from users.models import User, ActivationCode
+from app.celery import app as celery_app
+from users.models import ActivationCode, User
 from users.service import NikitaSmsService
 
 

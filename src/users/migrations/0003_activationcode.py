@@ -2,33 +2,61 @@
 
 import django.core.validators
 import django.db.models.deletion
-import users.service
 from django.conf import settings
 from django.db import migrations, models
+
+import users.service
 
 
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0002_alter_user_managers_user_avatar_user_phone_and_more'),
+        ("users", "0002_alter_user_managers_user_avatar_user_phone_and_more"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ActivationCode',
+            name="ActivationCode",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('id_message', models.CharField(default=users.service.generate_random_id, max_length=12, validators=[django.core.validators.RegexValidator(message='Id сообщения должно содержать только латинские буквы и цифры длиной до 12 знаков.', regex='^[a-zA-Z0-9]{1,12}$')])),
-                ('code', models.CharField(blank=True, max_length=255, null=True)),
-                ('verified', models.BooleanField(default=False, verbose_name='Verified')),
-                ('phone', models.CharField(db_index=True, max_length=255, verbose_name='Phone')),
-                ('tries', models.IntegerField(default=0)),
-                ('user', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='activation_codes', to=settings.AUTH_USER_MODEL, verbose_name='User')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "id_message",
+                    models.CharField(
+                        default=users.service.generate_random_id,
+                        max_length=12,
+                        validators=[
+                            django.core.validators.RegexValidator(
+                                message="Id сообщения должно содержать только латинские буквы и цифры длиной до 12 знаков.",
+                                regex="^[a-zA-Z0-9]{1,12}$",
+                            )
+                        ],
+                    ),
+                ),
+                ("code", models.CharField(blank=True, max_length=255, null=True)),
+                ("verified", models.BooleanField(default=False, verbose_name="Verified")),
+                ("phone", models.CharField(db_index=True, max_length=255, verbose_name="Phone")),
+                ("tries", models.IntegerField(default=0)),
+                (
+                    "user",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="activation_codes",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="User",
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]
