@@ -109,15 +109,19 @@ services:
     hostname: pgbouncer
     container_name: pgbouncer
     image: bitnami/pgbouncer:1.23.1
-    volumes:
-      - ./docker/configs/pgbouncer/userlist.txt:/bitnami/pgbouncer/conf/userlist.txt
-      - ./docker/configs/pgbouncer/pgbouncer.ini:/bitnami/pgbouncer/conf/pgbouncer.ini
     environment:
       POSTGRESQL_HOST: "postgres"
       POSTGRESQL_PORT: "5432"
-      POSTGRESQL_DB: "db_name"
-      POSTGRESQL_USER: "db_user"
+      POSTGRESQL_DATABASE: "db_name"
+      POSTGRESQL_USERNAME: "db_user"
       POSTGRESQL_PASSWORD: "db_password"
+      PGBOUNCER_DATABASE: "db_name"
+      PGBOUNCER_PORT: "5432"
+      PGBOUNCER_POOL_MODE: "session"
+      PGBOUNCER_MAX_CLIENT_CONN: "10000"
+      PGBOUNCER_DEFAULT_POOL_SIZE: "100"
+    depends_on:
+      - postgres
 
   app: &app
     <<: *base-image
