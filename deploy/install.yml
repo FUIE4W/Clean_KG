@@ -5,15 +5,15 @@
   become: true
   gather_facts: false
   tasks:
-    - name: Install Docker
-      ansible.builtin.include_role:
-        name: docker
-    - name: Install Nginx
-      ansible.builtin.include_role:
-        name: nginx
+    # - name: Install Docker
+    #   ansible.builtin.include_role:
+    #     name: docker
+    # - name: Install Nginx
+    #   ansible.builtin.include_role:
+    #     name: nginx
     - name: Install PostgreSQL
       ansible.builtin.include_role:
         name: postgresql
-    - name: Install Certbot
-      ansible.builtin.include_role:
-        name: certbot
+    # - name: Install Certbot
+    #   ansible.builtin.include_role:
+    #     name: certbot
