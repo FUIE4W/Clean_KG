@@ -101,9 +101,9 @@ services:
     environment:
       POSTGRESQL_HOST: "host.docker.internal"
       POSTGRESQL_PORT: "5432"
-      POSTGRES_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
-      POSTGRES_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
-      POSTGRES_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
+      POSTGRESQL_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+      POSTGRESQL_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
+      POSTGRESQL_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
 
   app: &app
     <<: *base-image
