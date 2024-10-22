@@ -93,17 +93,19 @@ services:
     hostname: pgbouncer
     container_name: pgbouncer
     image: bitnami/pgbouncer:1.23.1
-    volumes:
-      - /data/pgbouncer/userlist.txt:/bitnami/pgbouncer/conf/userlist.txt
-      - /data/pgbouncer/pgbouncer.ini:/bitnami/pgbouncer/conf/pgbouncer.ini
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
       POSTGRESQL_HOST: "host.docker.internal"
       POSTGRESQL_PORT: "5432"
-      POSTGRESQL_DB: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
-      POSTGRESQL_USER: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
+      POSTGRESQL_DATABASE: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+      POSTGRESQL_USERNAME: "{{ lookup('ansible.builtin.env', 'POSTGRES_USER') }}"
       POSTGRESQL_PASSWORD: "{{ lookup('ansible.builtin.env', 'POSTGRES_PASSWORD') }}"
+      PGBOUNCER_DATABASE: "{{ lookup('ansible.builtin.env', 'POSTGRES_DB') }}"
+      PGBOUNCER_PORT: "5432"
+      PGBOUNCER_POOL_MODE: "session"
+      PGBOUNCER_MAX_CLIENT_CONN: "10000"
+      PGBOUNCER_DEFAULT_POOL_SIZE: "100"
 
   app: &app
     <<: *base-image

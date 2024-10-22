@@ -28,31 +28,26 @@
         group: root
         mode: '0644'
 
+    - name: Check nginx configuration
+      ansible.builtin.command: 'nginx -t'
+      changed_when: false
+
+    - name: Reload nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded
+
+    - name: Restart nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: restarted
+
     # Deploy Docker Compose
-    - name: Ensure directories exist
+    - name: Ensure /opt/clean exist
       ansible.builtin.file:
-        path: "{{ item }}"
+        path: "/opt/clean"
         state: directory
         mode: '0755'
-      with_items:
-        - /data/pgbouncer
-        - /opt/clean
-
-    - name: Copy pgbouncer.ini
-      ansible.builtin.template:
-        src: ./templates/pgbouncer/pgbouncer.ini.j2
-        dest: /data/pgbouncer/pgbouncer.ini
-        owner: root
-        group: root
-        mode: '0644'
-
-    - name: Copy pgbouncer userlist.txt
-      ansible.builtin.template:
-        src: ./templates/pgbouncer/userlist.txt.j2
-        dest: /data/pgbouncer/userlist.txt
-        owner: root
-        group: root
-        mode: '0644'
 
     - name: Copy docker compose file
       ansible.builtin.template:
