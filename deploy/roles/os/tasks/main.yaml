@@ -1,0 +1,45 @@
+---
+- name: Set hostame
+  ansible.builtin.hostname:
+    name: "clean"
+
+- name: Set Timezone
+  ansible.builtin.command:
+    cmd: timedatectl set-timezone Asia/Bishkek
+    creates: /etc/localtime
+
+- name: Make sure Firewall is started up
+  ansible.builtin.service:
+    name: firewalld
+    state: started
+    enabled: true
+
+- name: Allow Services on Firewall
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: true
+    state: enabled
+  with_items:
+    - ssh
+    - http
+    - https
+
+- name: Reload Firewall
+  ansible.builtin.command:
+    cmd: firewall-cmd --reload
+  changed_when: false
+
+- name: Set httpd_can_network_connect to 1
+  ansible.builtin.command:
+    cmd: setsebool -P httpd_can_network_connect 1
+  changed_when: false
+
+- name: Set httpd_enable_homedirs to 1
+  ansible.builtin.command:
+    cmd: setsebool -P httpd_enable_homedirs 1
+  changed_when: false
+
+- name: Set setenforce to 0
+  ansible.builtin.command:
+    cmd: setenforce 0
+  changed_when: false

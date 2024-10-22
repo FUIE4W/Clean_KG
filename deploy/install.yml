@@ -5,6 +5,9 @@
   become: true
   gather_facts: false
   tasks:
+    - name: Setup OS
+      ansible.builtin.include_role:
+        name: os
     - name: Install Docker
       ansible.builtin.include_role:
         name: docker
