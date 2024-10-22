@@ -73,12 +73,17 @@
       changed_when: false
 
     - name: Docker compose down
-      community.docker.docker_compose:
-        project_src: /opt/clean
-        state: absent
+      ansible.builtin.shell:
+        cmd: >
+          cd /opt/clean && docker-compose down
+      register: docker_compose_services
+      changed_when: false
+      failed_when: false
 
     - name: Docker compose up
-      community.docker.docker_compose:
-        project_src: /opt/clean
-        state: present
-        restarted: true
+      ansible.builtin.shell:
+        cmd: >
+          cd /opt/clean && docker-compose up -d
+      register: docker_compose_services
+      changed_when: false
+      failed_when: false
