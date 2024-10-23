@@ -20,3 +20,6 @@
     - name: Install Certbot
       ansible.builtin.include_role:
         name: certbot
+    - name: Install Portainer
+      ansible.builtin.include_role:
+        name: portainer

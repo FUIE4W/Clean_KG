@@ -1,0 +1,23 @@
+---
+- name: Deploy portainer in Docker
+  ansible.builtin.shell:
+    cmd: >
+      docker run -d \
+        --name portainer \
+        --restart unless-stopped \
+        -p 9443:9443 \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        -v /data/portainer:/data \
+        portainer/portainer-ce
+  changed_when: false
+
+- name: Allow Portainer port on Firewall
+  ansible.posix.firewalld:
+    port: 9443/tcp
+    permanent: true
+    state: enabled
+
+- name: Reload Firewall
+  ansible.builtin.command:
+    cmd: firewall-cmd --reload
+  changed_when: false
