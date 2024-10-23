@@ -1,7 +1,7 @@
 server {
-  listen 80;
-  server_name flower.clean.kg;
-  return 301 https://$host$request_uri;
+    listen 80;
+    server_name flower.clean.kg;
+    return 301 https://$host$request_uri;
 }
 
 server {
@@ -12,9 +12,8 @@ server {
     ssl_ciphers         HIGH:!aNULL:!MD5;
     ssl_session_cache   shared:SSL:10m;
     ssl_session_timeout 10m;
-
-    ssl_certificate         /opt/certs/flower.clean.kg.conf.crt;
-    ssl_certificate_key     /opt/certs/flower.clean.kg.conf.key;
+    ssl_certificate /etc/letsencrypt/live/flower.clean.kg/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/flower.clean.kg/privkey.pem; # managed by Certbot
 
     location / {
         proxy_set_header X-Forwarded-Proto $scheme;

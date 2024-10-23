@@ -11,21 +11,7 @@
       - /var/run/docker.sock:/var/run/docker.sock
       - /data/portainer:/data
 
-# Deploy Nginx
-- name: Check if tls certificate is present
-  ansible.builtin.stat:
-    path: /opt/certs/portainer.clean.kg.conf.crt
-  register: portainer_clean_kg_cert
-
-- name: Generate self-signed certificate if not present
-  ansible.builtin.command: >
-    openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-      -keyout /opt/certs/portainer.clean.kg.conf.key \
-      -out /opt/certs/portainer.clean.kg.conf.crt \
-      -subj "/C=KG/ST=Bishkek/L=Bishkek/O=Clean.kg/OU=IT Department/CN=portainer.clean.kg"
-  when: not portainer_clean_kg_cert.stat.exists
-  changed_when: false
-
+# Nginx config for portainer
 - name: Copy nginx configuration file
   ansible.builtin.template:
     src: portainer.clean.kg.conf.j2

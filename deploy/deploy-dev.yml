@@ -6,20 +6,6 @@
   gather_facts: false
   tasks:
     # Nginx config for flower
-    - name: Check if tls certificate is present
-      ansible.builtin.stat:
-        path: /opt/certs/flower.clean.kg.conf.crt
-      register: flower_clean_kg_cert
-
-    - name: Generate self-signed certificate if not present
-      ansible.builtin.command: >
-        openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-          -keyout /opt/certs/flower.clean.kg.conf.key \
-          -out /opt/certs/flower.clean.kg.conf.crt \
-          -subj "/C=KG/ST=Bishkek/L=Bishkek/O=Clean.kg/OU=IT Department/CN=flower.clean.kg"
-      when: not flower_clean_kg_cert.stat.exists
-      changed_when: false
-
     - name: Copy nginx configuration file
       ansible.builtin.template:
         src: nginx/flower.clean.kg.conf.j2
@@ -29,20 +15,6 @@
         mode: '0644'
 
     # Nginx config for API
-    - name: Check if tls certificate is present
-      ansible.builtin.stat:
-        path: /opt/certs/api.clean.kg.conf.crt
-      register: api_clean_kg_cert
-
-    - name: Generate self-signed certificate if not present
-      ansible.builtin.command: >
-        openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-          -keyout /opt/certs/api.clean.kg.conf.key \
-          -out /opt/certs/api.clean.kg.conf.crt \
-          -subj "/C=KG/ST=Bishkek/L=Bishkek/O=Clean.kg/OU=IT Department/CN=api.clean.kg"
-      when: not api_clean_kg_cert.stat.exists
-      changed_when: false
-
     - name: Copy nginx configuration file
       ansible.builtin.template:
         src: nginx/api.clean.kg.conf.j2
