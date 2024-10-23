@@ -1,23 +1,49 @@
 ---
 - name: Deploy portainer in Docker
-  ansible.builtin.shell:
-    cmd: >
-      docker run -d \
-        --name portainer \
-        --restart unless-stopped \
-        -p 9443:9443 \
-        -v /var/run/docker.sock:/var/run/docker.sock \
-        -v /data/portainer:/data \
-        portainer/portainer-ce
+  community.docker.docker_container:
+    name: portainer
+    image: portainer/portainer-ce
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /data/portainer:/data
+
+# Deploy Nginx
+- name: Check if tls certificate is present
+  ansible.builtin.stat:
+    path: /opt/certs/portainer.clean.kg.conf.crt
+  register: portainer_clean_kg_cert
+
+- name: Generate self-signed certificate if not present
+  ansible.builtin.command: >
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+      -keyout /opt/certs/portainer.clean.kg.conf.key \
+      -out /opt/certs/portainer.clean.kg.conf.crt \
+      -subj "/C=KG/ST=Bishkek/L=Bishkek/O=Clean.kg/OU=IT Department/CN=portainer.clean.kg"
+  when: not portainer_clean_kg_cert.stat.exists
   changed_when: false
 
-- name: Allow Portainer port on Firewall
-  ansible.posix.firewalld:
-    port: 9443/tcp
-    permanent: true
-    state: enabled
+- name: Copy nginx configuration file
+  ansible.builtin.template:
+    src: portainer.clean.kg.conf.j2
+    dest: /etc/nginx/conf.d/portainer.clean.kg.conf
+    owner: root
+    group: root
+    mode: '0644'
 
-- name: Reload Firewall
-  ansible.builtin.command:
-    cmd: firewall-cmd --reload
+- name: Check nginx configuration
+  ansible.builtin.command: 'nginx -t'
   changed_when: false
+
+- name: Reload nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: reloaded
+
+- name: Restart nginx
+  ansible.builtin.systemd:
+    name: nginx
+    state: restarted
