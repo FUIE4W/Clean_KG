@@ -42,7 +42,7 @@ test-within-ci-image:
     - make static
     - make test
     - make test_coverage
-    - make security_check
+    - make scan
   rules:
     - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
 
