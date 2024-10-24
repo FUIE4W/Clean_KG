@@ -34,7 +34,8 @@ include(
     "conf/sms.py",
     "conf/caches.py",
 )
-
+DJANGORESIZED_DEFAULT_FORCE_FORMAT = 'WEBP'
+DJANGORESIZED_DEFAULT_QUALITY = 75
 
 if TESTING:
     DATABASES = {
