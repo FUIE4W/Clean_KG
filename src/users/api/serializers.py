@@ -3,7 +3,7 @@ from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
 from directories.api.serializers import CitySerializer
-from users.models import ActivationCode, User, AddressModel, AddressContactPersonModel
+from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User
 from users.tasks import send_phone_activation_code_task
 
 
@@ -141,14 +141,7 @@ class LoginSerializer(serializers.Serializer):
 class AddressContactPersonSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddressContactPersonModel
-        fields = (
-            'id',
-            'first_name',
-            'last_name',
-            'middle_name',
-            'contact_person',
-            'phone'
-        )
+        fields = ("id", "first_name", "last_name", "middle_name", "contact_person", "phone")
 
     def validate_phone(self, value):
         # Проверяем, состоит ли код только из цифр
@@ -173,17 +166,17 @@ class AddressSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddressModel
         fields = (
-            'id',
-            'city',
-            'address',
-            'house_number',
-            'number_of_apartments',
-            'entrance_number',
-            'floor',
-            'intercom_code',
-            'is_default',
-            'additional_information',
-            'contact_persons'
+            "id",
+            "city",
+            "address",
+            "house_number",
+            "number_of_apartments",
+            "entrance_number",
+            "floor",
+            "intercom_code",
+            "is_default",
+            "additional_information",
+            "contact_persons",
         )
 
 
@@ -193,21 +186,21 @@ class AddressCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddressModel
         fields = (
-            'id',
-            'city',
-            'address',
-            'house_number',
-            'number_of_apartments',
-            'entrance_number',
-            'floor',
-            'intercom_code',
-            'is_default',
-            'additional_information',
-            'contact_persons'
+            "id",
+            "city",
+            "address",
+            "house_number",
+            "number_of_apartments",
+            "entrance_number",
+            "floor",
+            "intercom_code",
+            "is_default",
+            "additional_information",
+            "contact_persons",
         )
 
     def create(self, validated_data):
-        contact_persons = validated_data.pop('contact_persons')
+        contact_persons = validated_data.pop("contact_persons")
         address = AddressModel.objects.create(**validated_data)
         for contact_person in contact_persons:
             AddressContactPersonModel.objects.create(address=address, **contact_person)
@@ -218,14 +211,14 @@ class AddressUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddressModel
         fields = (
-            'id',
-            'city',
-            'address',
-            'house_number',
-            'number_of_apartments',
-            'entrance_number',
-            'floor',
-            'intercom_code',
-            'is_default',
-            'additional_information',
+            "id",
+            "city",
+            "address",
+            "house_number",
+            "number_of_apartments",
+            "entrance_number",
+            "floor",
+            "intercom_code",
+            "is_default",
+            "additional_information",
         )

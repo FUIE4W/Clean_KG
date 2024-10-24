@@ -1,4 +1,4 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
 from users.api import viewsets
@@ -6,9 +6,9 @@ from users.api import viewsets
 app_name = "users"
 
 router = SimpleRouter()
-router.register('addresses', viewsets.AddressViewSet, 'addresses')
+router.register("addresses", viewsets.AddressViewSet, "addresses")
 urlpatterns = [
-    path('', include(router.urls)),
+    path("", include(router.urls)),
     path("me/", viewsets.SelfView.as_view()),
     path("me/update/", viewsets.SelfUpdateView.as_view()),
     path("registration/", viewsets.UserRegistrationView.as_view()),

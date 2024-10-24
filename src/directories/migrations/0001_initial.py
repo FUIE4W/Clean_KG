@@ -7,22 +7,26 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies: list = []
 
     operations = [
         migrations.CreateModel(
-            name='CityModel',
+            name="CityModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
             ],
             options={
-                'verbose_name': 'Город',
-                'verbose_name_plural': 'Город',
-                'db_table': 'cities',
+                "verbose_name": "Город",
+                "verbose_name_plural": "Город",
+                "db_table": "cities",
             },
         ),
     ]

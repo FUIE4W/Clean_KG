@@ -9,9 +9,7 @@ class CityAdmin(ModelAdmin):
     search_fields = ("name",)
     list_filter = ("name",)
     ordering = ("name",)
-    fieldsets = (
-        (None, {"fields": ("name",)}),
-    )
+    fieldsets = ((None, {"fields": ("name",)}),)
 
 
 admin.site.register(CityModel, CityAdmin)

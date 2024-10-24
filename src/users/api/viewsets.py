@@ -10,16 +10,16 @@ from app.api.viewsets import DefaultModelViewSet
 from users.api.permissions import IsOwner
 from users.api.serializers import (
     ActivationSerializer,
+    AddressCreateSerializer,
+    AddressSerializer,
+    AddressUpdateSerializer,
     LoginSerializer,
     ResetActivateSerializer,
     UserPhoneSerializer,
     UserSerializer,
     UserUpdateSerializer,
-    AddressSerializer,
-    AddressCreateSerializer,
-    AddressUpdateSerializer,
 )
-from users.models import User, AddressModel
+from users.models import AddressModel, User
 
 
 class SelfView(GenericAPIView):
@@ -109,6 +109,6 @@ class AddressViewSet(DefaultModelViewSet):
         return serializer.save(user=self.request.user)
 
     def get_permissions(self):
-        if self.action in ('partial_update', 'update', 'retrieve'):
+        if self.action in ("partial_update", "update", "retrieve"):
             self.permission_classes = [IsOwner]
         return super().get_permissions()

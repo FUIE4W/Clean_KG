@@ -8,51 +8,118 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0001_initial'),
-        ('users', '0003_activationcode'),
+        ("directories", "0001_initial"),
+        ("users", "0003_activationcode"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='AddressModel',
+            name="AddressModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('address', models.CharField(max_length=255, verbose_name='Адрес')),
-                ('house_number', models.PositiveIntegerField(blank=True, null=True, verbose_name='Номер дома')),
-                ('number_of_apartments', models.PositiveIntegerField(blank=True, null=True, verbose_name='Номер квартиры')),
-                ('entrance_number', models.PositiveIntegerField(blank=True, null=True, verbose_name='Номер подъезда')),
-                ('floor', models.PositiveIntegerField(blank=True, null=True, verbose_name='Этаж')),
-                ('intercom_code', models.CharField(blank=True, max_length=255, null=True, verbose_name='Код домофона')),
-                ('is_default', models.BooleanField(default=False)),
-                ('additional_information', models.TextField(blank=True, null=True, verbose_name='Дополнительная информация')),
-                ('city', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='addresses', to='directories.citymodel', verbose_name='Город')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='addresses', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("address", models.CharField(max_length=255, verbose_name="Адрес")),
+                (
+                    "house_number",
+                    models.PositiveIntegerField(blank=True, null=True, verbose_name="Номер дома"),
+                ),
+                (
+                    "number_of_apartments",
+                    models.PositiveIntegerField(
+                        blank=True, null=True, verbose_name="Номер квартиры"
+                    ),
+                ),
+                (
+                    "entrance_number",
+                    models.PositiveIntegerField(
+                        blank=True, null=True, verbose_name="Номер подъезда"
+                    ),
+                ),
+                ("floor", models.PositiveIntegerField(blank=True, null=True, verbose_name="Этаж")),
+                (
+                    "intercom_code",
+                    models.CharField(
+                        blank=True, max_length=255, null=True, verbose_name="Код домофона"
+                    ),
+                ),
+                ("is_default", models.BooleanField(default=False)),
+                (
+                    "additional_information",
+                    models.TextField(
+                        blank=True, null=True, verbose_name="Дополнительная информация"
+                    ),
+                ),
+                (
+                    "city",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="addresses",
+                        to="directories.citymodel",
+                        verbose_name="Город",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="addresses",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Пользователь",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Адрес',
-                'verbose_name_plural': 'Адреса',
-                'db_table': 'addresses',
+                "verbose_name": "Адрес",
+                "verbose_name_plural": "Адреса",
+                "db_table": "addresses",
             },
         ),
         migrations.CreateModel(
-            name='AddressContactPersonModel',
+            name="AddressContactPersonModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('first_name', models.CharField(max_length=255, verbose_name='Имя')),
-                ('last_name', models.CharField(blank=True, max_length=255, null=True, verbose_name='Фамилия')),
-                ('middle_name', models.CharField(blank=True, max_length=255, null=True, verbose_name='Отчество')),
-                ('contact_person', models.CharField(max_length=255, verbose_name='Контактное лицо')),
-                ('phone', models.CharField(max_length=255, verbose_name='Телефон')),
-                ('address', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='contact_persons', to='users.addressmodel')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("first_name", models.CharField(max_length=255, verbose_name="Имя")),
+                (
+                    "last_name",
+                    models.CharField(blank=True, max_length=255, null=True, verbose_name="Фамилия"),
+                ),
+                (
+                    "middle_name",
+                    models.CharField(
+                        blank=True, max_length=255, null=True, verbose_name="Отчество"
+                    ),
+                ),
+                (
+                    "contact_person",
+                    models.CharField(max_length=255, verbose_name="Контактное лицо"),
+                ),
+                ("phone", models.CharField(max_length=255, verbose_name="Телефон")),
+                (
+                    "address",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="contact_persons",
+                        to="users.addressmodel",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Контактное лицо',
-                'verbose_name_plural': 'Контактные лица',
-                'db_table': 'address_contact_persons',
+                "verbose_name": "Контактное лицо",
+                "verbose_name_plural": "Контактные лица",
+                "db_table": "address_contact_persons",
             },
         ),
     ]

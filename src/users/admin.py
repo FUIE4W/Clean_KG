@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.utils.translation import gettext_lazy as _
 
-from users.models import ActivationCode, User, AddressModel, AddressContactPersonModel
+from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User
 
 
 class CustomUserAdmin(UserAdmin):

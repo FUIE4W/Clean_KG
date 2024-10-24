@@ -5,12 +5,12 @@ from app.models import TimestampedModel
 
 
 class CityModel(TimestampedModel):
-    name = models.CharField(verbose_name=_('Название'), max_length=1024)
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
 
     class Meta:
-        verbose_name = _('Город')
-        verbose_name_plural = _('Город')
-        db_table = 'cities'
+        verbose_name = _("Город")
+        verbose_name_plural = _("Город")
+        db_table = "cities"
 
     def __str__(self):
         return self.name

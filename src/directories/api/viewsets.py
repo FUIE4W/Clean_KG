@@ -13,6 +13,10 @@ class CityViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = serializers.CitySerializer
 
     @method_decorator(cache_page(60 * 1))
-    @method_decorator(vary_on_headers("Authorization", ))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
