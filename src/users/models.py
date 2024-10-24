@@ -73,3 +73,51 @@ class ActivationCode(TimestampedModel):
             instance.phone = phone
             instance.save()
             return instance
+
+
+class AddressModel(TimestampedModel):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='addresses',
+        verbose_name=_('Пользователь')
+    )
+    city = models.ForeignKey(
+        to='directories.CityModel',
+        on_delete=models.CASCADE,
+        related_name='addresses',
+        verbose_name=_('Город')
+    )
+    address = models.CharField(max_length=255, verbose_name=_('Адрес'))
+    house_number = models.PositiveIntegerField(blank=True, null=True, verbose_name=_('Номер дома'))
+    number_of_apartments = models.PositiveIntegerField(blank=True, null=True, verbose_name=_('Номер квартиры'))
+    entrance_number = models.PositiveIntegerField(blank=True, null=True, verbose_name=_('Номер подъезда'))
+    floor = models.PositiveIntegerField(blank=True, null=True, verbose_name=_('Этаж'))
+    intercom_code = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Код домофона'))
+    is_default = models.BooleanField(default=False)
+    additional_information = models.TextField(blank=True, null=True, verbose_name=_('Дополнительная информация'))
+
+    class Meta:
+        verbose_name = 'Адрес'
+        verbose_name_plural = 'Адреса'
+        db_table = 'addresses'
+
+    def __str__(self):
+        return self.address
+
+
+class AddressContactPersonModel(TimestampedModel):
+    address = models.ForeignKey(AddressModel, on_delete=models.CASCADE, related_name='contact_persons')
+    first_name = models.CharField(max_length=255, verbose_name=_('Имя'))
+    last_name = models.CharField(max_length=255, verbose_name=_('Фамилия'), blank=True, null=True)
+    middle_name = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Отчество'))
+    contact_person = models.CharField(max_length=255, verbose_name=_('Контактное лицо'))
+    phone = models.CharField(max_length=255, verbose_name=_('Телефон'))
+
+    class Meta:
+        verbose_name = 'Контактное лицо'
+        verbose_name_plural = 'Контактные лица'
+        db_table = 'address_contact_persons'
+
+    def __str__(self):
+        return self.contact_person

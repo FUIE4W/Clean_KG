@@ -2,7 +2,8 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
-from users.models import ActivationCode, User
+from directories.api.serializers import CitySerializer
+from users.models import ActivationCode, User, AddressModel, AddressContactPersonModel
 from users.tasks import send_phone_activation_code_task
 
 
@@ -45,11 +46,38 @@ class UserPhoneSerializer(serializers.ModelSerializer):
         instance.save()
         return instance
 
+    def validate_phone(self, value):
+        # Проверяем, состоит ли код только из цифр
+        if not value.isdigit():
+            raise serializers.ValidationError("Телефон должен содержать только цифры.")
+
+        # Проверяем длину
+        if len(value) != 12:
+            raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
+
+        # Проверяем, что первые 3 цифры — это код страны (например, 996)
+        if not value.startswith("996"):
+            raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")
+
+        return value
+
 
 class ResetActivateSerializer(serializers.Serializer):
     phone = serializers.CharField()
 
     def validate_phone(self, phone):
+        # Проверяем, состоит ли код только из цифр
+        if not phone.isdigit():
+            raise serializers.ValidationError("Телефон должен содержать только цифры.")
+
+        # Проверяем длину
+        if len(phone) != 12:
+            raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
+
+        # Проверяем, что первые 3 цифры — это код страны (например, 996)
+        if not phone.startswith("996"):
+            raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")
+
         phone = phone.lower()
         try:
             user = User.objects.get(phone=phone, is_active=False)
@@ -88,10 +116,116 @@ class LoginSerializer(serializers.Serializer):
     phone = serializers.CharField()
 
     def validate_phone(self, phone):
+        # Проверяем, состоит ли код только из цифр
+        if not phone.isdigit():
+            raise serializers.ValidationError("Телефон должен содержать только цифры.")
+
+        # Проверяем длину
+        if len(phone) != 12:
+            raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
+
+        # Проверяем, что первые 3 цифры — это код страны (например, 996)
+        if not phone.startswith("996"):
+            raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")
+
         phone = phone.lower()
         try:
             user = User.objects.get(phone=phone, is_active=True)
         except User.DoesNotExist:
             raise serializers.ValidationError(_("Пользователь не найден"))
         send_phone_activation_code_task.delay(user.id)
+
         return phone
+
+
+class AddressContactPersonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AddressContactPersonModel
+        fields = (
+            'id',
+            'first_name',
+            'last_name',
+            'middle_name',
+            'contact_person',
+            'phone'
+        )
+
+    def validate_phone(self, value):
+        # Проверяем, состоит ли код только из цифр
+        if not value.isdigit():
+            raise serializers.ValidationError("Телефон должен содержать только цифры.")
+
+        # Проверяем длину
+        if len(value) != 12:
+            raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
+
+        # Проверяем, что первые 3 цифры — это код страны (например, 996)
+        if not value.startswith("996"):
+            raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")
+
+        return value
+
+
+class AddressSerializer(serializers.ModelSerializer):
+    city = CitySerializer()
+    contact_persons = AddressContactPersonSerializer(many=True)
+
+    class Meta:
+        model = AddressModel
+        fields = (
+            'id',
+            'city',
+            'address',
+            'house_number',
+            'number_of_apartments',
+            'entrance_number',
+            'floor',
+            'intercom_code',
+            'is_default',
+            'additional_information',
+            'contact_persons'
+        )
+
+
+class AddressCreateSerializer(serializers.ModelSerializer):
+    contact_persons = AddressContactPersonSerializer(many=True)
+
+    class Meta:
+        model = AddressModel
+        fields = (
+            'id',
+            'city',
+            'address',
+            'house_number',
+            'number_of_apartments',
+            'entrance_number',
+            'floor',
+            'intercom_code',
+            'is_default',
+            'additional_information',
+            'contact_persons'
+        )
+
+    def create(self, validated_data):
+        contact_persons = validated_data.pop('contact_persons')
+        address = AddressModel.objects.create(**validated_data)
+        for contact_person in contact_persons:
+            AddressContactPersonModel.objects.create(address=address, **contact_person)
+        return address
+
+
+class AddressUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AddressModel
+        fields = (
+            'id',
+            'city',
+            'address',
+            'house_number',
+            'number_of_apartments',
+            'entrance_number',
+            'floor',
+            'intercom_code',
+            'is_default',
+            'additional_information',
+        )

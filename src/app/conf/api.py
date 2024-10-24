@@ -64,6 +64,3 @@ if env("DEBUG", cast=bool, default=False):
     REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"].append(
         "rest_framework.authentication.SessionAuthentication",
     )
-    REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"].append(
-        "djangorestframework_camel_case.render.CamelCaseBrowsableAPIRenderer",
-    )

@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.utils.translation import gettext_lazy as _
 
-from users.models import ActivationCode, User
+from users.models import ActivationCode, User, AddressModel, AddressContactPersonModel
 
 
 class CustomUserAdmin(UserAdmin):
@@ -30,5 +30,16 @@ class ActivationCodeAdmin(admin.ModelAdmin):
     list_display = ("phone", "code")
 
 
+class AddressContactPersonInline(admin.TabularInline):
+    model = AddressContactPersonModel
+    extra = 1
+
+
+class AddressAdmin(admin.ModelAdmin):
+    list_display = ("id", "city", "address")
+    inlines = [AddressContactPersonInline]
+
+
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(ActivationCode, ActivationCodeAdmin)
+admin.site.register(AddressModel, AddressAdmin)
