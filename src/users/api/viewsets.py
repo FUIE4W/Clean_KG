@@ -6,6 +6,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from app.api.viewsets import DefaultModelViewSet
+from users.api.permissions import IsOwner
 from users.api.serializers import (
     ActivationSerializer,
     LoginSerializer,
@@ -13,8 +15,11 @@ from users.api.serializers import (
     UserPhoneSerializer,
     UserSerializer,
     UserUpdateSerializer,
+    AddressSerializer,
+    AddressCreateSerializer,
+    AddressUpdateSerializer,
 )
-from users.models import User
+from users.models import User, AddressModel
 
 
 class SelfView(GenericAPIView):
@@ -83,3 +88,27 @@ class LoginView(GenericAPIView):
         serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
         return Response({"detail": _("Код выслан на phone")})
+
+
+class AddressViewSet(DefaultModelViewSet):
+    queryset = AddressModel.objects.all()
+    serializer_class = AddressSerializer
+    permission_classes = [IsAuthenticated]
+    serializer_action_classes = {
+        "list": AddressSerializer,
+        "retrieve": AddressSerializer,
+        "create": AddressCreateSerializer,
+        "update": AddressUpdateSerializer,
+        "partial_update": AddressUpdateSerializer,
+    }
+
+    def get_queryset(self):
+        return AddressModel.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        return serializer.save(user=self.request.user)
+
+    def get_permissions(self):
+        if self.action in ('partial_update', 'update', 'retrieve'):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()

@@ -5,6 +5,7 @@ app_name = "api_v1"
 urlpatterns = [
     path("auth/", include("a12n.urls")),
     path("users/", include("users.urls")),
+    path("directories/", include("directories.urls")),
     path("schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "schema/swagger-ui/",

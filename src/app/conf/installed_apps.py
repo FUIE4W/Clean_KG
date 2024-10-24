@@ -4,6 +4,7 @@ INSTALLED_APPS = [
     "app",
     "a12n",
     "users",
+    "directories",
     "rest_framework",
     "django_filters",
     "drf_spectacular",
