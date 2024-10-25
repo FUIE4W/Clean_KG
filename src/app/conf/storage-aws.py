@@ -13,6 +13,6 @@ if USE_S3_STORAGE:
     AWS_QUERYSTRING_AUTH = False
     STORAGES = {
         "default": {"BACKEND": "app.storages.MediaStorage"},
-        # "staticfiles": {"BACKEND": "app.storages.StaticStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
     }
     AWS_S3_OBJECT_PARAMETERS = {"CacheControl": "max-age=86400"}
