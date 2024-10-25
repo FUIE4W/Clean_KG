@@ -33,18 +33,19 @@ build-ci-image:
     - when: never
 
 
-#test-within-ci-image:
-#  stage: test
-#  environment: ci
-#  image: $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
-#  script:
-#    - make format_check
-#    - make static
-#    - make test
-#    - make test_coverage
-#    - make scan
-#  rules:
-#    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+test-within-ci-image:
+ stage: test
+ needs: ["build-ci-image"]
+ environment: ci
+ image: $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
+ script:
+   - make format_check
+   - make static
+   - make test
+   - make test_coverage
+   - make scan
+ rules:
+   - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
 
 
 build-dev:
@@ -62,6 +63,7 @@ build-dev:
 
 deploy-dev:
   stage: deploy
+  needs: ["build-dev"]
   environment: dev
   image: python:3.13
   variables:
@@ -95,6 +97,7 @@ build-prod:
 
 deploy-prod:
   stage: deploy
+  needs: ["build-prod"]
   environment: prod
   image: python:3.13
   variables:
