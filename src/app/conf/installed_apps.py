@@ -5,13 +5,11 @@ INSTALLED_APPS = [
     "a12n",
     "users",
     "directories",
-
     "rest_framework",
     "django_filters",
     "drf_spectacular",
     "django_celery_beat",
     "corsheaders",
-
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

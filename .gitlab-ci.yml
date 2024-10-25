@@ -14,38 +14,37 @@ stages:
     alias: docker
 
 
-#build-ci-image:
-#  extends: .dind
-#  stage: build
-#  environment: ci
-#  before_script:
-#    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
-#  script:
-#    - docker build -t $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG --target dev -f docker/Dockerfile .;
-#    - docker push $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
-#  rules:
-#    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev"'
-#      changes:
-#        paths:
-#          - docker/Dockerfile
-#          - pyproject.toml
-#          - poetry.lock
-#    - when: never
-#
-#
-#test-within-ci-image:
-# stage: test
-# needs: ["build-ci-image"]
-# environment: ci
-# image: $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
-# script:
-#   - make format_check
-#   - make static
-#   - make test
-#   - make test_coverage
-#   - make scan
-# rules:
-#   - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+build-ci-image:
+  extends: .dind
+  stage: build
+  environment: ci
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG --target dev -f docker/Dockerfile .;
+    - docker push $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev"'
+      changes:
+        paths:
+          - docker/Dockerfile
+          - pyproject.toml
+          - poetry.lock
+    - when: never
+
+
+test-within-ci-image:
+  stage: test
+  environment: ci
+  image: $CI_REGISTRY_IMAGE:ci-image-$CI_COMMIT_REF_SLUG
+  script:
+    - make format_check
+    - make static
+    - make test
+    - make test_coverage
+    - make scan
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
 
 
 build-dev:
