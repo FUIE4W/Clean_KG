@@ -65,6 +65,15 @@ x-shared-environment: &shared-environment
   CELERY_LOG_LEVEL: "INFO"
   CELERY_CONCURENCY: "16"
 
+  # S3
+  USE_S3_STORAGE: "1"
+  AWS_ACCESS_KEY_ID: "{{ lookup('ansible.builtin.env', 'YANDEX_ACCESS_KEY_ID') }}"
+  AWS_SECRET_ACCESS_KEY: "{{ lookup('ansible.builtin.env', 'YANDEX_SECRET_ACCESS_KEY') }}"
+  AWS_S3_REGION_NAME: "ru-central1"
+  AWS_S3_ENDPOINT_URL: "https://storage.yandexcloud.net"
+  AWS_STORAGE_BUCKET_NAME: "dev-clean"
+  AWS_S3_CUSTOM_DOMAIN: https://dev-clean.storage.yandexcloud.net/
+
 
 x-base-image: &base-image
   restart: unless-stopped

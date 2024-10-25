@@ -26,7 +26,7 @@ Run the dev container to work within the docker container environment:
 docker-compose build dev
 docker-compose run --rm dev
 make all  # to check if everything is working
-python manage.py runserver 0.0.0.0:8000  # to run the server inside the container
+cd src && python manage.py runserver 0.0.0.0:8000  # to run the server inside the container
 ```
 
 

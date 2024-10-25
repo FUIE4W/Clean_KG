@@ -187,6 +187,8 @@ services:
     tty: true
     stdin_open: true
     command: /bin/bash
+    ports:
+      - 8000:8000
     volumes:
       - .:/app
       - .data/static:/app/static
