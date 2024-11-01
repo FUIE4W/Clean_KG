@@ -73,6 +73,11 @@ x-shared-environment: &shared-environment
   AWS_S3_ENDPOINT_URL: "https://storage.yandexcloud.net"
   AWS_STORAGE_BUCKET_NAME: "dev-clean"
 
+  # sms
+  NIKITA_LOGIN: "{{ lookup('ansible.builtin.env', 'NIKITA_LOGIN') }}"
+  NIKITA_PASSWORD: "{{ lookup('ansible.builtin.env', 'NIKITA_PASSWORD') }}"
+  NIKITA_SENDER: "{{ lookup('ansible.builtin.env', 'NIKITA_SENDER') }}"
+
 
 x-base-image: &base-image
   restart: unless-stopped
