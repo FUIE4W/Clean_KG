@@ -5,7 +5,7 @@ from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 
 from directories.api import serializers
-from directories.models import CityModel
+from directories.models import CityModel, CategoryModel
 
 
 class CityViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -20,3 +20,8 @@ class CityViewSet(mixins.ListModelMixin, GenericViewSet):
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
+
+
+class CategoryViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = CategoryModel.objects.filter(parent=None)
+    serializer_class = serializers.CategorySerializer

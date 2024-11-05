@@ -7,6 +7,7 @@ app_name = "directories"
 
 router = SimpleRouter()
 router.register("cities", viewsets.CityViewSet, "cities")
+router.register("categories", viewsets.CategoryViewSet, "categories")
 
 urlpatterns = [
     path("", include(router.urls)),
