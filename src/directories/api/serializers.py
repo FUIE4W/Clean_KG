@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from app.api.serializers import RecursiveField
-from directories.models import CityModel, CategoryModel
+from directories.models import CityModel, CategoryModel, ServiceModel
 
 
 class CitySerializer(serializers.ModelSerializer):
@@ -16,3 +16,9 @@ class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = CategoryModel
         fields = ("id", "name", "icon", "children")
+
+
+class ServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ServiceModel
+        fields = ("id", "name", "icon")
