@@ -1,5 +1,5 @@
 from rest_framework import serializers
-
+from taggit.models import Tag
 from app.api.serializers import RecursiveField
 from directories.models import CityModel, CategoryModel, ServiceModel
 
@@ -22,3 +22,9 @@ class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServiceModel
         fields = ("id", "name_ru", "name_ky", "name_en", "icon")
+
+
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ("id", "name")
