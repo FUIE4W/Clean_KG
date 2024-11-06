@@ -11,6 +11,7 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "corsheaders",
     "mptt",
+    "modeltranslation",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
