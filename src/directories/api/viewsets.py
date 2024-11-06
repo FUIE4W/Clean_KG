@@ -1,6 +1,8 @@
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 
@@ -26,6 +28,8 @@ class CityViewSet(mixins.ListModelMixin, GenericViewSet):
 class CategoryViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = CategoryModel.objects.filter(parent=None)
     serializer_class = serializers.CategorySerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
+    search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
     @method_decorator(
@@ -40,6 +44,8 @@ class CategoryViewSet(mixins.ListModelMixin, GenericViewSet):
 class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = ServiceModel.objects.all()
     serializer_class = serializers.ServiceSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
+    search_fields = ["name_ru", "name_ky", "name_en"]
     filterset_class = ServiceFilter
 
     @method_decorator(cache_page(60 * 1))
