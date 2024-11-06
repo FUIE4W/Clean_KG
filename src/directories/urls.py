@@ -9,6 +9,7 @@ router = SimpleRouter()
 router.register("cities", viewsets.CityViewSet, "cities")
 router.register("categories", viewsets.CategoryViewSet, "categories")
 router.register("services", viewsets.ServiceViewSet, "services")
+router.register("tags", viewsets.TagViewSet, "tags")
 
 urlpatterns = [
     path("", include(router.urls)),

@@ -5,6 +5,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
+from taggit.models import Tag
 
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
@@ -47,6 +48,21 @@ class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
     filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     search_fields = ["name_ru", "name_ky", "name_en"]
     filterset_class = ServiceFilter
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+class TagViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = serializers.TagSerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    search_fields = ["name"]
 
     @method_decorator(cache_page(60 * 1))
     @method_decorator(
