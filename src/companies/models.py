@@ -33,3 +33,18 @@ class CompanyModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
+
+class FaqModel(TimestampedModel):
+    company = models.ForeignKey(
+        'companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='faqs',
+        verbose_name=_("Компания")
+    )
+    question = models.CharField(max_length=255, verbose_name=_("Вопрос"))
+    answer = models.TextField(verbose_name=_("Ответ"))
+    class Meta:
+        verbose_name=_("Вопрос и ответ")
+        verbose_name_plural = _("Вопросы и ответы")
+        db_table = 'faqs'
