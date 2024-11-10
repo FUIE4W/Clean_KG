@@ -85,15 +85,11 @@ class GalleryModel(TimestampedModel):
     before_photo = ResizedImageField(
         size=None,
         upload_to=company_before_photo,
-        blank=True,
-        null=True,
         verbose_name=_("Фото до")
     )
     after_photo = ResizedImageField(
         size=None,
         upload_to=company_after_photo,
-        blank=True,
-        null=True,
         verbose_name=_("Фото после")
     )
 
