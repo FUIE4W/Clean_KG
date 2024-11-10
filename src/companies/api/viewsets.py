@@ -22,7 +22,10 @@ class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
     def get_queryset(self):
         return FaqModel.objects.filter(company_id=self.kwargs['company_id'])
 
+
 class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = SocialNetworkModel.objects.all()
     serializer_class = serializers.SocialNetworkSerializer
 
+    def get_queryset(self):
+        return SocialNetworkModel.objects.filter(company_id=self.kwargs['company_id'])

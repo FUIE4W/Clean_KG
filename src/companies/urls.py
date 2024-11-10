@@ -4,16 +4,14 @@ from django.urls import include
 from django.urls import path
 
 from companies.api import viewsets
+
 app_name = "companies"
 
 router = SimpleRouter()
 router.register("", viewsets.CompanyViewSet, "companies")
 router.register("(?P<company_id>[^/.]+)/faqs", viewsets.FaqViewSet, "faqs")
-router.register("(?P<company_id>[^/.]+)/social-networks", viewsets.SocialNetworkViewSet,"social_networks")
+router.register("(?P<company_id>[^/.]+)/social-networks", viewsets.SocialNetworkViewSet, "social_networks")
 
 urlpatterns = [
     path('', include(router.urls)),
 ]
-
-
-
