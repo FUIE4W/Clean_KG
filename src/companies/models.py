@@ -4,7 +4,7 @@ from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
-from companies.choices import SocialNetworkChoices
+from companies.choices import SocialNetworkChoices, UnitChoices
 from companies.media_path import company_logo_upload_path, company_background_photo_upload_path, company_before_photo, \
     company_after_photo
 
@@ -73,6 +73,27 @@ class SocialNetworkModel(TimestampedModel):
 
     def __str__(self):
         return self.get_social_network_display()
+
+
+class CompanyServiceModel(TimestampedModel):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='services',
+        verbose_name=_('Компания')
+    )
+    service = models.ForeignKey(to='directories.ServiceModel', on_delete=models.CASCADE, verbose_name=_('Услуга'))
+    unit = models.CharField(max_length=255, choices=UnitChoices.choices, default=UnitChoices.UNIT,
+                            verbose_name=_('Единица измерения'))
+    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Цена'))
+
+    class Meta:
+        verbose_name = _('Услуга компании')
+        verbose_name_plural = _('Услуги компании')
+        db_table = 'company_services'
+
+    def __str__(self):
+        return self.service.name
 
 
 class GalleryModel(TimestampedModel):

@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel
+from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel
 
 
 class CompanyAdmin(ModelAdmin):
@@ -13,13 +13,21 @@ class CompanyAdmin(ModelAdmin):
 class FaqAdmin(ModelAdmin):
     list_display = ("id", "question")
 
+
 class SocialNetworkAdmin(ModelAdmin):
     list_display = ("social_network", "link")
 
+
 class GalleryAdmin(ModelAdmin):
     list_display = ("id", "company__name")
+
+
+class CompanyServiceAdmin(ModelAdmin):
+    list_display = ("id", "service__name", "price", "unit")
+
 
 admin.site.register(CompanyModel, CompanyAdmin)
 admin.site.register(FaqModel, FaqAdmin)
 admin.site.register(SocialNetworkModel, SocialNetworkAdmin)
 admin.site.register(GalleryModel, GalleryAdmin)
+admin.site.register(CompanyServiceModel, CompanyServiceAdmin)
