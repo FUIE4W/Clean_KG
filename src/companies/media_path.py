@@ -1,0 +1,13 @@
+import uuid
+
+
+def company_logo_upload_path(instance, filename: str) -> str:
+    ext = filename.split(".")[-1]
+    filename = f"{uuid.uuid4()}.{ext}"
+    return f"companies/logos/{filename}"
+
+
+def company_background_photo_upload_path(instance, filename: str) -> str:
+    ext = filename.split(".")[-1]
+    filename = f"{uuid.uuid4()}.{ext}"
+    return f"companies/background_photo/{filename}"

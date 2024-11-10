@@ -1,0 +1,35 @@
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+from django_resized import ResizedImageField
+from taggit.managers import TaggableManager
+
+from app.models import TimestampedModel
+from companies.media_path import company_logo_upload_path, company_background_photo_upload_path
+
+
+class CompanyModel(TimestampedModel):
+    owner = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='companies')
+    name = models.CharField(max_length=255, verbose_name=_('Название'))
+    slug = models.SlugField(max_length=255, unique=True)
+    description = models.TextField(blank=True, null=True, verbose_name=_('Описание'))
+    website = models.URLField(max_length=255, blank=True, null=True, verbose_name=_('Сайт'))
+    phone = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Телефон'))
+    address = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Адрес'))
+    email = models.EmailField(max_length=255, blank=True, null=True, verbose_name=_('Email'))
+    logo = ResizedImageField(size=None, upload_to=company_logo_upload_path, blank=True, null=True,
+                             verbose_name=_('Логотип'))
+    background_photo = ResizedImageField(size=None, upload_to=company_background_photo_upload_path, blank=True,
+                                         null=True,
+                                         verbose_name=_('Фоновое фото'))
+    latitude = models.FloatField(blank=True, null=True, verbose_name=_('Широта'))
+    longitude = models.FloatField(blank=True, null=True, verbose_name=_('Долгота'))
+    certified_company = models.BooleanField(default=False, verbose_name=_('Сертифицированная компания'))
+    equipment = TaggableManager(verbose_name=_('Оборудование'), blank=True)
+
+    class Meta:
+        verbose_name = _('Компания')
+        verbose_name_plural = _('Компании')
+        db_table = 'companies'
+
+    def __str__(self):
+        return self.name
