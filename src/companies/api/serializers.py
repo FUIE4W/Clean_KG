@@ -20,4 +20,4 @@ class FaqSerializer(serializers.ModelSerializer):
 class SocialNetworkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialNetworkModel
-        fields = ( "social_network", "link")
+        fields = ( "id","social_network", "link")
