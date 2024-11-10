@@ -72,3 +72,33 @@ class SocialNetworkModel(TimestampedModel):
 
     def __str__(self):
         return self.get_social_network_display()
+
+class GalleryModel(TimestampedModel):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='galleries',
+        verbose_name=_("Галерея")
+    )
+    before_photo = ResizedImageField(
+       size=None,
+       upload_to=company_background_photo_upload_path,
+       blank=True,
+       null=True
+   )
+    after_photo = ResizedImageField(
+        size=None,
+        upload_to=company_background_photo_upload_path,
+        blank=True,
+        null=True
+    )
+
+
+
+    image = models.ImageField()
+    class Meta:
+        verbose_name = _("Галерея")
+        verbose_name_plural = _("Галереи")
+        db_table = 'galleries'
+
+
