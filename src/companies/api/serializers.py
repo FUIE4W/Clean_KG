@@ -1,7 +1,8 @@
 from rest_framework import serializers
 from taggit.serializers import TagListSerializerField
 
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel
+from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel, \
+    WorkingHoursModel
 
 
 class CompanySerializer(serializers.ModelSerializer):
@@ -36,3 +37,9 @@ class CompanyServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyServiceModel
         fields = ("id", "service", "unit", "price")
+
+
+class WorkingHoursSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkingHoursModel
+        fields = ("id", "day", "start_time", "end_time", "is_closed")
