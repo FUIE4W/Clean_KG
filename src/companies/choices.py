@@ -15,3 +15,13 @@ class UnitChoices(models.TextChoices):
     PIECE = "piece", _("Штука")
     M2 = "m2", _("Квадратный метр")
     KIT = "kit", _("Комплект")
+
+
+class WorkingHoursDayChoices(models.TextChoices):
+    MONDAY = "monday", _("Понедельник")
+    TUESDAY = "tuesday", _("Вторник")
+    WEDNESDAY = "wednesday", _("Среда")
+    THURSDAY = "thursday", _("Четверг")
+    FRIDAY = "friday", _("Пятница")
+    SATURDAY = "saturday", _("Суббота")
+    SUNDAY = "sunday", _("Воскресенье")

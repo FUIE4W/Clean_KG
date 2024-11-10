@@ -1,9 +1,17 @@
+from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel
+from companies.models import (
+    CompanyModel,
+    FaqModel,
+    SocialNetworkModel,
+    GalleryModel,
+    CompanyServiceModel,
+    WorkingHoursModel,
+)
 
 
 class CompanyViewSet(
@@ -45,3 +53,26 @@ class CompanyServiceViewSet(mixins.ListModelMixin, GenericViewSet):
 
     def get_queryset(self):
         return CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'])
+
+
+class WorkingHoursViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = WorkingHoursModel.objects.all()
+    serializer_class = serializers.WorkingHoursSerializer
+
+    def get_queryset(self):
+        """
+           Returns a queryset of WorkingHoursModel filtered by company_id and ordered by days of the week.
+
+           The days of the week are ordered from Monday (1) to Sunday (7).
+           """
+        days_order = Case(
+            When(day='monday', then=Value(1)),
+            When(day='tuesday', then=Value(2)),
+            When(day='wednesday', then=Value(3)),
+            When(day='thursday', then=Value(4)),
+            When(day='friday', then=Value(5)),
+            When(day='saturday', then=Value(6)),
+            When(day='sunday', then=Value(7)),
+            output_field=IntegerField(),
+        )
+        return WorkingHoursModel.objects.filter(company_id=self.kwargs['company_id']).order_by(days_order)

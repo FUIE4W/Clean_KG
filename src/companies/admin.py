@@ -1,7 +1,8 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel
+from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel, \
+    WorkingHoursModel
 
 
 class CompanyAdmin(ModelAdmin):
@@ -26,8 +27,13 @@ class CompanyServiceAdmin(ModelAdmin):
     list_display = ("id", "service__name", "price", "unit")
 
 
+class WorkingHoursAdmin(ModelAdmin):
+    list_display = ("id", "company__name", "day", "start_time", "end_time")
+
+
 admin.site.register(CompanyModel, CompanyAdmin)
 admin.site.register(FaqModel, FaqAdmin)
 admin.site.register(SocialNetworkModel, SocialNetworkAdmin)
 admin.site.register(GalleryModel, GalleryAdmin)
 admin.site.register(CompanyServiceModel, CompanyServiceAdmin)
+admin.site.register(WorkingHoursModel, WorkingHoursAdmin)

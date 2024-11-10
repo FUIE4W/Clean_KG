@@ -4,9 +4,13 @@ from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
-from companies.choices import SocialNetworkChoices, UnitChoices
-from companies.media_path import company_logo_upload_path, company_background_photo_upload_path, company_before_photo, \
-    company_after_photo
+from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices
+from companies.media_path import (
+    company_logo_upload_path,
+    company_background_photo_upload_path,
+    company_before_photo,
+    company_after_photo,
+)
 
 
 class CompanyModel(TimestampedModel):
@@ -118,3 +122,24 @@ class GalleryModel(TimestampedModel):
         verbose_name = _("Галерея")
         verbose_name_plural = _("Галереи")
         db_table = 'galleries'
+
+
+class WorkingHoursModel(models.Model):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='working_hours',
+        verbose_name=_('Компания')
+    )
+    day = models.CharField(max_length=10, choices=WorkingHoursDayChoices.choices, verbose_name=_('День'))
+    start_time = models.TimeField(blank=True, null=True, verbose_name=_('Время начала'))
+    end_time = models.TimeField(blank=True, null=True, verbose_name=_('Время окончания'))
+    is_closed = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = _('Рабочее время')
+        verbose_name_plural = _('Рабочее время')
+        db_table = 'working_hours'
+
+    def __str__(self):
+        return f"{self.get_day_display()}: {self.start_time} - {self.end_time}" if not self.is_closed else f"{self.get_day_display()}: Выходной"
