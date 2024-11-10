@@ -3,7 +3,7 @@ from rest_framework.viewsets import GenericViewSet
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin
-from companies.models import CompanyModel
+from companies.models import CompanyModel, FaqModel
 
 
 class CompanyViewSet(
@@ -13,3 +13,11 @@ class CompanyViewSet(
     GenericViewSet):
     queryset = CompanyModel.objects.all()
     serializer_class = serializers.CompanySerializer
+
+
+class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = FaqModel.objects.all()
+    serializer_class = serializers.FaqSerializer
+
+    def get_queryset(self):
+        return FaqModel.objects.filter(company_id=self.kwargs['company_id'])

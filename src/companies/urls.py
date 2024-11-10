@@ -5,8 +5,11 @@ from django.urls import path
 
 from companies.api import viewsets
 
+app_name = "companies"
+
 router = SimpleRouter()
-router.register("companies", viewsets.CompanyViewSet, "companies")
+router.register("", viewsets.CompanyViewSet, "companies")
+router.register("(?P<company_id>[^/.]+)/faqs", viewsets.FaqViewSet, "faqs")
 
 urlpatterns = [
     path('', include(router.urls)),
