@@ -3,7 +3,7 @@ from rest_framework.viewsets import GenericViewSet
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel
+from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel
 
 
 class CompanyViewSet(
@@ -29,3 +29,10 @@ class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):
 
     def get_queryset(self):
         return SocialNetworkModel.objects.filter(company_id=self.kwargs['company_id'])
+
+class GalleryViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = GalleryModel.objects.all()
+    serializer_class = serializers.GallerySerializer
+
+    def get_queryset(self):
+        return GalleryModel.objects.filter(company_id=self.kwargs['company_id'])
