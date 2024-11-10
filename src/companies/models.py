@@ -4,6 +4,7 @@ from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
+from companies.choices import SocialNetworkChoices
 from companies.media_path import company_logo_upload_path, company_background_photo_upload_path
 
 
@@ -44,7 +45,30 @@ class FaqModel(TimestampedModel):
     )
     question = models.CharField(max_length=255, verbose_name=_("Вопрос"))
     answer = models.TextField(verbose_name=_("Ответ"))
+
     class Meta:
-        verbose_name=_("Вопрос и ответ")
+        verbose_name = _("Вопрос и ответ")
         verbose_name_plural = _("Вопросы и ответы")
         db_table = 'faqs'
+
+
+class SocialNetworkModel(TimestampedModel):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='social_networks',
+        verbose_name=_('Компания'))
+    social_network = models.CharField(
+        max_length=25,
+        choices=SocialNetworkChoices.choices,
+        verbose_name=_('Социальная сеть')
+    )
+    link = models.URLField(max_length=200, verbose_name=_('Ссылка'))
+
+    class Meta:
+        verbose_name = _('Социальная сеть')
+        verbose_name_plural = _('Социальные сети')
+        db_table = 'social_networks'
+
+    def __str__(self):
+        return self.get_social_network_display()
