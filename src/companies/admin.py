@@ -17,7 +17,7 @@ class SocialNetworkAdmin(ModelAdmin):
     list_display = ("social_network", "link")
 
 class GalleryAdmin(ModelAdmin):
-    list_display = ("id", "before_photo", "after_photo")
+    list_display = ("id", "company__name")
 
 admin.site.register(CompanyModel, CompanyAdmin)
 admin.site.register(FaqModel, FaqAdmin)
