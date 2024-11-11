@@ -1,4 +1,6 @@
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
@@ -50,3 +52,34 @@ class ServiceModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
+
+class KeyModel(models.Model):
+    name = models.CharField(max_length=255, verbose_name=_('Наименование'))
+
+    class Meta:
+        verbose_name = _('Ключ')
+        verbose_name_plural = _('Ключи')
+
+    def __str__(self):
+        return self.name
+
+
+class KeyValueModel(models.Model):
+    key = models.OneToOneField(KeyModel, on_delete=models.CASCADE, related_name='key_values')
+    name_ru = models.TextField(verbose_name=_('Название на русском'))
+    name_ky = models.TextField(verbose_name=_('Название на кыргызском'))
+    name_en = models.TextField(verbose_name=_('Название на латинице'))
+
+    class Meta:
+        verbose_name = _('Перевод')
+        verbose_name_plural = _('Переводы')
+
+    def __str__(self):
+        return self.key.name
+
+
+@receiver(post_save, sender=KeyModel)
+def create_key_value(sender, instance, created, **kwargs):
+    if created:
+        KeyValueModel.objects.create(key=instance)
