@@ -48,4 +48,4 @@ class TranslateSerializer(serializers.ModelSerializer):
 class EmployeeSerializer(serializers.ModelSerializer):
     class Meta:
         model = EmployeeModel
-        fields = ('first_name', 'last_name', 'avatar')
+        fields = ('id', 'first_name', 'last_name', 'avatar')
