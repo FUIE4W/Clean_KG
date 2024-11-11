@@ -15,7 +15,6 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
 )
-from directories.api.serializers import EmployeeSerializer
 from employees.models import EmployeeModel
 
 
@@ -85,9 +84,10 @@ class WorkingHoursViewSet(mixins.ListModelMixin, GenericViewSet):
         )
         return WorkingHoursModel.objects.filter(company_id=self.kwargs['company_id']).order_by(days_order)
 
+
 class EmployeeViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = EmployeeModel.objects.all()
-    serializer_class = EmployeeSerializer
+    serializer_class = serializers.EmployeeSerializer
 
     def get_queryset(self):
         return EmployeeModel.objects.filter(company_id=self.kwargs['company_id'])
