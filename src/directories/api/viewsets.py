@@ -58,6 +58,7 @@ class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
 
+
 class TagViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = Tag.objects.all()
     serializer_class = serializers.TagSerializer

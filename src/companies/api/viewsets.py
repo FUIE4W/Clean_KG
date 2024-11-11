@@ -1,9 +1,12 @@
 from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin
+from companies.api.filters import CompanyFilter
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -21,6 +24,9 @@ class CompanyViewSet(
     GenericViewSet):
     queryset = CompanyModel.objects.all()
     serializer_class = serializers.CompanySerializer
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    search_fields = ["name"]
+    filterset_class = CompanyFilter
 
 
 class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
