@@ -3,7 +3,7 @@ from modeltranslation.admin import TranslationAdmin
 from mptt.admin import DraggableMPTTAdmin
 
 from app.admin import ModelAdmin
-from directories.models import CityModel, CategoryModel, ServiceModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel
 
 
 class CityAdmin(ModelAdmin):
@@ -46,6 +46,28 @@ class ServiceAdmin(TranslationAdmin):
         }
 
 
+class KeyAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class KeyValueAdmin(admin.ModelAdmin):
+    list_display = ('key', 'name_ru', 'name_ky', 'name_en')
+    list_editable = ('name_ru', 'name_ky', 'name_en')
+    readonly_fields = ['key']
+    search_fields = ['key__name', 'name_ru', 'name_ky', 'name_en']
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
 admin.site.register(CityModel, CityAdmin)
 admin.site.register(CategoryModel, CategoryAdmin)
 admin.site.register(ServiceModel, ServiceAdmin)
+admin.site.register(KeyModel, KeyAdmin)
+admin.site.register(KeyValueModel, KeyValueAdmin)

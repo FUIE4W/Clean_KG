@@ -9,7 +9,7 @@ from taggit.models import Tag
 
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
-from directories.models import CityModel, CategoryModel, ServiceModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel
 
 
 class CityViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -71,5 +71,14 @@ class TagViewSet(mixins.ListModelMixin, GenericViewSet):
             "Authorization",
         )
     )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+
+class TranslateVieSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = KeyModel.objects.all().prefetch_related('key_values')
+    serializer_class = serializers.TranslateSerializer
+
+    @method_decorator(cache_page(60 * 1))
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)

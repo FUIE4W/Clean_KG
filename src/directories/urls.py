@@ -10,6 +10,7 @@ router.register("cities", viewsets.CityViewSet, "cities")
 router.register("categories", viewsets.CategoryViewSet, "categories")
 router.register("services", viewsets.ServiceViewSet, "services")
 router.register("tags", viewsets.TagViewSet, "tags")
+router.register('translate', viewsets.TranslateVieSet, 'translate')
 
 urlpatterns = [
     path("", include(router.urls)),
