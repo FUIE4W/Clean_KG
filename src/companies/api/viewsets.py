@@ -47,7 +47,7 @@ class FaqViewSet(DefaultModelViewSet):
         return super().get_permissions()
 
 
-class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):
+class SocialNetworkViewSet(DefaultModelViewSet):
     queryset = SocialNetworkModel.objects.all()
     serializer_class = serializers.SocialNetworkSerializer
 
@@ -63,7 +63,7 @@ class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):
         return super().get_permissions()
 
 
-class GalleryViewSet(mixins.ListModelMixin, GenericViewSet):
+class GalleryViewSet(DefaultModelViewSet):
     queryset = GalleryModel.objects.all()
     serializer_class = serializers.GallerySerializer
 
