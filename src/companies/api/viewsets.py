@@ -5,7 +5,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
-from app.api.viewsets import ResponseWithRetrieveSerializerMixin
+from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
 from companies.api.filters import CompanyFilter
 from companies.models import (
     CompanyModel,
@@ -16,6 +16,7 @@ from companies.models import (
     WorkingHoursModel,
 )
 from employees.models import EmployeeModel
+from users.api.permissions import IsOwner
 
 
 class CompanyViewSet(
@@ -30,12 +31,20 @@ class CompanyViewSet(
     filterset_class = CompanyFilter
 
 
-class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
+class FaqViewSet(DefaultModelViewSet):
     queryset = FaqModel.objects.all()
     serializer_class = serializers.FaqSerializer
 
     def get_queryset(self):
         return FaqModel.objects.filter(company_id=self.kwargs['company_id'])
+
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()
 
 
 class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):

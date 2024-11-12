@@ -7,9 +7,12 @@ from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 from taggit.models import Tag
 
+from companies.api.serializers import FaqSerializer
+from companies.models import FaqModel
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
 from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel
+from users.api.permissions import IsOwner
 
 
 class CityViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -39,7 +42,7 @@ class CategoryViewSet(mixins.ListModelMixin, GenericViewSet):
         )
     )
     def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)
+        return super().dispatch(request, *args, **kwargs)   
 
 
 class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -82,3 +85,8 @@ class TranslateVieSet(mixins.ListModelMixin, GenericViewSet):
     @method_decorator(cache_page(60 * 1))
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
+
+
+class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = FaqModel.objects.all()
+    serializer_class = FaqSerializer
