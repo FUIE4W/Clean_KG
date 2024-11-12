@@ -87,7 +87,7 @@ class CompanyServiceViewSet(mixins.ListModelMixin, GenericViewSet):
         return CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'])
 
 
-class WorkingHoursViewSet(mixins.ListModelMixin, GenericViewSet):
+class WorkingHoursViewSet(DefaultModelViewSet):
     queryset = WorkingHoursModel.objects.all()
     serializer_class = serializers.WorkingHoursSerializer
 
@@ -108,6 +108,14 @@ class WorkingHoursViewSet(mixins.ListModelMixin, GenericViewSet):
             output_field=IntegerField(),
         )
         return WorkingHoursModel.objects.filter(company_id=self.kwargs['company_id']).order_by(days_order)
+
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()
 
 
 class EmployeeViewSet(mixins.ListModelMixin, GenericViewSet):
