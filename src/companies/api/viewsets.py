@@ -54,6 +54,14 @@ class SocialNetworkViewSet(mixins.ListModelMixin, GenericViewSet):
     def get_queryset(self):
         return SocialNetworkModel.objects.filter(company_id=self.kwargs['company_id'])
 
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()
+
 
 class GalleryViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = GalleryModel.objects.all()
