@@ -140,6 +140,7 @@ class WorkingHoursModel(models.Model):
         verbose_name = _('Рабочее время')
         verbose_name_plural = _('Рабочее время')
         db_table = 'working_hours'
+        unique_together = ('company', 'day')
 
     def __str__(self):
         return f"{self.get_day_display()}: {self.start_time} - {self.end_time}" if not self.is_closed else f"{self.get_day_display()}: Выходной"

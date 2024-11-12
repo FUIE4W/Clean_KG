@@ -1,4 +1,8 @@
+from django.db import IntegrityError
+from mypyc.irbuild.format_str_tokenizer import unique
+from pygments.lexers import data
 from rest_framework import serializers
+from django.utils.translation import gettext_lazy as _
 from taggit.serializers import TagListSerializerField
 
 from companies.models import (
@@ -50,6 +54,35 @@ class WorkingHoursSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkingHoursModel
         fields = ("id", "day", "start_time", "end_time", "is_closed")
+
+
+class WorkingHoursCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkingHoursModel
+        fields = ("id", "day", "start_time", "end_time", "is_closed")
+
+    def validate(self, data):
+        if data['end_time'] <= data['start_time']:
+            raise serializers.ValidationError(_("Укажите время окончания больше чем время начала"))
+        return data
+
+
+    def create(self, validated_data):
+        try:
+            return WorkingHoursModel.objects.create(**validated_data)
+        except IntegrityError:
+            raise serializers.ValidationError(_("Рабочее время с таким значениями День уже существует."))
+
+
+class WorkingHoursUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WorkingHoursModel
+        fields = ("id", "start_time", "end_time", "is_closed")
+
+    def validate(self, data):
+        if data['end_time'] <= data['start_time']:
+            raise serializers.ValidationError(_("Укажите время окончания больше чем время начала"))
+        return data
 
 
 class EmployeeSerializer(serializers.ModelSerializer):

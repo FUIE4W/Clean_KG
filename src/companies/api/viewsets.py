@@ -90,6 +90,13 @@ class CompanyServiceViewSet(mixins.ListModelMixin, GenericViewSet):
 class WorkingHoursViewSet(DefaultModelViewSet):
     queryset = WorkingHoursModel.objects.all()
     serializer_class = serializers.WorkingHoursSerializer
+    serializer_action_classes = {
+        "list":serializers.WorkingHoursSerializer,
+        "retrieve":serializers.WorkingHoursSerializer,
+        "create":serializers.WorkingHoursCreateSerializer,
+        "update":serializers.WorkingHoursUpdateSerializer,
+        "partial_update":serializers.WorkingHoursUpdateSerializer,
+    }
 
     def get_queryset(self):
         """
