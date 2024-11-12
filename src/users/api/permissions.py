@@ -1,8 +1,12 @@
 from rest_framework.permissions import BasePermission
 
+from companies.models import CompanyModel
+
 
 class IsOwner(BasePermission):
-    message_text = "not_permission_user"
 
     def has_object_permission(self, request, view, obj) -> bool:
-        return obj.user == request.user
+        return obj.company.owner == request.user
+
+    def has_permission(self, request, view):
+        return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
