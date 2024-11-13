@@ -1,5 +1,4 @@
 from django.db import IntegrityError
-from mypyc.irbuild.format_str_tokenizer import unique
 from pygments.lexers import data
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
