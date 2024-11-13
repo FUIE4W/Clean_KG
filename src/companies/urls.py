@@ -12,7 +12,7 @@ router.register("", viewsets.CompanyViewSet, "companies")
 router.register("(?P<company_id>[^/.]+)/faqs", viewsets.FaqViewSet, "faqs")
 router.register("(?P<company_id>[^/.]+)/social-networks", viewsets.SocialNetworkViewSet, "social_networks")
 router.register("(?P<company_id>[^/.]+)/galleries", viewsets.GalleryViewSet, "galleries")
-router.register("(?P<company_id>[^/.]+)/company-services", viewsets.CompanyServiceViewSet, "company_services")
+router.register("(?P<company_id>[^/.]+)/company-services", viewsets.CompanyServiceViewSet, "company-services")
 router.register("(?P<company_id>[^/.]+)/working-hours", viewsets.WorkingHoursViewSet, "working_hours")
 router.register("(?P<company_id>[^/.]+)/employees", viewsets.EmployeeViewSet, "employees")
 

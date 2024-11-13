@@ -95,6 +95,8 @@ class CompanyServiceModel(TimestampedModel):
         verbose_name = _('Услуга компании')
         verbose_name_plural = _('Услуги компании')
         db_table = 'company_services'
+        unique_together = ('company', 'service')
+
 
     def __str__(self):
         return self.service.name
