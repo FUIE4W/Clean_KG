@@ -16,10 +16,14 @@ from employees.models import EmployeeModel
 
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
+    services = serializers.SerializerMethodField()
 
     class Meta:
         model = CompanyModel
         fields = "__all__"
+
+    def get_services(self, obj):
+        return [service.service.name for service in obj.services.all().order_by("-id")[:6]]
 
 
 class FaqSerializer(serializers.ModelSerializer):
