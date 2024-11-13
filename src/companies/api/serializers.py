@@ -48,6 +48,19 @@ class CompanyServiceSerializer(serializers.ModelSerializer):
         fields = ("id", "service", "unit", "price")
 
 
+class CompanyCreateServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyServiceModel
+        fields = ("id", "service", "unit", "price")
+
+    def create(self, validated_data):
+        try:
+            return CompanyServiceModel.objects.create(**validated_data)
+        except IntegrityError:
+            raise serializers.ValidationError(
+                _("Услуга компании с такими значениями полей Компания и Услуга уже существует."))
+
+
 class WorkingHoursSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkingHoursModel
@@ -63,7 +76,6 @@ class WorkingHoursCreateSerializer(serializers.ModelSerializer):
         if data['end_time'] <= data['start_time']:
             raise serializers.ValidationError(_("Укажите время окончания больше чем время начала"))
         return data
-
 
     def create(self, validated_data):
         try:
