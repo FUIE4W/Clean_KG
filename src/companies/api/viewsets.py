@@ -7,6 +7,7 @@ from rest_framework.filters import SearchFilter
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
 from companies.api.filters import CompanyFilter
+from companies.api.permissions import IsOwnerCompany
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -16,7 +17,6 @@ from companies.models import (
     WorkingHoursModel,
 )
 from employees.models import EmployeeModel
-from users.api.permissions import IsOwner
 
 
 class CompanyViewSet(
@@ -43,7 +43,7 @@ class FaqViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
 
@@ -59,7 +59,7 @@ class SocialNetworkViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
 
@@ -75,7 +75,7 @@ class GalleryViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
 
@@ -95,7 +95,7 @@ class CompanyServiceViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
 
@@ -134,7 +134,7 @@ class WorkingHoursViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
 
