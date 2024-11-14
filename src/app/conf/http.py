@@ -5,11 +5,13 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
     "http://api.clean.kg",
     "https://api.clean.kg",
+    "https://*.front.clean.kg"
 ]
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://api.clean.kg",
     "https://api.clean.kg",
+    "https://*.front.clean.kg"
 ]
 if env("DEBUG"):
     ABSOLUTE_HOST = "http://localhost:3000"
