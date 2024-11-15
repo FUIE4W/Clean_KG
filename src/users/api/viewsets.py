@@ -17,9 +17,9 @@ from users.api.serializers import (
     ResetActivateSerializer,
     UserPhoneSerializer,
     UserSerializer,
-    UserUpdateSerializer,
+    UserUpdateSerializer, ContactPersonSerializer,
 )
-from users.models import AddressModel, User
+from users.models import AddressModel, User, ContactPersonModel
 
 
 class SelfView(GenericAPIView):
@@ -110,5 +110,21 @@ class AddressViewSet(DefaultModelViewSet):
 
     def get_permissions(self):
         if self.action in ("partial_update", "update", "retrieve"):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()
+
+class ContactPersonViewSet(DefaultModelViewSet):
+    queryset = ContactPersonModel.objects.all()
+    serializer_class = ContactPersonSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return ContactPersonModel.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        return serializer.save(user=self.request.user)
+
+    def get_permissions(self):
+        if self.action in ("partial_update", "update", "retrieve", "create"):
             self.permission_classes = [IsOwner]
         return super().get_permissions()
