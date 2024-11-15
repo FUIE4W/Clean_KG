@@ -3,7 +3,7 @@ from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
 from directories.api.serializers import CitySerializer
-from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User
+from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
 from users.tasks import send_phone_activation_code_task
 
 
@@ -222,3 +222,8 @@ class AddressUpdateSerializer(serializers.ModelSerializer):
             "is_default",
             "additional_information",
         )
+
+class ContactPersonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactPersonModel
+        fields = ("id", "first_name", "last_name", "middle_name", "phone", "contact_person")

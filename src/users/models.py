@@ -135,3 +135,24 @@ class AddressContactPersonModel(TimestampedModel):
 
     def __str__(self):
         return self.contact_person
+
+
+class ContactPersonModel(TimestampedModel):
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name="contact_persons", verbose_name=_("Пользователь")
+    )
+    first_name = models.CharField(max_length=255, verbose_name=_("Имя"))
+    last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)
+    middle_name = models.CharField(
+        max_length=255, blank=True, null=True, verbose_name=_("Отчество")
+    )
+    contact_person = models.CharField(max_length=255, verbose_name=_("Контактное лицо"))
+    phone = models.CharField(max_length=255, verbose_name=_("Телефон"))
+
+    class Meta:
+        verbose_name = "Контактное лицо"
+        verbose_name_plural = "Контактные лица"
+        db_table = "contact_persons"
+
+    def __str__(self):
+        return self.contact_person
