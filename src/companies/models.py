@@ -11,6 +11,7 @@ from companies.media_path import (
     company_before_photo,
     company_after_photo,
 )
+from companies.ru_taggit import RuTaggedItem
 
 
 class CompanyModel(TimestampedModel):
@@ -30,7 +31,7 @@ class CompanyModel(TimestampedModel):
     latitude = models.FloatField(blank=True, null=True, verbose_name=_('Широта'))
     longitude = models.FloatField(blank=True, null=True, verbose_name=_('Долгота'))
     certified_company = models.BooleanField(default=False, verbose_name=_('Сертифицированная компания'))
-    equipment = TaggableManager(verbose_name=_('Оборудование'), blank=True)
+    equipment = TaggableManager(verbose_name=_('Оборудование'), blank=True, through=RuTaggedItem)
 
     class Meta:
         verbose_name = _('Компания')
