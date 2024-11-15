@@ -17,7 +17,8 @@ from users.api.serializers import (
     ResetActivateSerializer,
     UserPhoneSerializer,
     UserSerializer,
-    UserUpdateSerializer, ContactPersonSerializer,
+    UserUpdateSerializer,
+    ContactPersonSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -113,6 +114,7 @@ class AddressViewSet(DefaultModelViewSet):
             self.permission_classes = [IsOwner]
         return super().get_permissions()
 
+
 class ContactPersonViewSet(DefaultModelViewSet):
     queryset = ContactPersonModel.objects.all()
     serializer_class = ContactPersonSerializer
@@ -125,6 +127,6 @@ class ContactPersonViewSet(DefaultModelViewSet):
         return serializer.save(user=self.request.user)
 
     def get_permissions(self):
-        if self.action in ("partial_update", "update", "retrieve", "create"):
+        if self.action in ("partial_update", "update", "retrieve"):
             self.permission_classes = [IsOwner]
         return super().get_permissions()
