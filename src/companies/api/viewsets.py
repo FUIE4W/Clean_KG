@@ -86,7 +86,6 @@ class CompanyServiceViewSet(DefaultModelViewSet):
         "create": serializers.CompanyCreateServiceSerializer,
     }
 
-
     def get_queryset(self):
         return CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'])
 
@@ -99,16 +98,15 @@ class CompanyServiceViewSet(DefaultModelViewSet):
         return super().get_permissions()
 
 
-
 class WorkingHoursViewSet(DefaultModelViewSet):
     queryset = WorkingHoursModel.objects.all()
     serializer_class = serializers.WorkingHoursSerializer
     serializer_action_classes = {
-        "list":serializers.WorkingHoursSerializer,
-        "retrieve":serializers.WorkingHoursSerializer,
-        "create":serializers.WorkingHoursCreateSerializer,
-        "update":serializers.WorkingHoursUpdateSerializer,
-        "partial_update":serializers.WorkingHoursUpdateSerializer,
+        "list": serializers.WorkingHoursSerializer,
+        "retrieve": serializers.WorkingHoursSerializer,
+        "create": serializers.WorkingHoursCreateSerializer,
+        "update": serializers.WorkingHoursUpdateSerializer,
+        "partial_update": serializers.WorkingHoursUpdateSerializer,
     }
 
     def get_queryset(self):
