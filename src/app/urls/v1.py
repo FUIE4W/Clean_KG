@@ -8,6 +8,7 @@ urlpatterns = [
     path("directories/", include("directories.urls")),
     path("companies/", include("companies.urls")),
     path("employees/", include("employees.urls")),
+    path("pages/", include("pages.urls")),
     path("schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "schema/swagger-ui/",
