@@ -47,4 +47,4 @@ class TranslateSerializer(serializers.ModelSerializer):
 class TypeOfRoomSerializer(serializers.ModelSerializer):
     class Meta:
         model = TypeOfRoomModel
-        fields = ("id", "name")
+        fields = ("id","name_ru", "name_ky", "name_en", "name")

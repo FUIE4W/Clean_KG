@@ -94,6 +94,7 @@ class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
 class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfRoomModel.objects.all()
     serializer_class = serializers.TypeOfRoomSerializer
+    search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
     @method_decorator(
