@@ -24,7 +24,7 @@ class GalleryAdmin(ModelAdmin):
 
 
 class CompanyServiceAdmin(ModelAdmin):
-    list_display = ("id", "service__name", "price", "unit")
+    list_display = ("id", "service__name", "company__name" , "price", "unit")
 
 
 class WorkingHoursAdmin(ModelAdmin):
