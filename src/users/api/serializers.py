@@ -2,13 +2,17 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
+from companies.models import CompanyModel
 from directories.api.serializers import CitySerializer
+from employees.models import EmployeeModel
 from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
 from users.tasks import send_phone_activation_code_task
 
 
 class UserSerializer(serializers.ModelSerializer):
     remote_addr = serializers.SerializerMethodField()
+    is_employee = serializers.SerializerMethodField()
+    is_owner_company = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -22,10 +26,18 @@ class UserSerializer(serializers.ModelSerializer):
             "telegram",
             "avatar",
             "remote_addr",
+            "is_employee",
+            "is_owner_company"
         )
 
     def get_remote_addr(self, obj):
         return self.context["request"].META["REMOTE_ADDR"]
+
+    def get_is_employee(self, obj):
+        return EmployeeModel.objects.filter(user=obj).exists()
+
+    def get_is_owner_company(self, obj):
+        return CompanyModel.objects.filter(owner=obj).exists()
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
@@ -222,6 +234,7 @@ class AddressUpdateSerializer(serializers.ModelSerializer):
             "is_default",
             "additional_information",
         )
+
 
 class ContactPersonSerializer(serializers.ModelSerializer):
     class Meta:
