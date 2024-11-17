@@ -95,4 +95,12 @@ class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfRoomModel.objects.all()
     serializer_class = serializers.TypeOfRoomSerializer
 
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
 
