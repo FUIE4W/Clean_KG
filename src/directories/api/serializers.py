@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from taggit.models import Tag
 from app.api.serializers import RecursiveField
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel, TypeOfRoomModel
 
 
 class CitySerializer(serializers.ModelSerializer):
@@ -44,3 +44,7 @@ class TranslateSerializer(serializers.ModelSerializer):
         fields = ('id', 'name', 'key_values')
 
 
+class TypeOfRoomSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TypeOfRoomModel
+        fields = ("id", "name")

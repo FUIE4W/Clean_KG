@@ -3,7 +3,7 @@ from modeltranslation.admin import TranslationAdmin
 from mptt.admin import DraggableMPTTAdmin
 
 from app.admin import ModelAdmin
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel, TypeOfRoomModel
 
 
 class CityAdmin(ModelAdmin):
@@ -65,9 +65,12 @@ class KeyValueAdmin(admin.ModelAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
+class TypeOfRoomAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
 
 admin.site.register(CityModel, CityAdmin)
 admin.site.register(CategoryModel, CategoryAdmin)
 admin.site.register(ServiceModel, ServiceAdmin)
 admin.site.register(KeyModel, KeyAdmin)
 admin.site.register(KeyValueModel, KeyValueAdmin)
+admin.site.register(TypeOfRoomModel, TypeOfRoomAdmin)

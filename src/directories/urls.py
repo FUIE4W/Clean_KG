@@ -11,6 +11,7 @@ router.register("categories", viewsets.CategoryViewSet, "categories")
 router.register("services", viewsets.ServiceViewSet, "services")
 router.register("tags", viewsets.TagViewSet, "tags")
 router.register('translate', viewsets.TranslateVieSet, 'translate')
+router.register("typs-of-rooms", viewsets.TypeOfRoomViewSet, "typs-of-rooms")
 
 urlpatterns = [
     path("", include(router.urls)),

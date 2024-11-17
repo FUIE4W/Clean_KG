@@ -21,6 +21,17 @@ class CityModel(TimestampedModel):
         return self.name
 
 
+class TypeOfRoomModel(TimestampedModel):
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+
+    class Meta:
+        verbose_name = _("Тип помещения ")
+        verbose_name_plural = _("Тип помещения ")
+        db_table = "typeof_rooms"
+
+        def __str__(self):
+            return self.name
+
 class CategoryModel(MPTTModel, TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
     icon = models.FileField(upload_to=category_icon_upload_path, validators=[validate_svg])
