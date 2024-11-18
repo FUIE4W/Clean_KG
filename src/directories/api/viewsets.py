@@ -11,7 +11,7 @@ from companies.api.serializers import FaqSerializer
 from companies.models import FaqModel
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, TypeOfRoomModel
 from users.api.permissions import IsOwner
 
 
@@ -90,3 +90,18 @@ class TranslateVieSet(mixins.ListModelMixin, GenericViewSet):
 class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = FaqModel.objects.all()
     serializer_class = FaqSerializer
+
+class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = TypeOfRoomModel.objects.all()
+    serializer_class = serializers.TypeOfRoomSerializer
+    search_fields = ["name_ru", "name_ky", "name_en"]
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
