@@ -1,10 +1,24 @@
 from django_filters import rest_framework as filters
 
 from companies.models import CompanyModel
+from directories.models import CategoryModel
 
 
 class CompanyFilter(filters.FilterSet):
+    category_id = filters.CharFilter(method='filter_by_category_id')
 
     class Meta:
         model = CompanyModel
-        fields = ['services__service_id']
+        fields = ['category_id', 'services__service_id']
+
+    def filter_by_category_id(self, queryset, name, value):
+        lookup = '__'.join(['services__service__category_id', 'in'])
+        if value:
+            categories = CategoryModel.objects.filter(pk=value)
+            categories_ids = []
+            for category in categories:
+                for id in category.get_descendants(include_self=True):
+                    categories_ids.append(id)
+            return queryset.filter(**{lookup: categories_ids}).distinct()
+        else:
+            return queryset.filter(**{})
