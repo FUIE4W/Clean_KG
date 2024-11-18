@@ -91,13 +91,17 @@ class CompanyServiceModel(TimestampedModel):
     unit = models.CharField(max_length=255, choices=UnitChoices.choices, default=UnitChoices.UNIT,
                             verbose_name=_('Единица измерения'))
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Цена'))
+    typeof_rooms = models.ManyToManyField(
+        to='directories.TypeOfRoomModel',
+        related_name='company_services',
+        verbose_name=_('Тип помещения')
+    )
 
     class Meta:
         verbose_name = _('Услуга компании')
         verbose_name_plural = _('Услуги компании')
         db_table = 'company_services'
         unique_together = ('company', 'service')
-
 
     def __str__(self):
         return self.service.name

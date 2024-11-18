@@ -29,13 +29,15 @@ class TypeOfRoomModel(TimestampedModel):
         verbose_name_plural = _("Тип помещения ")
         db_table = "typeof_rooms"
 
-        def __str__(self):
-            return self.name
+    def __str__(self):
+        return self.name
+
 
 class CategoryModel(MPTTModel, TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
     icon = models.FileField(upload_to=category_icon_upload_path, validators=[validate_svg])
     parent = TreeForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children')
+    typeof_rooms = models.ManyToManyField(TypeOfRoomModel, related_name="categories", verbose_name=_("Тип помещения"))
 
     class Meta:
         verbose_name = _("Категория")
