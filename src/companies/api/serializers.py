@@ -51,17 +51,20 @@ class CompanyServiceSerializer(serializers.ModelSerializer):
         model = CompanyServiceModel
         fields = ("id", "service", "unit", "price")
 
+        def create(self, validated_data):
+            try:
+                return CompanyServiceModel.objects.create(**validated_data)
+            except IntegrityError:
+                raise serializers.ValidationError(
+                    _("Услуга компании с такими значениями полей Компания и Услуга уже существует."))
 
-class CompanyCreateServiceSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = CompanyServiceModel
-        fields = ("id", "service", "unit", "price", "typeof_rooms")
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
-    company_name = serializers.CharField(source="company.name", read_only=True)
+    company_name = serializers.CharField(source="company_name", read_only=True)
     class Meta:
         model = CompanyServiceModel
-        fields = ("id","company_name", "service", "unit", "price", "typeof_rooms")
+        fields = ("id", "company_name" ,"service", "unit", "price", "typeof_rooms")
+
 
 class WorkingHoursSerializer(serializers.ModelSerializer):
     class Meta:
