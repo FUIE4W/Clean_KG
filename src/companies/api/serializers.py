@@ -60,7 +60,7 @@ class CompanyServiceSerializer(serializers.ModelSerializer):
 
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
-    company_name = serializers.CharField(source="company_name", read_only=True)
+    company_name = serializers.CharField(source="company.name", read_only=True)
     class Meta:
         model = CompanyServiceModel
         fields = ("id", "company_name" ,"service", "unit", "price", "typeof_rooms")
