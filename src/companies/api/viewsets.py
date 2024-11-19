@@ -84,6 +84,10 @@ class CompanyServiceViewSet(DefaultModelViewSet):
     serializer_class = serializers.CompanyServiceSerializer
     serializer_action_classes = {
         "create": serializers.CompanyCreateServiceSerializer,
+        "update": serializers.CompanyCreateServiceSerializer,
+        "partial_update": serializers.CompanyCreateServiceSerializer,
+        "list":serializers.CompanyListServiceSerializer,
+        "retrieve": serializers.CompanyListServiceSerializer,
     }
 
     def get_queryset(self):
