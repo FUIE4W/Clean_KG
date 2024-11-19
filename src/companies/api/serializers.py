@@ -11,6 +11,7 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
 )
+from directories.api.serializers import TypeOfRoomSerializer
 from employees.models import EmployeeModel
 
 
@@ -44,25 +45,32 @@ class GallerySerializer(serializers.ModelSerializer):
         fields = ("id", "before_photo", "after_photo")
 
 
-class CompanyServiceSerializer(serializers.ModelSerializer):
-    service = serializers.StringRelatedField(source="service.name")
-
-    class Meta:
-        model = CompanyServiceModel
-        fields = ("id", "service", "unit", "price")
-
-
 class CompanyCreateServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyServiceModel
-        fields = ("id", "service", "unit", "price")
+        fields = ("id", "service", "unit", "price", "typeof_rooms")
 
-    def create(self, validated_data):
-        try:
-            return CompanyServiceModel.objects.create(**validated_data)
-        except IntegrityError:
-            raise serializers.ValidationError(
-                _("Услуга компании с такими значениями полей Компания и Услуга уже существует."))
+        def create(self, validated_data):
+            try:
+                return CompanyServiceModel.objects.create(**validated_data)
+            except IntegrityError:
+                raise serializers.ValidationError(
+                    _("Услуга компании с такими значениями полей Компания и Услуга уже существует."))
+
+
+class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyServiceModel
+        fields = ("id", "unit", "price", "typeof_rooms")
+
+
+class CompanyListServiceSerializer(serializers.ModelSerializer):
+    service = serializers.StringRelatedField(source="service.name")
+    typeof_rooms = TypeOfRoomSerializer(many=True)
+
+    class Meta:
+        model = CompanyServiceModel
+        fields = ("id", "company", "service", "unit", "price", "typeof_rooms")
 
 
 class WorkingHoursSerializer(serializers.ModelSerializer):

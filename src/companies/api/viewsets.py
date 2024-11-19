@@ -81,9 +81,13 @@ class GalleryViewSet(DefaultModelViewSet):
 
 class CompanyServiceViewSet(DefaultModelViewSet):
     queryset = CompanyServiceModel.objects.all()
-    serializer_class = serializers.CompanyServiceSerializer
+    serializer_class = serializers.CompanyListServiceSerializer
     serializer_action_classes = {
         "create": serializers.CompanyCreateServiceSerializer,
+        "update": serializers.CompanyUpdateServiceSerializer,
+        "partial_update": serializers.CompanyUpdateServiceSerializer,
+        "list":serializers.CompanyListServiceSerializer,
+        "retrieve": serializers.CompanyListServiceSerializer,
     }
 
     def get_queryset(self):
