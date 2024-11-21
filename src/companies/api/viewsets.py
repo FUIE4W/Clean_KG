@@ -166,6 +166,6 @@ class CounterPartyViewSet(DefaultModelViewSet):
         return serializer.save(company_id=self.kwargs['company_id'])
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update", "destroy"):
+        if self.action in ("create", "update", "partial_update", "destroy", "list", "retrieve"):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
