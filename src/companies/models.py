@@ -1,10 +1,12 @@
+from attr.validators import max_len
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
-from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices
+from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices, CounterPartyChoices
 from companies.media_path import (
     company_logo_upload_path,
     company_background_photo_upload_path,
@@ -151,3 +153,35 @@ class WorkingHoursModel(models.Model):
 
     def __str__(self):
         return f"{self.get_day_display()}: {self.start_time} - {self.end_time}" if not self.is_closed else f"{self.get_day_display()}: Выходной"
+
+class CounterPartyModel(TimestampedModel):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='counter_parties',
+        verbose_name=_("Компания")
+    )
+    type_counterparty = models.CharField(
+        max_length=12,
+        choices=CounterPartyChoices.choices,
+        verbose_name=_("Тип контрагента"),
+        default=CounterPartyChoices.INDIVIDUAL
+    )
+    inn = models.IntegerField(verbose_name=_("ИНН"), help_text="Введите 14 чисел")
+    organization_name = models.CharField(max_length=255, verbose_name=_('Название организаций'))
+    phone = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Телефон'))
+    field_activity = models.CharField(max_length=255, verbose_name=_("Основная сфера деятельности"))
+    description = models.TextField(max_length=255,blank=True, null=True, verbose_name=_("Описание"))
+    is_blacklisted = models.BooleanField(default=False,blank=True,verbose_name=_("В черном списке"))
+    blacklist_reason = models.TextField(blank=True, null=True, verbose_name=_("Причина почему в черном списке"))
+
+
+    class Meta:
+        verbose_name = _("Контрагент")
+        verbose_name_plural = _("Контрагент")
+        db_table = 'counter_parties'
+
+    def __str__(self):
+        return str(self.inn)
+
+

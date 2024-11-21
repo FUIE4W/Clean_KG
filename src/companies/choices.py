@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
+
 class SocialNetworkChoices(models.TextChoices):
     INSTAGRAM = "instagram", _("Instagram")
     FACEBOOK = "facebook", _("Facebook")
@@ -25,3 +26,7 @@ class WorkingHoursDayChoices(models.TextChoices):
     FRIDAY = "friday", _("Пятница")
     SATURDAY = "saturday", _("Суббота")
     SUNDAY = "sunday", _("Воскресенье")
+
+class CounterPartyChoices(models.TextChoices):
+    LEGAL_ENTITY = "legal_entity", _("Юридическое лицо")
+    INDIVIDUAL = "individual", _("Физическое лицо")

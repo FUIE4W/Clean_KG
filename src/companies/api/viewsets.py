@@ -14,7 +14,7 @@ from companies.models import (
     SocialNetworkModel,
     GalleryModel,
     CompanyServiceModel,
-    WorkingHoursModel,
+    WorkingHoursModel, CounterPartyModel,
 )
 from employees.models import EmployeeModel
 
@@ -86,7 +86,7 @@ class CompanyServiceViewSet(DefaultModelViewSet):
         "create": serializers.CompanyCreateServiceSerializer,
         "update": serializers.CompanyUpdateServiceSerializer,
         "partial_update": serializers.CompanyUpdateServiceSerializer,
-        "list":serializers.CompanyListServiceSerializer,
+        "list": serializers.CompanyListServiceSerializer,
         "retrieve": serializers.CompanyListServiceSerializer,
     }
 
@@ -146,3 +146,26 @@ class EmployeeViewSet(mixins.ListModelMixin, GenericViewSet):
 
     def get_queryset(self):
         return EmployeeModel.objects.filter(company_id=self.kwargs['company_id'])
+
+
+class CounterPartyViewSet(DefaultModelViewSet):
+    queryset = CounterPartyModel.objects.all()
+    serializer_class = serializers.CounterPartySerializer
+    serializer_action_classes = {
+        "create": serializers.CounterPartyCreateSerializer,
+        "update": serializers.CounterPartyUpdateSerializer,
+        "partial_update": serializers.CounterPartyUpdateSerializer,
+        "list": serializers.CounterPartySerializer,
+        "retrieve": serializers.CounterPartySerializer,
+    }
+
+    def get_queryset(self):
+        return CounterPartyModel.objects.filter(company_id=self.kwargs['company_id'])
+
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwnerCompany]
+        return super().get_permissions()
