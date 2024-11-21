@@ -1,5 +1,4 @@
 from django.db import IntegrityError
-from mypy.plugins import attrs
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
 from taggit.serializers import TagListSerializerField
