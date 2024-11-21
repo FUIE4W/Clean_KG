@@ -1,4 +1,5 @@
 from django.db import IntegrityError
+from mypy.plugins import attrs
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
 from taggit.serializers import TagListSerializerField
@@ -10,6 +11,7 @@ from companies.models import (
     GalleryModel,
     CompanyServiceModel,
     WorkingHoursModel,
+    CounterPartyModel,
 )
 from directories.api.serializers import TypeOfRoomSerializer
 from employees.models import EmployeeModel
@@ -111,3 +113,56 @@ class EmployeeSerializer(serializers.ModelSerializer):
     class Meta:
         model = EmployeeModel
         fields = ('id', 'first_name', 'last_name', 'avatar')
+
+
+class CounterPartySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CounterPartyModel
+        fields = (
+            "id",
+            "type_counterparty",
+            "inn",
+            "organization_name",
+            "phone",
+            "field_activity",
+            "description",
+            "is_blacklisted",
+            "blacklist_reason",
+        )
+
+
+class CounterPartyCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CounterPartyModel
+        fields = (
+            "id",
+            "type_counterparty",
+            "inn",
+            "organization_name",
+            "phone",
+            "field_activity",
+            "description"
+        )
+
+
+class CounterPartyUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CounterPartyModel
+        fields = (
+            "id",
+            "type_counterparty",
+            "inn",
+            "organization_name",
+            "phone",
+            "field_activity",
+            "description",
+            "is_blacklisted",
+            "blacklist_reason"
+        )
+
+    def validate(self, data):
+        if data.get("is_blacklisted") and not data.get("blacklist_reason"):
+            raise serializers.ValidationError(
+                {"blacklist_reason": "Необходимо указать причину для добавления в черный список."}
+            )
+        return data
