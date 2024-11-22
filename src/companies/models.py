@@ -154,6 +154,7 @@ class WorkingHoursModel(models.Model):
     def __str__(self):
         return f"{self.get_day_display()}: {self.start_time} - {self.end_time}" if not self.is_closed else f"{self.get_day_display()}: Выходной"
 
+
 class CounterPartyModel(TimestampedModel):
     company = models.ForeignKey(
         to='companies.CompanyModel',
@@ -171,10 +172,9 @@ class CounterPartyModel(TimestampedModel):
     organization_name = models.CharField(max_length=255, verbose_name=_('Название организаций'))
     phone = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Телефон'))
     field_activity = models.CharField(max_length=255, verbose_name=_("Основная сфера деятельности"))
-    description = models.TextField(max_length=255,blank=True, null=True, verbose_name=_("Описание"))
-    is_blacklisted = models.BooleanField(default=False,blank=True,verbose_name=_("В черном списке"))
+    description = models.TextField(max_length=255, blank=True, null=True, verbose_name=_("Описание"))
+    is_blacklisted = models.BooleanField(default=False, blank=True, verbose_name=_("В черном списке"))
     blacklist_reason = models.TextField(blank=True, null=True, verbose_name=_("Причина почему в черном списке"))
-
 
     class Meta:
         verbose_name = _("Контрагент")
@@ -183,5 +183,3 @@ class CounterPartyModel(TimestampedModel):
 
     def __str__(self):
         return str(self.inn)
-
-
