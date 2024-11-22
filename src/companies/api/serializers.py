@@ -48,7 +48,7 @@ class GallerySerializer(serializers.ModelSerializer):
 class CompanyCreateServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyServiceModel
-        fields = ("id", "service", "unit", "price", "typeof_rooms")
+        fields = ("id", "service", "unit", "price", "typeof_rooms", "icon")
 
         def create(self, validated_data):
             try:
@@ -61,7 +61,7 @@ class CompanyCreateServiceSerializer(serializers.ModelSerializer):
 class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyServiceModel
-        fields = ("id", "unit", "price", "typeof_rooms")
+        fields = ("id", "unit", "price", "typeof_rooms", "icon")
 
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
