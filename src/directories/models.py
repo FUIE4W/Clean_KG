@@ -38,6 +38,7 @@ class CategoryModel(MPTTModel, TimestampedModel):
     icon = models.FileField(upload_to=category_icon_upload_path, validators=[validate_svg])
     parent = TreeForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children')
     typeof_rooms = models.ManyToManyField(TypeOfRoomModel, related_name="categories", verbose_name=_("Тип помещения"))
+    additionally = models.BooleanField(default=False, verbose_name=_("Дополнительно"))
 
     class Meta:
         verbose_name = _("Категория")
