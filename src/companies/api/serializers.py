@@ -19,6 +19,7 @@ from employees.models import EmployeeModel
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
     services = serializers.SerializerMethodField()
+    is_favorite = serializers.SerializerMethodField()
 
     class Meta:
         model = CompanyModel
@@ -26,6 +27,12 @@ class CompanySerializer(serializers.ModelSerializer):
 
     def get_services(self, obj):
         return [service.service.name for service in obj.services.all().order_by("-id")[:6]]
+
+    def get_is_favorite(self, obj):
+        request = self.context.get("request")
+        if request and request.user.is_authenticated:
+            return obj.favorited_by.filter(user=request.user).exists()
+        return False
 
 
 class FaqSerializer(serializers.ModelSerializer):
@@ -110,9 +117,17 @@ class WorkingHoursUpdateSerializer(serializers.ModelSerializer):
 
 
 class EmployeeSerializer(serializers.ModelSerializer):
+    is_favorite = serializers.SerializerMethodField()
+
     class Meta:
         model = EmployeeModel
-        fields = ('id', 'first_name', 'last_name', 'avatar')
+        fields = ('id', 'first_name', 'last_name', 'avatar', 'is_favorite')
+
+    def get_is_favorite(self, obj):
+        request = self.context.get("request")
+        if request and request.user.is_authenticated:
+            return obj.favorited_by.filter(user=request.user).exists()
+        return False
 
 
 class CounterPartySerializer(serializers.ModelSerializer):

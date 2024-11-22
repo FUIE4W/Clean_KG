@@ -1,0 +1,23 @@
+from rest_framework import viewsets, mixins
+from rest_framework.permissions import IsAuthenticated
+
+from favorites.api import serializers
+from app.api.viewsets import ResponseWithRetrieveSerializerMixin
+from favorites.models import FavoriteModel
+
+
+class FavoriteViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    viewsets.GenericViewSet):
+    permission_classes = [IsAuthenticated]
+    serializer_class = serializers.FavoriteSerializer
+    queryset = FavoriteModel.objects.all()
+
+    def get_queryset(self):
+        return FavoriteModel.objects.filter(user=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
