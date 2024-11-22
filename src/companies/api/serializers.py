@@ -67,11 +67,12 @@ class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
     service = serializers.StringRelatedField(source="service.name")
+    icon = serializers.StringRelatedField(source="service.icon")
     typeof_rooms = TypeOfRoomSerializer(many=True)
 
     class Meta:
         model = CompanyServiceModel
-        fields = ("id", "company", "service", "unit", "price", "typeof_rooms")
+        fields = ("id", "company", "service", "unit", "price", "typeof_rooms", "icon")
 
 
 class WorkingHoursSerializer(serializers.ModelSerializer):
