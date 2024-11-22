@@ -97,3 +97,34 @@ class KeyValueModel(models.Model):
 def create_key_value(sender, instance, created, **kwargs):
     if created:
         KeyValueModel.objects.create(key=instance)
+
+
+class ServicesAdditionalDetailsModel(TimestampedModel):
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+    description = models.TextField(blank=True, null=True, verbose_name=_("Описание"))
+
+
+    class Meta:
+        verbose_name = _("Дополнительная деталь услуг")
+        verbose_name_plural = _("Дополнительные детали услуг")
+        db_table = "services_additional_details"
+
+    def __str__(self):
+        return self.name
+
+class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
+    additional_details = models.ForeignKey(
+        ServicesAdditionalDetailsModel,
+        on_delete=models.CASCADE,
+        related_name="services",
+        verbose_name=_("Услуги и дополнительные детали выбора")
+    )
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+
+    class Meta:
+        verbose_name = _("Выбор дополнительной детали")
+        verbose_name_plural = _("Выборы дополнительных деталей")
+        db_table = "services_additional_details_selection"
+
+    def __str__(self):
+        return self.additional_details.name
