@@ -107,7 +107,7 @@ class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
         return super().dispatch(request, *args, **kwargs)
 
 class ServicesAdditionalDetailsListView(mixins.ListModelMixin, GenericViewSet):
-    queryset = ServicesAdditionalDetailsModel.objects.prefetch_related("services")
+    queryset = ServicesAdditionalDetailsModel.objects.all()
     serializer_class = serializers.ServicesAdditionalDetailsSerializer
     search_fields = ["name_ru", "name_ky", "name_en"]
 

@@ -55,14 +55,14 @@ class TypeOfRoomSerializer(serializers.ModelSerializer):
 class ServicesAdditionalDetailsSelectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServicesAdditionalDetailsSelectionModel
-        fields = ("id", "name")
+        fields = ("id", "name_ru", "name_ky", "name_en")
 
 class ServicesAdditionalDetailsSerializer(serializers.ModelSerializer):
     services = ServicesAdditionalDetailsSelectionSerializer(many=True, read_only=True)
     class Meta:
         model = ServicesAdditionalDetailsModel
         fields = (
-            "id", "name","name_ru", "name_ky", "name_en",
+            "id", "name_ru", "name_ky", "name_en",
             "description_ru", "description_ky", "description_en",
             "services"
         )

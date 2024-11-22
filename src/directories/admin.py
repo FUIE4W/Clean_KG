@@ -80,11 +80,16 @@ class TypeOfRoomAdmin(TranslationAdmin):
             'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
         }
 
+class ServicesAdditionalDetailsSelectionInline(admin.TabularInline):
+    model = ServicesAdditionalDetailsSelectionModel
+    extra = 1
+
+
 class ServicesAdditionalDetailsAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "description")
-    search_fields = ("name_ru", "name_ky", "name_en", "description_ru", "description_ky", "description_en")
-    list_filter = ("name",)
-    ordering = ("name",)
+    model = ServicesAdditionalDetailsModel
+    fields = ("name",)
+    inlines = [ServicesAdditionalDetailsSelectionInline]
+
 
 class ServicesAdditionalDetailsSelectionAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "additional_details")

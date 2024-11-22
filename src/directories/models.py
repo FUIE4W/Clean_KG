@@ -121,10 +121,11 @@ class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
     )
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
 
+
     class Meta:
         verbose_name = _("Выбор дополнительной детали")
         verbose_name_plural = _("Выборы дополнительных деталей")
         db_table = "services_additional_details_selection"
 
     def __str__(self):
-        return self.additional_details.name
+        return self.name
