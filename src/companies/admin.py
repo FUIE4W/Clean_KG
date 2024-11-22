@@ -2,7 +2,7 @@ from django.contrib import admin
 
 from app.admin import ModelAdmin
 from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel, \
-    WorkingHoursModel
+    WorkingHoursModel, CounterPartyModel
 
 
 class CompanyAdmin(ModelAdmin):
@@ -24,12 +24,22 @@ class GalleryAdmin(ModelAdmin):
 
 
 class CompanyServiceAdmin(ModelAdmin):
-    list_display = ("id", "service__name", "company__name" , "price", "unit" )
+    list_display = ("id", "service__name", "company__name", "price", "unit")
     list_filter = ("company",)
 
 
 class WorkingHoursAdmin(ModelAdmin):
     list_display = ("id", "company__name", "day", "start_time", "end_time")
+
+
+class CounterPartAdmin(ModelAdmin):
+    list_display = (
+        "id",
+        "inn",
+        "phone",
+        "is_blacklisted"
+    )
+    search_fields = ("inn", "phone")
 
 
 admin.site.register(CompanyModel, CompanyAdmin)
@@ -38,3 +48,4 @@ admin.site.register(SocialNetworkModel, SocialNetworkAdmin)
 admin.site.register(GalleryModel, GalleryAdmin)
 admin.site.register(CompanyServiceModel, CompanyServiceAdmin)
 admin.site.register(WorkingHoursModel, WorkingHoursAdmin)
+admin.site.register(CounterPartyModel, CounterPartAdmin)
