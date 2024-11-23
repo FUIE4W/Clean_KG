@@ -1,10 +1,18 @@
 from django.contrib import admin
-from modeltranslation.admin import TranslationAdmin
+from modeltranslation.admin import TranslationAdmin, TranslationTabularInline
 from mptt.admin import DraggableMPTTAdmin
 
 from app.admin import ModelAdmin
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel, TypeOfRoomModel, \
-    ServicesAdditionalDetailsModel, ServicesAdditionalDetailsSelectionModel
+from directories.models import (
+    CityModel,
+    CategoryModel,
+    ServiceModel,
+    KeyModel,
+    KeyValueModel,
+    TypeOfRoomModel,
+    ServicesAdditionalDetailsModel,
+    ServicesAdditionalDetailsSelectionModel
+)
 
 
 class CityAdmin(ModelAdmin):
@@ -80,22 +88,25 @@ class TypeOfRoomAdmin(TranslationAdmin):
             'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
         }
 
-class ServicesAdditionalDetailsSelectionInline(admin.TabularInline):
+
+class ServicesAdditionalDetailsSelectionInline(TranslationTabularInline):
     model = ServicesAdditionalDetailsSelectionModel
     extra = 1
 
 
-class ServicesAdditionalDetailsAdmin(admin.ModelAdmin):
-    model = ServicesAdditionalDetailsModel
-    fields = ("name",)
+class ServicesAdditionalDetailsAdmin(TranslationAdmin):
     inlines = [ServicesAdditionalDetailsSelectionInline]
+    list_display = ("id", "name")
 
-
-class ServicesAdditionalDetailsSelectionAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "additional_details")
-    search_fields = ("name",)
-    list_filter = ("additional_details",)
-    ordering = ("name",)
+    class Media:
+        js = (
+            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
+            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
+            'modeltranslation/js/tabbed_translation_fields.js',
+        )
+        css = {
+            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+        }
 
 
 admin.site.register(CityModel, CityAdmin)
@@ -105,4 +116,3 @@ admin.site.register(KeyModel, KeyAdmin)
 admin.site.register(KeyValueModel, KeyValueAdmin)
 admin.site.register(TypeOfRoomModel, TypeOfRoomAdmin)
 admin.site.register(ServicesAdditionalDetailsModel, ServicesAdditionalDetailsAdmin)
-admin.site.register(ServicesAdditionalDetailsSelectionModel, ServicesAdditionalDetailsSelectionAdmin)

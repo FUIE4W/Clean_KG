@@ -103,7 +103,6 @@ class ServicesAdditionalDetailsModel(TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
     description = models.TextField(blank=True, null=True, verbose_name=_("Описание"))
 
-
     class Meta:
         verbose_name = _("Дополнительная деталь услуг")
         verbose_name_plural = _("Дополнительные детали услуг")
@@ -111,6 +110,7 @@ class ServicesAdditionalDetailsModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
 
 class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
     additional_details = models.ForeignKey(
@@ -120,7 +120,6 @@ class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
         verbose_name=_("Услуги и дополнительные детали выбора")
     )
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
-
 
     class Meta:
         verbose_name = _("Выбор дополнительной детали")
