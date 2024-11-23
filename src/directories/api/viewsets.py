@@ -121,3 +121,19 @@ class ServicesAdditionalDetailsListView(mixins.ListModelMixin, GenericViewSet):
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
+
+
+class CategoriesAllViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = CategoryModel.objects.all()
+    serializer_class = serializers.CategoriesAllSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
+    search_fields = ["name_ru", "name_ky", "name_en"]
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
