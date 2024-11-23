@@ -3,7 +3,8 @@ from modeltranslation.admin import TranslationAdmin
 from mptt.admin import DraggableMPTTAdmin
 
 from app.admin import ModelAdmin
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel, TypeOfRoomModel
+from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, KeyValueModel, TypeOfRoomModel, \
+    ServicesAdditionalDetailsModel, ServicesAdditionalDetailsSelectionModel
 
 
 class CityAdmin(ModelAdmin):
@@ -79,6 +80,23 @@ class TypeOfRoomAdmin(TranslationAdmin):
             'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
         }
 
+class ServicesAdditionalDetailsSelectionInline(admin.TabularInline):
+    model = ServicesAdditionalDetailsSelectionModel
+    extra = 1
+
+
+class ServicesAdditionalDetailsAdmin(admin.ModelAdmin):
+    model = ServicesAdditionalDetailsModel
+    fields = ("name",)
+    inlines = [ServicesAdditionalDetailsSelectionInline]
+
+
+class ServicesAdditionalDetailsSelectionAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "additional_details")
+    search_fields = ("name",)
+    list_filter = ("additional_details",)
+    ordering = ("name",)
+
 
 admin.site.register(CityModel, CityAdmin)
 admin.site.register(CategoryModel, CategoryAdmin)
@@ -86,3 +104,5 @@ admin.site.register(ServiceModel, ServiceAdmin)
 admin.site.register(KeyModel, KeyAdmin)
 admin.site.register(KeyValueModel, KeyValueAdmin)
 admin.site.register(TypeOfRoomModel, TypeOfRoomAdmin)
+admin.site.register(ServicesAdditionalDetailsModel, ServicesAdditionalDetailsAdmin)
+admin.site.register(ServicesAdditionalDetailsSelectionModel, ServicesAdditionalDetailsSelectionAdmin)

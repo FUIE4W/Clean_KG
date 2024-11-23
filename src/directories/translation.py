@@ -1,7 +1,7 @@
 from modeltranslation.translator import register, TranslationOptions
 
-from directories.api.viewsets import TypeOfRoomViewSet
-from directories.models import CategoryModel, ServiceModel, TypeOfRoomModel
+from directories.models import CategoryModel, ServiceModel, TypeOfRoomModel, ServicesAdditionalDetailsModel, \
+    ServicesAdditionalDetailsSelectionModel
 
 
 @register(CategoryModel)
@@ -17,3 +17,12 @@ class ServiceTranslationOptions(TranslationOptions):
 @register(TypeOfRoomModel)
 class TypeOfRoomTranslationOptions(TranslationOptions):
     fields = ('name',)
+
+@register(ServicesAdditionalDetailsModel)
+class ServicesAdditionalDetailsTranslationOptions(TranslationOptions):
+    fields = ('name', 'description')
+
+@register(ServicesAdditionalDetailsSelectionModel)
+class ServicesAdditionalDetailsSelectionTranslationOptions(TranslationOptions):
+    fields = ('name',)
+
