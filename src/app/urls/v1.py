@@ -5,7 +5,7 @@ app_name = "api_v1"
 urlpatterns = [
     path("auth/", include("a12n.urls")),
     path("users/", include("users.urls")),
-    path("directories/", include("directories.urls")),
+    path("directories/", include("directories.urls", namespace="directories")),
     path("companies/", include("companies.urls")),
     path("employees/", include("employees.urls")),
     path("pages/", include("pages.urls")),
