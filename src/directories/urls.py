@@ -3,8 +3,6 @@ from rest_framework.routers import SimpleRouter
 
 from directories.api import viewsets
 
-app_name = "directories"
-
 router = SimpleRouter()
 router.register("cities", viewsets.CityViewSet, "cities")
 router.register("categories", viewsets.CategoryViewSet, "categories")
@@ -12,8 +10,10 @@ router.register("services", viewsets.ServiceViewSet, "services")
 router.register("tags", viewsets.TagViewSet, "tags")
 router.register('translate', viewsets.TranslateVieSet, 'translate')
 router.register("typs-of-rooms", viewsets.TypeOfRoomViewSet, "typs-of-rooms")
-router.register("services-additional-details", viewsets.ServicesAdditionalDetailsListView, "services-additional-details")
+router.register("services-additional-details", viewsets.ServicesAdditionalDetailsListView,
+                "services-additional-details")
 
+app_name = "directories"
 urlpatterns = [
     path("", include(router.urls)),
 ]
