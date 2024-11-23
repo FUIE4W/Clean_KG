@@ -13,12 +13,11 @@ class CategoryViewSetTest(APITestCase):
 
         self.url = reverse('v1:directories:categories-list')
 
-    def test_list(self):
-        response = self.client.get(self.url)
-        response_data = response.json()
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response_data, {
+    def test__list(self):
+        res = self.client.get(self.url)
+        self.assertEqual(res.status_code, status.HTTP_200_OK, res.json())
+        ret = res.json()
+        self.assertEqual(ret, {
             'count': 2,
             'next': None,
             'previous': None,
