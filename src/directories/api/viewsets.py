@@ -43,7 +43,7 @@ class CategoryViewSet(mixins.ListModelMixin, GenericViewSet):
         )
     )
     def dispatch(self, request, *args, **kwargs):
-        return super().dispatch(request, *args, **kwargs)   
+        return super().dispatch(request, *args, **kwargs)
 
 
 class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -92,6 +92,7 @@ class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = FaqModel.objects.all()
     serializer_class = FaqSerializer
 
+
 class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfRoomModel.objects.all()
     serializer_class = serializers.TypeOfRoomSerializer
@@ -106,8 +107,9 @@ class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
 
+
 class ServicesAdditionalDetailsListView(mixins.ListModelMixin, GenericViewSet):
-    queryset = ServicesAdditionalDetailsModel.objects.all()
+    queryset = ServicesAdditionalDetailsModel.objects.prefetch_related("selections").all()
     serializer_class = serializers.ServicesAdditionalDetailsSerializer
     search_fields = ["name_ru", "name_ky", "name_en"]
 

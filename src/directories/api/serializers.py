@@ -48,8 +48,7 @@ class TranslateSerializer(serializers.ModelSerializer):
 class TypeOfRoomSerializer(serializers.ModelSerializer):
     class Meta:
         model = TypeOfRoomModel
-        fields = ("id","name_ru", "name_ky", "name_en")
-
+        fields = ("id", "name_ru", "name_ky", "name_en")
 
 
 class ServicesAdditionalDetailsSelectionSerializer(serializers.ModelSerializer):
@@ -57,12 +56,19 @@ class ServicesAdditionalDetailsSelectionSerializer(serializers.ModelSerializer):
         model = ServicesAdditionalDetailsSelectionModel
         fields = ("id", "name_ru", "name_ky", "name_en")
 
+
 class ServicesAdditionalDetailsSerializer(serializers.ModelSerializer):
-    services = ServicesAdditionalDetailsSelectionSerializer(many=True, read_only=True)
+    selections = ServicesAdditionalDetailsSelectionSerializer(many=True)
+
     class Meta:
         model = ServicesAdditionalDetailsModel
         fields = (
-            "id", "name_ru", "name_ky", "name_en",
-            "description_ru", "description_ky", "description_en",
-            "services"
+            "id",
+            "name_ru",
+            "name_ky",
+            "name_en",
+            "description_ru",
+            "description_ky",
+            "description_en",
+            "selections"
         )

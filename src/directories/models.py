@@ -116,7 +116,7 @@ class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
     additional_details = models.ForeignKey(
         ServicesAdditionalDetailsModel,
         on_delete=models.CASCADE,
-        related_name="services",
+        related_name="selections",
         verbose_name=_("Услуги и дополнительные детали выбора")
     )
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
