@@ -89,7 +89,12 @@ class CompanyServiceModel(TimestampedModel):
         related_name='services',
         verbose_name=_('Компания')
     )
-    service = models.ForeignKey(to='directories.ServiceModel', on_delete=models.CASCADE, verbose_name=_('Услуга'))
+    service = models.ForeignKey(
+        to='directories.ServiceModel',
+        on_delete=models.CASCADE,
+        verbose_name=_('Услуга'),
+        related_name='company_services'
+    )
     unit = models.CharField(max_length=255, choices=UnitChoices.choices, default=UnitChoices.UNIT,
                             verbose_name=_('Единица измерения'))
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_('Цена'))

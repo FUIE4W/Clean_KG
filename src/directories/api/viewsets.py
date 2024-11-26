@@ -1,3 +1,4 @@
+from django.db.models.aggregates import Min, Max
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
@@ -11,9 +12,14 @@ from companies.api.serializers import FaqSerializer
 from companies.models import FaqModel
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
-from directories.models import CityModel, CategoryModel, ServiceModel, KeyModel, TypeOfRoomModel, \
+from directories.models import (
+    CityModel,
+    CategoryModel,
+    ServiceModel,
+    KeyModel,
+    TypeOfRoomModel,
     ServicesAdditionalDetailsModel
-from users.api.permissions import IsOwner
+)
 
 
 class CityViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -61,6 +67,27 @@ class ServiceViewSet(mixins.ListModelMixin, GenericViewSet):
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
+
+
+class ServiceAllViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = ServiceModel.objects.all()
+    serializer_class = serializers.ServiceAllSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
+    search_fields = ["name_ru", "name_ky", "name_en"]
+    filterset_class = ServiceFilter
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self):
+        return ServiceModel.objects.filter(company_services__isnull=False).annotate(
+            min_price=Min('company_services__price'), max_price=Max('company_services__price'))
 
 
 class TagViewSet(mixins.ListModelMixin, GenericViewSet):
