@@ -33,6 +33,21 @@ class ServiceSerializer(serializers.ModelSerializer):
         fields = ("id", "name_ru", "name_ky", "name_en", "icon")
 
 
+class ServiceAllSerializer(serializers.ModelSerializer):
+    min_price = serializers.SerializerMethodField()
+    max_price = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ServiceModel
+        fields = ("id", "name_ru", "name_ky", "name_en", "icon", "min_price", "max_price")
+
+    def get_min_price(self, obj):
+        return obj.company_services.all().order_by('price').first().price
+
+    def get_max_price(self, obj):
+        return obj.company_services.all().order_by('-price').first().price
+
+
 class TagSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tag
