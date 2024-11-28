@@ -51,7 +51,7 @@ class CategoryModel(MPTTModel, TimestampedModel):
 
 class ServiceModel(TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
-    icon = models.FileField(upload_to=service_icon_upload_path, validators=[validate_svg])
+    icon = models.FileField(upload_to=service_icon_upload_path, validators=[validate_svg], null=True, blank=True)
     category = models.ForeignKey(
         CategoryModel,
         on_delete=models.CASCADE,
