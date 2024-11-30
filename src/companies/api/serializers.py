@@ -13,6 +13,7 @@ from companies.models import (
     CounterPartyModel,
 )
 from directories.api.serializers import TypeOfRoomSerializer
+from directories.models import CategoryModel
 from employees.models import EmployeeModel
 
 
@@ -181,3 +182,9 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
                 {"blacklist_reason": "Необходимо указать причину для добавления в черный список."}
             )
         return data
+
+
+class CompanyCategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CategoryModel
+        fields = ("id", "name", "icon")

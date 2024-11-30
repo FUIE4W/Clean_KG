@@ -16,6 +16,7 @@ router.register("(?P<company_id>[^/.]+)/company-services", viewsets.CompanyServi
 router.register("(?P<company_id>[^/.]+)/working-hours", viewsets.WorkingHoursViewSet, "working_hours")
 router.register("(?P<company_id>[^/.]+)/employees", viewsets.EmployeeViewSet, "employees")
 router.register(r"(?P<company_id>[^/.]+)/counterparties", viewsets.CounterPartyViewSet, basename="counterparties")
+router.register(r"(?P<company_id>[^/.]+)/categories", viewsets.CompanyCategoryViewSet, basename="company_categories")
 
 urlpatterns = [
     path('', include(router.urls)),
