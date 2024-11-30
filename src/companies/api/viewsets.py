@@ -14,8 +14,10 @@ from companies.models import (
     SocialNetworkModel,
     GalleryModel,
     CompanyServiceModel,
-    WorkingHoursModel, CounterPartyModel,
+    WorkingHoursModel,
+    CounterPartyModel,
 )
+from directories.models import CategoryModel
 from employees.models import EmployeeModel
 
 
@@ -170,3 +172,14 @@ class CounterPartyViewSet(DefaultModelViewSet):
         if self.action in ("create", "update", "partial_update", "destroy", "list", "retrieve"):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
+
+
+class CompanyCategoryViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = CategoryModel.objects.all()
+    serializer_class = serializers.CompanyCategorySerializer
+
+    def get_queryset(self):
+        categories_ids = CategoryModel.objects.filter(
+            services__company_services__company_id=self.kwargs['company_id']
+        ).values_list('parent_id', flat=True)
+        return CategoryModel.objects.filter(id__in=categories_ids)
