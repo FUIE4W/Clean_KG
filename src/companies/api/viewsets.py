@@ -6,7 +6,7 @@ from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
-from companies.api.filters import CompanyFilter
+from companies.api.filters import CompanyFilter, CompanyServiceFilter
 from companies.api.permissions import IsOwnerCompany
 from companies.models import (
     CompanyModel,
@@ -89,6 +89,7 @@ class CompanyServiceViewSet(DefaultModelViewSet):
         "list": serializers.CompanyListServiceSerializer,
         "retrieve": serializers.CompanyListServiceSerializer,
     }
+    filterset_class = CompanyServiceFilter
 
     def get_queryset(self):
         return CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'])
