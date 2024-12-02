@@ -27,7 +27,9 @@ class UserSerializer(serializers.ModelSerializer):
             "avatar",
             "remote_addr",
             "is_employee",
-            "is_owner_company"
+            "is_owner_company",
+            "is_owner",
+            "is_executor",
         )
 
     def get_remote_addr(self, obj):

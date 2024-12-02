@@ -24,6 +24,24 @@ class User(AbstractUser):
         verbose_name=_("Аватарка"),
     )
     objects = CustomUserManager()
+    is_owner = models.BooleanField(default=False, verbose_name=_("Владелец"))
+    is_employee = models.BooleanField(default=False, verbose_name=_("Сотрудник"))
+    is_executor = models.BooleanField(default=False, verbose_name=_("Исполнитель"))
+
+    @property
+    def is_any_role(self):
+        return self.is_owner or self.is_employee or self.is_executor
+
+    @property
+    def role(self):
+        if self.is_owner:
+            return "owner"
+        elif self.is_employee:
+            return "employee"
+        elif self.is_executor:
+            return "executor"
+        else:
+            return "user"
 
     USERNAME_FIELD = "phone"
     REQUIRED_FIELDS: list = []
