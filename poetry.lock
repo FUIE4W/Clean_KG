@@ -870,6 +870,20 @@ files = [
 Django = ">=4.2"
 
 [[package]]
+name = "django-fsm-2"
+version = "4.0.0"
+description = "Django friendly finite state machine support."
+optional = false
+python-versions = "<4.0,>=3.8"
+files = [
+    {file = "django_fsm_2-4.0.0-py3-none-any.whl", hash = "sha256:622bea2f1bd52b3e85a70b7e9137a5f116ea9f42ba2f50a4609bde4035ac0092"},
+    {file = "django_fsm_2-4.0.0.tar.gz", hash = "sha256:e7cff1c192c2f8f7d46219d2681d2f2ae2def800373b477c81a98beb59c683bd"},
+]
+
+[package.dependencies]
+django = ">=4.2"
+
+[[package]]
 name = "django-health-check"
 version = "3.18.3"
 description = "Run checks on services like databases, queue servers, celery processes, etc."
@@ -3547,4 +3561,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.13"
-content-hash = "85b21795eb0e179bf5f7350c30f1a5f449de562f66ff485027fdf14b60dbdaa3"
+content-hash = "e6bd24874e30412f4a8be8588085f5fab3c339ca0e74fdccb81701bfd920b7be"
