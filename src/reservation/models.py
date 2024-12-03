@@ -65,6 +65,13 @@ class ReservationModel(TimestampedModel):
         verbose_name=_("Способ оплаты")
     )
     additional_information = models.TextField(blank=True, null=True, verbose_name=_("Дополнительная информация"))
+    type_of_room = models.ForeignKey(
+        to='directories.TypeOfRoomModel',
+        blank=True, null=True,
+        on_delete=models.SET_NULL,
+        related_name='reservations',
+        verbose_name=_("Тип помещения")
+    )
 
     class Meta:
         verbose_name = _("Бронирование")
