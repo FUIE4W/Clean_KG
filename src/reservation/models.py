@@ -86,6 +86,14 @@ class ReservationModel(TimestampedModel):
     def service_send(self, **kwargs):
         pass
 
+    @transition(
+        field=state,
+        source="*",
+        target=ReservationStateChoices.ADDITIONALLY,
+    )
+    def additionally_send(self, **kwargs):
+        self.status = ReservationStatusChoices.NEW_APPEAL
+
 
 class ReservationServiceModel(TimestampedModel):
     reservation = models.ForeignKey(

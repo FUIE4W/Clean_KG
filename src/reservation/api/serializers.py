@@ -26,6 +26,10 @@ class ReservationStageServiceSerializer(serializers.ModelSerializer):
         }
 
 
+class ReservationRouteMovementSerializer(serializers.Serializer):
+    pass
+
+
 class ReservationServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
