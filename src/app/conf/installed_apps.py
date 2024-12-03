@@ -8,6 +8,7 @@ INSTALLED_APPS = [
     "companies",
     "employees",
     "pages",
+    "reservation",
     "favorites",
     "rest_framework",
     "django_filters",

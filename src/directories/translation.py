@@ -1,7 +1,14 @@
 from modeltranslation.translator import register, TranslationOptions
 
-from directories.models import CategoryModel, ServiceModel, TypeOfRoomModel, ServicesAdditionalDetailsModel, \
-    ServicesAdditionalDetailsSelectionModel
+from directories.models import (
+    CategoryModel,
+    ServiceModel,
+    TypeOfRoomModel,
+    ServicesAdditionalDetailsModel,
+    ServicesAdditionalDetailsSelectionModel,
+    TypeOfAppealModel,
+    OrderTypeModel
+)
 
 
 @register(CategoryModel)
@@ -18,11 +25,22 @@ class ServiceTranslationOptions(TranslationOptions):
 class TypeOfRoomTranslationOptions(TranslationOptions):
     fields = ('name',)
 
+
 @register(ServicesAdditionalDetailsModel)
 class ServicesAdditionalDetailsTranslationOptions(TranslationOptions):
     fields = ('name', 'description')
+
 
 @register(ServicesAdditionalDetailsSelectionModel)
 class ServicesAdditionalDetailsSelectionTranslationOptions(TranslationOptions):
     fields = ('name',)
 
+
+@register(TypeOfAppealModel)
+class TypeOfAppealTranslationOptions(TranslationOptions):
+    fields = ('name',)
+
+
+@register(OrderTypeModel)
+class OrderTypeTranslationOptions(TranslationOptions):
+    fields = ('name',)

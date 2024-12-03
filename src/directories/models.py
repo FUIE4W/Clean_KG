@@ -128,3 +128,28 @@ class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
+
+class TypeOfAppealModel(TimestampedModel):
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+    by_default = models.BooleanField(default=False, verbose_name=_("По умолчанию"))
+
+    class Meta:
+        verbose_name = _("Тип обращения")
+        verbose_name_plural = _("Типы обращения")
+        db_table = "types_of_appeal"
+
+    def __str__(self):
+        return self.name
+
+
+class OrderTypeModel(TimestampedModel):
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+
+    class Meta:
+        verbose_name = _("Тип заказа")
+        verbose_name_plural = _("Типы заказа")
+        db_table = "order_types"
+
+    def __str__(self):
+        return self.name
