@@ -13,6 +13,8 @@ class UserSerializer(serializers.ModelSerializer):
     remote_addr = serializers.SerializerMethodField()
     is_employee = serializers.SerializerMethodField()
     is_owner_company = serializers.SerializerMethodField()
+    is_executor = serializers.SerializerMethodField()
+    is_owners = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -28,7 +30,7 @@ class UserSerializer(serializers.ModelSerializer):
             "remote_addr",
             "is_employee",
             "is_owner_company",
-            "is_owner",
+            "is_owners",
             "is_executor",
         )
 
@@ -41,6 +43,12 @@ class UserSerializer(serializers.ModelSerializer):
     def get_is_owner_company(self, obj):
         return CompanyModel.objects.filter(owner=obj).exists()
 
+    def get_is_owners(self, obj):
+        return CompanyModel.objects.filter(owner=obj).exists()
+
+    def get_is_executor(self, obj):
+        employee_instances = EmployeeModel.objects.filter(user=obj)
+        return CompanyModel.objects.filter(employees__in=employee_instances).exists()
 
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
