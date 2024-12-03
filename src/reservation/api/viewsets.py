@@ -1,10 +1,13 @@
 from rest_framework import mixins
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
 from reservation.api import serializers
-from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin
-from reservation.models import ReservationModel
+from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin, DefaultUpdateModelMixin
+from reservation.api.permissions import IsReservationServicePermission, IsReservationPermission
+from reservation.models import ReservationModel, ReservationServiceModel
 
 
 class ReservationViewSet(
@@ -17,6 +20,7 @@ class ReservationViewSet(
     serializer_class = serializers.ReservationSerializer
     serializer_action_classes = {
         "create": serializers.ReservationCreateSerializer,
+        "state_service": serializers.ReservationStageServiceSerializer,
     }
     permission_classes = [IsAuthenticated]
 
@@ -25,3 +29,42 @@ class ReservationViewSet(
 
     def perform_create(self, serializer):
         return serializer.save(user_id=self.request.user.id)
+
+    def get_permissions(self):
+        if self.action == "state_service":
+            self.permission_classes = [IsReservationPermission]
+        return super().get_permissions()
+
+    @action(methods=["PATCH"], detail=True, url_path="state-service")
+    def state_service(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(data=serializer.data)
+
+
+class ReservationServiceViewSet(
+    DefaultCreateModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    DefaultUpdateModelMixin,
+    mixins.DestroyModelMixin,
+    GenericViewSet):
+    queryset = ReservationServiceModel.objects.all()
+    serializer_class = serializers.ReservationServiceSerializer
+    serializer_action_classes = {
+        "update": serializers.ReservationServiceUpdateSerializer,
+        "partial_update": serializers.ReservationServiceUpdateSerializer,
+    }
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return ReservationServiceModel.objects.filter(reservation_id=self.kwargs.get("reservation_id"))
+
+    def perform_create(self, serializer):
+        return serializer.save(reservation_id=self.kwargs.get("reservation_id"))
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsReservationServicePermission]
+        return super().get_permissions()
