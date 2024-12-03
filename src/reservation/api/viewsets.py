@@ -7,6 +7,7 @@ from rest_framework.viewsets import GenericViewSet
 from reservation.api import serializers
 from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin, DefaultUpdateModelMixin
 from reservation.api.permissions import IsReservationServicePermission, IsReservationPermission
+from reservation.choices import ReservationStateChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 
 
@@ -21,6 +22,7 @@ class ReservationViewSet(
     serializer_action_classes = {
         "create": serializers.ReservationCreateSerializer,
         "state_service": serializers.ReservationStageServiceSerializer,
+        "route_movement": serializers.ReservationRouteMovementSerializer,
     }
     permission_classes = [IsAuthenticated]
 
@@ -42,6 +44,22 @@ class ReservationViewSet(
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(data=serializer.data)
+
+    @action(methods=["PATCH"], detail=True, url_path="route-movement")
+    def route_movement(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.state == ReservationStateChoices.SERVICE:
+            instance.state = ReservationStateChoices.CONTACT
+        elif instance.state == ReservationStateChoices.CONTACT:
+            instance.state = ReservationStateChoices.ADDRESS
+        elif instance.state == ReservationStateChoices.ADDRESS:
+            instance.state = ReservationStateChoices.PAYMENT
+        elif instance.state == ReservationStateChoices.PAYMENT:
+            instance.state = ReservationStateChoices.ADDITIONALLY
+        elif instance.state == ReservationStateChoices.ADDITIONALLY:
+            instance.additionally_send()
+        instance.save()
+        return Response(data={"message": "Route movement"})
 
 
 class ReservationServiceViewSet(
