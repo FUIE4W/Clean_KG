@@ -10,14 +10,12 @@ from users.tasks import send_phone_activation_code_task
 
 
 class UserSerializer(serializers.ModelSerializer):
-    remote_addr = serializers.SerializerMethodField()
-    is_employee = serializers.SerializerMethodField()
-    is_owner_company = serializers.SerializerMethodField()
-
     class Meta:
         model = User
         fields = (
             "id",
+            "company_id",
+            "employee_id",
             "username",
             "first_name",
             "last_name",
@@ -25,19 +23,10 @@ class UserSerializer(serializers.ModelSerializer):
             "phone",
             "telegram",
             "avatar",
-            "remote_addr",
             "is_employee",
-            "is_owner_company"
+            "is_owner",
+            "is_executor",
         )
-
-    def get_remote_addr(self, obj):
-        return self.context["request"].META["REMOTE_ADDR"]
-
-    def get_is_employee(self, obj):
-        return EmployeeModel.objects.filter(user=obj).exists()
-
-    def get_is_owner_company(self, obj):
-        return CompanyModel.objects.filter(owner=obj).exists()
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
