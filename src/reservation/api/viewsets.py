@@ -1,5 +1,6 @@
-from rest_framework import mixins
+from rest_framework import mixins, status
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
@@ -24,6 +25,7 @@ class ReservationViewSet(
         "create": serializers.ReservationCreateSerializer,
         "state_service": serializers.ReservationStageServiceSerializer,
         "route_movement": serializers.ReservationRouteMovementSerializer,
+        "state_contact": serializers.ReservationStageContactSerializer,
     }
     permission_classes = [IsAuthenticated]
 
@@ -44,10 +46,12 @@ class ReservationViewSet(
     @action(methods=["PATCH"], detail=True, url_path="state-service")
     def state_service(self, request, *args, **kwargs):
         instance = self.get_object()
+        if instance.state != ReservationStateChoices.SERVICE:
+            raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(data=serializer.data)
+        return self.response(instance, status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
     def route_movement(self, request, *args, **kwargs):
@@ -63,7 +67,17 @@ class ReservationViewSet(
         elif instance.state == ReservationStateChoices.ADDITIONALLY:
             instance.additionally_send()
         instance.save()
-        return Response(data={"message": "Route movement"})
+        return Response(data={"state": instance.state}, status=status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="state-contact")
+    def state_contact(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.state != ReservationStateChoices.CONTACT:
+            raise ValidationError("Invalid state")
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return self.response(instance, status.HTTP_200_OK)
 
 
 class ReservationServiceViewSet(
