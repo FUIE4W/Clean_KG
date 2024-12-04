@@ -4,6 +4,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
+from directories.models import TypeOfAppealModel
 from reservation.api import serializers
 from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin, DefaultUpdateModelMixin
 from reservation.api.permissions import IsReservationServicePermission, IsReservationPermission
@@ -30,7 +31,10 @@ class ReservationViewSet(
         return ReservationModel.objects.filter(user_id=self.request.user.id)
 
     def perform_create(self, serializer):
-        return serializer.save(user_id=self.request.user.id)
+        type_of_appeal = TypeOfAppealModel.objects.filter(by_default=True).first()
+        if not type_of_appeal:
+            type_of_appeal = None
+        return serializer.save(user_id=self.request.user.id, type_of_appeal=type_of_appeal)
 
     def get_permissions(self):
         if self.action == "state_service":
