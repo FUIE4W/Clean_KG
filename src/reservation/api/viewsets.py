@@ -26,6 +26,8 @@ class ReservationViewSet(
         "state_service": serializers.ReservationStageServiceSerializer,
         "route_movement": serializers.ReservationRouteMovementSerializer,
         "state_contact": serializers.ReservationStageContactSerializer,
+        "state_address": serializers.ReservationStageAddressSerializer,
+        "state_payment": serializers.ReservationStagePaymentSerializer,
     }
     permission_classes = [IsAuthenticated]
 
@@ -73,6 +75,26 @@ class ReservationViewSet(
     def state_contact(self, request, *args, **kwargs):
         instance = self.get_object()
         if instance.state != ReservationStateChoices.CONTACT:
+            raise ValidationError("Invalid state")
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return self.response(instance, status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="state-address")
+    def state_address(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.state != ReservationStateChoices.ADDRESS:
+            raise ValidationError("Invalid state")
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return self.response(instance, status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="state-payment")
+    def state_payment(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.state != ReservationStateChoices.PAYMENT:
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
