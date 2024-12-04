@@ -18,7 +18,7 @@ from directories.models import (
     ServiceModel,
     KeyModel,
     TypeOfRoomModel,
-    ServicesAdditionalDetailsModel
+    ServicesAdditionalDetailsModel, TypeOfAppealModel, OrderTypeModel
 )
 
 
@@ -164,3 +164,12 @@ class CategoriesAllViewSet(mixins.ListModelMixin, GenericViewSet):
     )
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
+
+class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = TypeOfAppealModel.objects.all()
+    serializer_class = serializers.TypeOfAppealSerializer
+    search_fields = ["name"]
+
+class OrderTypeViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = OrderTypeModel.objects.all()
+    serializer_class = serializers.OrderTypeSerializer

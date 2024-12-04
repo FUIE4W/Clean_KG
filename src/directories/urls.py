@@ -14,6 +14,8 @@ router.register('translate', viewsets.TranslateVieSet, 'translate')
 router.register("typs-of-rooms", viewsets.TypeOfRoomViewSet, "typs-of-rooms")
 router.register("services-additional-details", viewsets.ServicesAdditionalDetailsListView,
                 "services-additional-details")
+router.register("types-of-appeals", viewsets.TypeOfAppealViewSet, "types-of-appeals")
+router.register("order-types", viewsets.OrderTypeViewSet, "order-types")
 
 app_name = "directories"
 urlpatterns = [
