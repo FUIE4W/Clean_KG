@@ -41,7 +41,7 @@ class ReservationViewSet(
         return serializer.save(user_id=self.request.user.id, type_of_appeal=type_of_appeal)
 
     def get_permissions(self):
-        if self.action == "state_service":
+        if self.action in ("state_service", "route_movement", "state_contact", "state_address", "state_payment"):
             self.permission_classes = [IsReservationPermission]
         return super().get_permissions()
 
