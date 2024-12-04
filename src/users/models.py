@@ -5,7 +5,6 @@ from django.core.validators import RegexValidator
 from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
-from semdep.parsers.poetry import poetry
 
 from app.models import TimestampedModel
 from employees.choices import EmployeeRoleChoices
