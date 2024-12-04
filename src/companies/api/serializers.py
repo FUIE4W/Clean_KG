@@ -75,7 +75,7 @@ class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
     service = serializers.StringRelatedField(source="service.name")
-    icon = serializers.StringRelatedField(source="service.icon")
+    icon = serializers.ImageField(source="service.icon")
     typeof_rooms = TypeOfRoomSerializer(many=True)
 
     class Meta:
