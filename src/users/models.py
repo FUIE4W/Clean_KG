@@ -28,7 +28,7 @@ class User(AbstractUser):
     role = models.CharField(
         max_length=255,
         choices=RoleChoices.choices,
-        verbose_name=_("role"),
+        verbose_name=_("роль"),
         default=RoleChoices.IS_CLIENT
     )
     USERNAME_FIELD = "phone"
