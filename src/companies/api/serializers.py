@@ -11,16 +11,23 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
     CounterPartyModel,
+    CompanyNumbersModel,
 )
 from directories.api.serializers import TypeOfRoomSerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+
+class CompanyNumbersSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyNumbersModel
+        fields = ("id", "phone_number")
 
 
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
     services = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
+    company_numbers = serializers.SerializerMethodField()
 
     class Meta:
         model = CompanyModel
@@ -35,6 +42,10 @@ class CompanySerializer(serializers.ModelSerializer):
             return obj.favorited_by.filter(user=request.user).exists()
         return False
 
+    def get_company_numbers(self, obj):
+        if obj.certified_company:
+            return CompanyNumbersSerializer(instance=obj.company_numbers,many=True).data
+        return []
 
 class SocialNetworkSerializer(serializers.ModelSerializer):
     class Meta:
