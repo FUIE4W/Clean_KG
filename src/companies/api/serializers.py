@@ -20,14 +20,14 @@ from employees.models import EmployeeModel
 class CompanyNumbersSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyNumbersModel
-        fields = ("id","company", "phone_number")
+        fields = ("id", "phone_number")
 
 
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
     services = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
-    numbers = CompanyNumbersSerializer(many=True)
+    company_numbers = serializers.SerializerMethodField()
 
     class Meta:
         model = CompanyModel
@@ -42,6 +42,10 @@ class CompanySerializer(serializers.ModelSerializer):
             return obj.favorited_by.filter(user=request.user).exists()
         return False
 
+    def get_company_numbers(self, obj):
+        if obj.certified_company:
+            return CompanyNumbersSerializer(instance=obj.company_numbers,many=True).data
+        return []
 
 class FaqSerializer(serializers.ModelSerializer):
     class Meta:

@@ -7,7 +7,7 @@ from rest_framework.filters import SearchFilter
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
 from companies.api.filters import CompanyFilter, CompanyServiceFilter
-from companies.api.permissions import IsOwnerCompany
+from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -20,15 +20,6 @@ from companies.models import (
 )
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
-
-
-class CompanyNumbersViewSet(DefaultModelViewSet):
-    mixins.CreateModelMixin,
-    mixins.UpdateModelMixin,
-    mixins.DestroyModelMixin,
-    ResponseWithRetrieveSerializerMixin,
-    queryset = CompanyNumbersModel.objects.all()
-    serializer_class = serializers.CompanyNumbersSerializer
 
 
 class CompanyViewSet(
@@ -193,3 +184,21 @@ class CompanyCategoryViewSet(mixins.ListModelMixin, GenericViewSet):
             services__company_services__company_id=self.kwargs['company_id']
         ).values_list('parent_id', flat=True)
         return CategoryModel.objects.filter(id__in=categories_ids)
+
+
+class CompanyNumbersViewSet(
+    mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    GenericViewSet):
+    queryset = CompanyNumbersModel.objects.all()
+    serializer_class = serializers.CompanyNumbersSerializer
+
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwnerCompanyNumbers]
+        return super().get_permissions()
