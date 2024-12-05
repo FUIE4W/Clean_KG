@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
 
 from app.models import TimestampedModel
-from companies.choices import RoleChoices
+from users.choices import RoleChoices
 from users.managers import ActivationCodeQueryset, CustomUserManager
 from users.media_path import user_avatar_upload_path
 from users.service import generate_random_id
