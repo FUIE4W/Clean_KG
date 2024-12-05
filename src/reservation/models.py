@@ -72,6 +72,12 @@ class ReservationModel(TimestampedModel):
         related_name='reservations',
         verbose_name=_("Тип помещения")
     )
+    additionally = models.ManyToManyField(
+        to='directories.ServicesAdditionalDetailsSelectionModel',
+        blank=True,
+        related_name='reservations',
+        verbose_name=_("Дополнительно")
+    )
 
     class Meta:
         verbose_name = _("Бронирование")
