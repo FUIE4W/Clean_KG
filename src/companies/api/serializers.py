@@ -182,3 +182,9 @@ class CompanyCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = CategoryModel
         fields = ("id", "name", "icon")
+
+
+class FaqSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FaqModel
+        fields = ("id", "question", "answer")
