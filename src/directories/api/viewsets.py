@@ -8,8 +8,6 @@ from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 from taggit.models import Tag
 
-from companies.api.serializers import FaqSerializer
-from companies.models import FaqModel
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
 from directories.models import (
@@ -115,14 +113,10 @@ class TranslateVieSet(mixins.ListModelMixin, GenericViewSet):
         return super().dispatch(request, *args, **kwargs)
 
 
-class FaqViewSet(mixins.ListModelMixin, GenericViewSet):
-    queryset = FaqModel.objects.all()
-    serializer_class = FaqSerializer
-
-
 class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfRoomModel.objects.all()
     serializer_class = serializers.TypeOfRoomSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
@@ -137,6 +131,7 @@ class TypeOfRoomViewSet(mixins.ListModelMixin, GenericViewSet):
 
 class ServicesAdditionalDetailsListView(mixins.ListModelMixin, GenericViewSet):
     queryset = ServicesAdditionalDetailsModel.objects.prefetch_related("selections").all()
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     serializer_class = serializers.ServicesAdditionalDetailsSerializer
     search_fields = ["name_ru", "name_ky", "name_en"]
 
@@ -165,9 +160,11 @@ class CategoriesAllViewSet(mixins.ListModelMixin, GenericViewSet):
     def dispatch(self, request, *args, **kwargs):
         return super().dispatch(request, *args, **kwargs)
 
+
 class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfAppealModel.objects.all()
     serializer_class = serializers.TypeOfAppealSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
@@ -183,6 +180,7 @@ class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
 class OrderTypeViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = OrderTypeModel.objects.all()
     serializer_class = serializers.OrderTypeSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
