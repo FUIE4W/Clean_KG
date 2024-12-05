@@ -36,12 +36,6 @@ class CompanySerializer(serializers.ModelSerializer):
         return False
 
 
-class FaqSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = FaqModel
-        fields = ("id", "question", "answer")
-
-
 class SocialNetworkSerializer(serializers.ModelSerializer):
     class Meta:
         model = SocialNetworkModel

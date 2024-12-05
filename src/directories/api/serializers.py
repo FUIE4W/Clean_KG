@@ -9,7 +9,7 @@ from directories.models import (
     KeyValueModel,
     TypeOfRoomModel,
     ServicesAdditionalDetailsModel,
-    ServicesAdditionalDetailsSelectionModel
+    ServicesAdditionalDetailsSelectionModel, TypeOfAppealModel, OrderTypeModel
 )
 
 
@@ -101,3 +101,13 @@ class CategoriesAllSerializer(serializers.ModelSerializer):
     class Meta:
         model = CategoryModel
         fields = ("id", "name_ru", "name_ky", "name_en", "icon", "additionally")
+
+class TypeOfAppealSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TypeOfAppealModel
+        fields = ("id", "name", "by_default")
+
+class OrderTypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderTypeModel
+        fields = ("id", "name")
