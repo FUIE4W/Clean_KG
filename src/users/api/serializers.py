@@ -1,10 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
-
-from companies.models import CompanyModel
 from directories.api.serializers import CitySerializer
-from employees.models import EmployeeModel
 from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
 from users.tasks import send_phone_activation_code_task
 
@@ -23,9 +20,7 @@ class UserSerializer(serializers.ModelSerializer):
             "phone",
             "telegram",
             "avatar",
-            "is_employee",
-            "is_owner",
-            "is_executor",
+            "role",
         )
 
 

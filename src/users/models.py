@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
 
 from app.models import TimestampedModel
-from employees.choices import EmployeeRoleChoices
+from users.choices import RoleChoices
 from users.managers import ActivationCodeQueryset, CustomUserManager
 from users.media_path import user_avatar_upload_path
 from users.service import generate_random_id
@@ -24,21 +24,15 @@ class User(AbstractUser):
         null=True,
         verbose_name=_("Аватарка"),
     )
+    role = models.CharField(
+        max_length=255,
+        choices=RoleChoices.choices,
+        verbose_name=_("роль"),
+        default=RoleChoices.IS_CLIENT
+    )
     objects = CustomUserManager()
     USERNAME_FIELD = "phone"
     REQUIRED_FIELDS: list = []
-
-    @property
-    def is_owner(self):
-        return self.companies.exists()
-
-    @property
-    def is_employee(self):
-        return self.employees.filter(role=EmployeeRoleChoices.EMPLOYEE).exists()
-
-    @property
-    def is_executor(self):
-        return self.employees.filter(role=EmployeeRoleChoices.EXECUTOR).exists()
 
     @property
     def company_id(self):
