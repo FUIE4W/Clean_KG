@@ -29,3 +29,9 @@ class WorkingHoursDayChoices(models.TextChoices):
 class CounterPartyChoices(models.TextChoices):
     LEGAL_ENTITY = "legal_entity", _("Юридическое лицо")
     INDIVIDUAL = "individual", _("Физическое лицо")
+
+class RoleChoices(models.TextChoices):
+    IS_OWNER = "is_owner", _("is owner")
+    IS_EMPLOYEE = "is_employee", _("is employee")
+    IS_EXECUTOR = "is_executor", _("is executor")
+    IS_CLIENT = "is_client", _("is client")

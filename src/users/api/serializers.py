@@ -23,9 +23,7 @@ class UserSerializer(serializers.ModelSerializer):
             "phone",
             "telegram",
             "avatar",
-            "is_employee",
-            "is_owner",
-            "is_executor",
+            "role",
         )
 
 
