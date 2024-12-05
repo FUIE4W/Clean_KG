@@ -168,8 +168,27 @@ class CategoriesAllViewSet(mixins.ListModelMixin, GenericViewSet):
 class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = TypeOfAppealModel.objects.all()
     serializer_class = serializers.TypeOfAppealSerializer
-    search_fields = ["name"]
+    search_fields = ["name_ru", "name_ky", "name_en"]
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
 
 class OrderTypeViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = OrderTypeModel.objects.all()
     serializer_class = serializers.OrderTypeSerializer
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
