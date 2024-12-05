@@ -1,11 +1,25 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.models import CompanyModel, FaqModel, SocialNetworkModel, GalleryModel, CompanyServiceModel, \
-    WorkingHoursModel, CounterPartyModel
+from companies.models import (
+    CompanyModel,
+    FaqModel,
+    SocialNetworkModel,
+    GalleryModel,
+    CompanyServiceModel,
+    WorkingHoursModel,
+    CounterPartyModel,
+    CompanyNumbersModel
+)
+
+
+class CompanyNumbersInline(admin.TabularInline):
+    model = CompanyNumbersModel
+    extra = 1
 
 
 class CompanyAdmin(ModelAdmin):
+    inlines = [CompanyNumbersInline]
     list_display = ("name",)
     search_fields = ("name",)
     prepopulated_fields = {'slug': ('name',)}

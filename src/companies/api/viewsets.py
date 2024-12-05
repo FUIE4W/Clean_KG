@@ -16,9 +16,19 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
     CounterPartyModel,
+    CompanyNumbersModel,
 )
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+
+
+class CompanyNumbersViewSet(DefaultModelViewSet):
+    mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    queryset = CompanyNumbersModel.objects.all()
+    serializer_class = serializers.CompanyNumbersSerializer
 
 
 class CompanyViewSet(

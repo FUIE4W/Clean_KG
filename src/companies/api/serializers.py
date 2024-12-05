@@ -11,16 +11,23 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
     CounterPartyModel,
+    CompanyNumbersModel,
 )
 from directories.api.serializers import TypeOfRoomSerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+
+class CompanyNumbersSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyNumbersModel
+        fields = ("id","company", "phone_number")
 
 
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
     services = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
+    numbers = CompanyNumbersSerializer(many=True)
 
     class Meta:
         model = CompanyModel
