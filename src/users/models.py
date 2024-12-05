@@ -24,13 +24,13 @@ class User(AbstractUser):
         null=True,
         verbose_name=_("Аватарка"),
     )
-    objects = CustomUserManager()
     role = models.CharField(
         max_length=255,
         choices=RoleChoices.choices,
         verbose_name=_("роль"),
         default=RoleChoices.IS_CLIENT
     )
+    objects = CustomUserManager()
     USERNAME_FIELD = "phone"
     REQUIRED_FIELDS: list = []
 
