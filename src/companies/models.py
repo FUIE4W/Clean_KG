@@ -188,3 +188,22 @@ class CounterPartyModel(TimestampedModel):
 
     def __str__(self):
         return str(self.inn)
+
+
+class CompanyNumbersModel(TimestampedModel):
+    company = models.ForeignKey(
+        to='companies.CompanyModel',
+        on_delete=models.CASCADE,
+        related_name='company_numbers',
+        verbose_name=_("Компания")
+    )
+    phone_number = models.CharField(max_length=255, verbose_name=_("Телефон"))
+
+    class Meta:
+        verbose_name = _("Номер компании")
+        verbose_name_plural = _("Номера компаний")
+        db_table = 'company_numbers'
+        unique_together = ('company', 'phone_number')
+
+    def __str__(self):
+        return f"{self.company}: {self.phone_number}"
