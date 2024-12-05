@@ -183,6 +183,7 @@ class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
 class OrderTypeViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = OrderTypeModel.objects.all()
     serializer_class = serializers.OrderTypeSerializer
+    search_fields = ["name_ru", "name_ky", "name_en"]
 
     @method_decorator(cache_page(60 * 1))
     @method_decorator(
