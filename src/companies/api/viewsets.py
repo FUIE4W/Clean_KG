@@ -215,4 +215,4 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
                 company_id=company_id,
                 company__certified_company=False
             ).values_list('service_id', flat=True)
-        ).exclude(id=company_id)
+        ).exclude(id=company_id).distinct()
