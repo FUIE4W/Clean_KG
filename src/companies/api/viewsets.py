@@ -209,7 +209,10 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = serializers.CompanySerializer
 
     def get_queryset(self):
-        service_ids = CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'],
-                                                         company__certified_company=False).values_list('service_id',
-                                                                                              flat=True)
-        return CompanyModel.objects.filter(services__service_id__in=service_ids).exclude(id=self.kwargs['company_id'])
+        company_id = self.kwargs['company_id']
+        return CompanyModel.objects.filter(
+            services__service_id__in=CompanyServiceModel.objects.filter(
+                company_id=company_id,
+                company__certified_company=False
+            ).values_list('service_id', flat=True)
+        ).exclude(id=company_id)
