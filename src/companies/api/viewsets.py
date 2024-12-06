@@ -202,3 +202,14 @@ class CompanyNumbersViewSet(
         if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsOwnerCompanyNumbers]
         return super().get_permissions()
+
+
+class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = CompanyModel.objects.all()
+    serializer_class = serializers.CompanySerializer
+
+    def get_queryset(self):
+        service_ids = CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'],
+                                                         company__certified_company=False).values_list('service_id',
+                                                                                              flat=True)
+        return CompanyModel.objects.filter(services__service_id__in=service_ids).exclude(id=self.kwargs['company_id'])
