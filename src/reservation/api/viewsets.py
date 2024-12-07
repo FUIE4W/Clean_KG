@@ -9,7 +9,7 @@ from directories.models import TypeOfAppealModel
 from reservation.api import serializers
 from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin, DefaultUpdateModelMixin
 from reservation.api.permissions import IsReservationServicePermission, IsReservationPermission
-from reservation.choices import ReservationStateChoices
+from reservation.choices import ReservationStateChoices, ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 
 
@@ -59,18 +59,20 @@ class ReservationViewSet(
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
     def route_movement(self, request, *args, **kwargs):
         instance = self.get_object()
-        if instance.state == ReservationStateChoices.SERVICE:
-            instance.state = ReservationStateChoices.CONTACT
-        elif instance.state == ReservationStateChoices.CONTACT:
-            instance.state = ReservationStateChoices.ADDRESS
-        elif instance.state == ReservationStateChoices.ADDRESS:
-            instance.state = ReservationStateChoices.PAYMENT
-        elif instance.state == ReservationStateChoices.PAYMENT:
-            instance.state = ReservationStateChoices.ADDITIONALLY
-        elif instance.state == ReservationStateChoices.ADDITIONALLY:
-            instance.additionally_send()
-        instance.save()
-        return Response(data={"state": instance.state}, status=status.HTTP_200_OK)
+        if instance.status == ReservationStatusChoices.DRAFT:
+            if instance.state == ReservationStateChoices.SERVICE:
+                instance.state = ReservationStateChoices.CONTACT
+            elif instance.state == ReservationStateChoices.CONTACT:
+                instance.state = ReservationStateChoices.ADDRESS
+            elif instance.state == ReservationStateChoices.ADDRESS:
+                instance.state = ReservationStateChoices.PAYMENT
+            elif instance.state == ReservationStateChoices.PAYMENT:
+                instance.state = ReservationStateChoices.ADDITIONALLY
+            elif instance.state == ReservationStateChoices.ADDITIONALLY:
+                instance.additionally_send()
+            instance.save()
+            return Response(data={"state": instance.state}, status=status.HTTP_200_OK)
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="state-contact")
     def state_contact(self, request, *args, **kwargs):
