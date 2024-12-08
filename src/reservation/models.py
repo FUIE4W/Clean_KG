@@ -78,6 +78,8 @@ class ReservationModel(TimestampedModel):
         related_name='reservations',
         verbose_name=_("Дополнительно")
     )
+    acceptance = models.BooleanField(blank=True, null=True, verbose_name=_("Принятие"))
+    agreement = models.BooleanField(blank=True, null=True, verbose_name=_("Согласие"))
 
     class Meta:
         verbose_name = _("Бронирование")

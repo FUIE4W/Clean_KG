@@ -43,8 +43,12 @@ class ReservationStageAddressSerializer(serializers.ModelSerializer):
 class ReservationStagePaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
-        fields = ("id", "payment_method")
-        extra_kwargs = {'payment_method': {'required': True}}
+        fields = ("id", "payment_method", "acceptance", "agreement")
+        extra_kwargs = {
+            'payment_method': {'required': True},
+            'acceptance': {'required': True},
+            'agreement': {'required': True},
+        }
 
 
 class ReservationStageAdditionallySerializer(serializers.ModelSerializer):
