@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.forms import CompanyForm
+from companies.forms import CompanyForm, FaqForm
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -29,6 +29,7 @@ class CompanyAdmin(ModelAdmin):
 
 class FaqAdmin(ModelAdmin):
     list_display = ("id", "question")
+    form = FaqForm
 
 
 class SocialNetworkAdmin(ModelAdmin):
