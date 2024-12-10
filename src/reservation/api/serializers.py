@@ -1,6 +1,20 @@
 from rest_framework import serializers
 
+from companies.models import CompanyModel
 from reservation.models import ReservationModel, ReservationServiceModel
+from users.api.serializers import ContactPersonSerializer, AddressSerializer
+
+
+class ReservationCompanySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyModel
+        fields = ("id", "name", "slug", "logo")
+
+
+class ReservationServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationServiceModel
+        fields = ("id", "cleaning_area", "service_name", "unit", "price")
 
 
 class ReservationCreateSerializer(serializers.ModelSerializer):
@@ -10,6 +24,11 @@ class ReservationCreateSerializer(serializers.ModelSerializer):
 
 
 class ReservationSerializer(serializers.ModelSerializer):
+    company = ReservationCompanySerializer()
+    contact_person = ContactPersonSerializer()
+    address = AddressSerializer()
+    reservation_services = ReservationServiceSerializer(many=True)
+
     class Meta:
         model = ReservationModel
         fields = "__all__"

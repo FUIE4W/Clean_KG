@@ -126,3 +126,14 @@ class ReservationServiceModel(TimestampedModel):
     def __str__(self):
         return self.service.service.name
 
+    @property
+    def service_name(self):
+        return self.service.service_name
+
+    @property
+    def unit(self):
+        return self.service.unit
+
+    @property
+    def price(self):
+        return self.service.price
