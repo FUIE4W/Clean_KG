@@ -118,6 +118,10 @@ class CompanyServiceModel(TimestampedModel):
     def __str__(self):
         return self.service.name
 
+    @property
+    def service_name(self):
+        return self.service.name
+
 
 class GalleryModel(TimestampedModel):
     company = models.ForeignKey(
