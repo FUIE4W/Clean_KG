@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.forms import CompanyForm
+from companies.forms import CompanyForm, CounterPartyForm
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -56,6 +56,7 @@ class CounterPartAdmin(ModelAdmin):
         "is_blacklisted"
     )
     search_fields = ("inn", "phone")
+    form = CounterPartyForm
 
 
 admin.site.register(CompanyModel, CompanyAdmin)
