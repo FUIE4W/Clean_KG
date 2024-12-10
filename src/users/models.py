@@ -44,6 +44,9 @@ class User(AbstractUser):
         employee = self.employees.first()
         return employee.id if employee else None
 
+    def __str__(self):
+        return f"{self.phone} {self.first_name} {self.last_name}"
+
 class ActivationCode(TimestampedModel):
     """
     Model to store activation codes for User model

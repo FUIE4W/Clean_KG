@@ -49,6 +49,7 @@ django-modeltranslation = "^0.19.10"
 django-taggit = "^6.1.0"
 python-slugify = "^8.0.4"
 django-fsm-2 = "^4.0.0"
+django-select2 = "^8.2.1"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.11.2"
