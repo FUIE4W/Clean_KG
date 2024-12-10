@@ -13,9 +13,10 @@ from companies.models import (
     CounterPartyModel,
     CompanyNumbersModel,
 )
-from directories.api.serializers import TypeOfRoomSerializer
+from directories.api.serializers import TypeOfRoomSerializer, CitySerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
     class Meta:
@@ -28,6 +29,7 @@ class CompanySerializer(serializers.ModelSerializer):
     services = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
     company_numbers = serializers.SerializerMethodField()
+    city = CitySerializer()
 
     class Meta:
         model = CompanyModel
@@ -44,8 +46,9 @@ class CompanySerializer(serializers.ModelSerializer):
 
     def get_company_numbers(self, obj):
         if obj.certified_company:
-            return CompanyNumbersSerializer(instance=obj.company_numbers,many=True).data
+            return CompanyNumbersSerializer(instance=obj.company_numbers, many=True).data
         return []
+
 
 class SocialNetworkSerializer(serializers.ModelSerializer):
     class Meta:

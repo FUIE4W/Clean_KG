@@ -1,5 +1,3 @@
-from attr.validators import max_len
-from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
@@ -34,6 +32,13 @@ class CompanyModel(TimestampedModel):
     longitude = models.FloatField(blank=True, null=True, verbose_name=_('Долгота'))
     certified_company = models.BooleanField(default=False, verbose_name=_('Сертифицированная компания'))
     equipment = TaggableManager(verbose_name=_('Оборудование'), blank=True, through=RuTaggedItem)
+    city = models.ForeignKey(
+        to="directories.CityModel",
+        blank=True, null=True,
+        on_delete=models.SET_NULL,
+        related_name='companies',
+        verbose_name=_('Город')
+    )
 
     class Meta:
         verbose_name = _('Компания')
