@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.forms import CompanyForm
+from companies.forms import CompanyForm, CompanyServiceForm
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -40,6 +40,7 @@ class GalleryAdmin(ModelAdmin):
 
 
 class CompanyServiceAdmin(ModelAdmin):
+    form = CompanyServiceForm
     list_display = ("id", "service__name", "company__name", "price", "unit")
     list_filter = ("company",)
 
