@@ -1,6 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
+from companies.forms import CompanyForm
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -20,6 +21,7 @@ class CompanyNumbersInline(admin.TabularInline):
 
 class CompanyAdmin(ModelAdmin):
     inlines = [CompanyNumbersInline]
+    form = CompanyForm
     list_display = ("name",)
     search_fields = ("name",)
     prepopulated_fields = {'slug': ('name',)}

@@ -1,5 +1,3 @@
-# Application definition
-
 INSTALLED_APPS = [
     "app",
     "a12n",
@@ -18,6 +16,7 @@ INSTALLED_APPS = [
     "mptt",
     "taggit",
     "modeltranslation",
+    "django_select2",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -25,3 +24,5 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 ]
+# Application definition
+
