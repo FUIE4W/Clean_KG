@@ -195,7 +195,7 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
 class CompanyCategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = CategoryModel
-        fields = ("id", "name", "icon")
+        fields = ("id", "name_ru", "name_ky", "name_en", "icon")
 
 
 class FaqSerializer(serializers.ModelSerializer):

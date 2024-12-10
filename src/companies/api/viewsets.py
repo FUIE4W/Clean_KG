@@ -32,6 +32,7 @@ class CompanyViewSet(
     filter_backends = [DjangoFilterBackend, SearchFilter]
     search_fields = ["name"]
     filterset_class = CompanyFilter
+    lookup_field = "slug"
 
 
 class FaqViewSet(DefaultModelViewSet):
