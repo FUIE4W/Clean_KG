@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from companies.forms import CompanyForm, CompanyServiceForm
+from companies.forms import CompanyForm, CompanyServiceForm, WorkingHoursForm
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -47,6 +47,7 @@ class CompanyServiceAdmin(ModelAdmin):
 
 class WorkingHoursAdmin(ModelAdmin):
     list_display = ("id", "company__name", "day", "start_time", "end_time")
+    form = WorkingHoursForm
 
 
 class CounterPartAdmin(ModelAdmin):
