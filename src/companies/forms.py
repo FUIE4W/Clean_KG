@@ -1,7 +1,7 @@
 from django import forms
 from django_select2.forms import Select2Widget
 
-from companies.models import CompanyModel,CompanyServiceModel, WorkingHoursModel, FaqModel
+from companies.models import CompanyModel,CompanyServiceModel, WorkingHoursModel, FaqModel, CounterPartyModel
 
 
 class CompanyForm(forms.ModelForm):
@@ -34,6 +34,15 @@ class WorkingHoursForm(forms.ModelForm):
 class FaqForm(forms.ModelForm):
     class Meta:
         model = FaqModel
+        fields = '__all__'
+        widgets = {
+            'company': Select2Widget,
+        }
+
+
+class CounterPartyForm(forms.ModelForm):
+    class Meta:
+        model = CounterPartyModel
         fields = '__all__'
         widgets = {
             'company': Select2Widget,
