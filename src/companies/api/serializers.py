@@ -193,9 +193,10 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
 
 
 class CompanyCategorySerializer(serializers.ModelSerializer):
+    typeof_rooms = serializers.StringRelatedField(many=True)
     class Meta:
         model = CategoryModel
-        fields = ("id", "name_ru", "name_ky", "name_en", "icon")
+        fields = ("id", "typeof_rooms","name_ru", "name_ky", "name_en", "icon")
 
 
 class FaqSerializer(serializers.ModelSerializer):

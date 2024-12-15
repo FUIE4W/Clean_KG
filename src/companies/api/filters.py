@@ -42,3 +42,10 @@ class CompanyServiceFilter(filters.FilterSet):
             return queryset.filter(**{lookup: categories_ids}).distinct()
         else:
             return queryset.filter(**{})
+
+
+class CompanyCategoryFilter(filters.FilterSet):
+
+    class Meta:
+        model = CategoryModel
+        fields = ['typeof_rooms']

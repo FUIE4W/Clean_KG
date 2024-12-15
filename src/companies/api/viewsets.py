@@ -6,7 +6,7 @@ from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
-from companies.api.filters import CompanyFilter, CompanyServiceFilter
+from companies.api.filters import CompanyFilter, CompanyServiceFilter, CompanyCategoryFilter
 from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers
 from companies.models import (
     CompanyModel,
@@ -217,3 +217,9 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
                 company__certified_company=False
             ).values_list('service_id', flat=True)
         ).exclude(id=company_id).distinct()
+
+
+class CompanyCategoryFilterViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = CategoryModel.objects.all()
+    serializer_class = serializers.CompanyCategorySerializer
+    filterset_class = CompanyCategoryFilter
