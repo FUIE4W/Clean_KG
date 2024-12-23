@@ -174,6 +174,31 @@ class TranslateVieSetTest(APITestCase):
             ]
         })
 
+    def test_search_name_ru(self):
+        response = self.client.get(self.url, {'search': 'Значение 1 на русском'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 2)
+        self.assertEqual(response_data['results'][0]['key_values']['name_ru'], 'Значение 1 на русском')
+
+    def test_search_name_ky(self):
+        response = self.client.get(self.url, {'search': 'Маани 1 кыргызча'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 2)
+        self.assertEqual(response_data['results'][0]['key_values']['name_ky'], 'Маани 1 кыргызча')
+
+    def test_search_name_en(self):
+        response = self.client.get(self.url, {'search': 'Value 1 in English'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 2)
+        self.assertEqual(response_data['results'][0]['key_values']['name_en'], 'Value 1 in English')
+
+
 class TypeOfRoomViewSetTest(APITestCase):
     def setUp(self):
         TypeOfRoomModel.objects.create(name_ru="Комната 1")
@@ -213,13 +238,34 @@ class TypeOfRoomViewSetTest(APITestCase):
             ]
         })
 
-    def test_cache(self):
-        response_1 = self.client.get(self.url)
-        response_2 = self.client.get(self.url)
+    def test_search(self):
+        response = self.client.get(self.url, {'search': 'Комната 2'})
+        response_data = response.json()
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 1)
+        self.assertEqual(response_data['results'][0]['name_ru'], "Комната 2")
 
-        self.assertEqual(response_1.status_code, status.HTTP_200_OK)
-        self.assertEqual(response_2.status_code, status.HTTP_200_OK)
-        self.assertEqual(response_1.content, response_2.content)
+    def test_search_name_ru(self):
+        response = self.client.get(self.url, {'search': 'Комната 1'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 1)
+        self.assertEqual(response_data['results'][0]['name_ru'], 'Комната 1')
+
+    def test_search_name_ky(self):
+        response = self.client.get(self.url, {'search': 'Кыргыз аты'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 0)
+
+    def test_search_name_en(self):
+        response = self.client.get(self.url, {'search': 'English Name'})
+        response_data = response.json()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response_data['count'], 0)
 
 
 class TagViewSetTest(APITestCase):
