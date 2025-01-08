@@ -109,6 +109,12 @@ class CompanyServiceModel(TimestampedModel):
         verbose_name=_('Тип помещения')
     )
 
+    categories = models.ManyToManyField(
+        to='directories.ServiceModel',
+        related_name='category_company_services',
+        verbose_name=_("Категория"),
+    )
+
     class Meta:
         verbose_name = _('Услуга компании')
         verbose_name_plural = _('Услуги компании')
@@ -122,6 +128,9 @@ class CompanyServiceModel(TimestampedModel):
     def service_name(self):
         return self.service.name
 
+    @property
+    def category_name(self):
+        return self.service.category.name
 
 class GalleryModel(TimestampedModel):
     company = models.ForeignKey(

@@ -42,7 +42,7 @@ class GalleryAdmin(ModelAdmin):
 
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
-    list_display = ("id", "service__name", "company__name", "price", "unit")
+    list_display = ("id", "service__name", "category_name" ,"company__name", "price", "unit")
     list_filter = ("company",)
 
 
