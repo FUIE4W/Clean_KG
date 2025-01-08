@@ -42,8 +42,8 @@ class GalleryAdmin(ModelAdmin):
 
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
-    list_display = ("id", "service__name", "category_name" ,"company__name", "price", "unit")
-    list_filter = ("company",)
+    list_display = ("id", "service__name", "service__category__name" ,"company__name", "price", "unit")
+    list_filter = ("company", "service__category__name")
 
 
 class WorkingHoursAdmin(ModelAdmin):
