@@ -24,7 +24,7 @@ RUN poetry config virtualenvs.create false
 
 # Install packages
 COPY pyproject.toml poetry.lock $ROOT/
-RUN poetry install --no-root --no-dev
+RUN poetry install --no-root --without dev
 
 # Add commands
 COPY docker/commands $ROOT/commands
