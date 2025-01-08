@@ -123,6 +123,7 @@ class CompanyServiceModel(TimestampedModel):
         return self.service.name
 
 
+
 class GalleryModel(TimestampedModel):
     company = models.ForeignKey(
         to='companies.CompanyModel',
