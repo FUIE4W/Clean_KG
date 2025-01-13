@@ -127,6 +127,6 @@ class ContactPersonViewSet(DefaultModelViewSet):
         return serializer.save(user=self.request.user)
 
     def get_permissions(self):
-        if self.action in ("partial_update", "update", "retrieve"):
+        if self.action in ("partial_update", "update", "retrieve", "destroy"):
             self.permission_classes = [IsOwner]
         return super().get_permissions()
