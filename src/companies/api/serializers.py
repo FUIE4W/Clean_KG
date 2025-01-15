@@ -13,7 +13,7 @@ from companies.models import (
     CounterPartyModel,
     CompanyNumbersModel,
 )
-from directories.api.serializers import TypeOfRoomSerializer, CitySerializer
+from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, ServiceSerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
 
@@ -82,7 +82,7 @@ class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
 
 
 class CompanyListServiceSerializer(serializers.ModelSerializer):
-    service = serializers.StringRelatedField(source="service.name")
+    service = ServiceSerializer()
     icon = serializers.ImageField(source="service.icon")
     typeof_rooms = TypeOfRoomSerializer(many=True)
 
