@@ -36,7 +36,9 @@ class CompanySerializer(serializers.ModelSerializer):
         fields = "__all__"
 
     def get_services(self, obj):
-        return [service.service.name for service in obj.services.all().order_by("-id")[:6]]
+        service = obj.services.all().order_by("-id")[:6]
+        return ServiceSerializer(service, many=True).data
+
 
     def get_is_favorite(self, obj):
         request = self.context.get("request")
