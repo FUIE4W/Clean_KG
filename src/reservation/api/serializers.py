@@ -12,10 +12,18 @@ class ReservationCompanySerializer(serializers.ModelSerializer):
 
 
 class ReservationServiceSerializer(serializers.ModelSerializer):
+    service = serializers.SerializerMethodField()
+
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "cleaning_area", "service_name", "unit", "price")
+        fields = ("id", "cleaning_area", "service", "unit", "price")
 
+    def get_service(self, obj):
+        return {
+            "name_ru": obj.service.service.name_ru,
+            "name_ky": obj.service.service.name_ky,
+            "name_en": obj.service.service.name_en,
+        }
 
 class ReservationCreateSerializer(serializers.ModelSerializer):
     class Meta:
