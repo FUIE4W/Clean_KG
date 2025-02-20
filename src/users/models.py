@@ -109,7 +109,7 @@ class AddressModel(TimestampedModel):
         verbose_name=_("Город"),
     )
     address = models.CharField(max_length=255, verbose_name=_("Адрес"))
-    house_number = models.PositiveIntegerField(blank=True, null=True, verbose_name=_("Номер дома"))
+    house_number = models.CharField(max_length=20, blank=True, null=True, verbose_name=_("Номер дома"))
     number_of_apartments = models.PositiveIntegerField(
         blank=True, null=True, verbose_name=_("Номер квартиры")
     )
