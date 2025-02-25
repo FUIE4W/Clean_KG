@@ -29,6 +29,7 @@ class ReservationViewSet(
         "state_address": serializers.ReservationStageAddressSerializer,
         "state_payment": serializers.ReservationStagePaymentSerializer,
         "state_additionally": serializers.ReservationStageAdditionallySerializer,
+        "state_changes": serializers.ReservationStateChange,
     }
     permission_classes = [IsAuthenticated]
 
@@ -109,6 +110,14 @@ class ReservationViewSet(
         instance = self.get_object()
         if instance.state != ReservationStateChoices.ADDITIONALLY:
             raise ValidationError("Invalid state")
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return self.response(instance, status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="state-changes")
+    def state_changes(self, request, *args, **kwargs):
+        instance = self.get_object()
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()

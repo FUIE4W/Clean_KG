@@ -20,8 +20,6 @@ router.register(r"(?P<company_id>[^/.]+)/categories", viewsets.CompanyCategoryVi
 router.register(r"(?P<company_id>[^/.]+)/company-numbers", viewsets.CompanyNumbersViewSet, basename="company_numbers")
 router.register(r"(?P<company_id>[^/.]+)/competitors", viewsets.CompanyCompetitorsViewSet,
                 basename="company_competitors")
-router.register(r"(?P<company_id>[^/.]+)/company-category-filter", viewsets.CompanyCategoryFilterViewSet,
-                basename="company_category_filter")
 
 urlpatterns = [
     path('', include(router.urls)),

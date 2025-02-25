@@ -179,6 +179,7 @@ class CounterPartyViewSet(DefaultModelViewSet):
 class CompanyCategoryViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = CategoryModel.objects.all()
     serializer_class = serializers.CompanyCategorySerializer
+    filterset_class = CompanyCategoryFilter
 
     def get_queryset(self):
         categories_ids = CategoryModel.objects.filter(
@@ -218,8 +219,3 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
             ).values_list('service_id', flat=True)
         ).exclude(id=company_id).distinct()
 
-
-class CompanyCategoryFilterViewSet(mixins.ListModelMixin, GenericViewSet):
-    queryset = CategoryModel.objects.all()
-    serializer_class = serializers.CompanyCategorySerializer
-    filterset_class = CompanyCategoryFilter

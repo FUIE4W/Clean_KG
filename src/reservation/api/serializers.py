@@ -98,3 +98,10 @@ class ReservationServiceUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
         fields = ("id", "service", "cleaning_area")
+
+
+class ReservationStateChange(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = ("id", "state")
+        extra_kwargs = {"state": {"required": True}}
