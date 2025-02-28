@@ -29,7 +29,7 @@ class CompanyServiceFilter(filters.FilterSet):
 
     class Meta:
         model = CompanyServiceModel
-        fields = ['category_id']
+        fields = ['category_id', 'typeof_rooms']
 
     def filter_by_category_id(self, queryset, name, value):
         lookup = '__'.join(['service__category_id', 'in'])
