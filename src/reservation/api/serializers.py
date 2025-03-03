@@ -16,7 +16,7 @@ class ReservationServiceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "cleaning_area", "service", "unit", "price")
+        fields = ("id", "cleaning_area", "service", "unit", "price", "category_id")
 
     def get_service(self, obj):
         return {

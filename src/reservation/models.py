@@ -137,3 +137,8 @@ class ReservationServiceModel(TimestampedModel):
     @property
     def price(self):
         return self.service.price
+
+    @property
+    def category_id(self):
+        return self.service.service.category_id
+
