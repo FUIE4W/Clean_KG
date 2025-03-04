@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django_admin_listfilter_dropdown.filters import DropdownFilter, RelatedDropdownFilter
 
 from app.admin import ModelAdmin
 from companies.forms import CompanyForm, CompanyServiceForm, WorkingHoursForm, FaqForm, CounterPartyForm
@@ -43,7 +44,10 @@ class GalleryAdmin(ModelAdmin):
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
     list_display = ("id", "service__name", "service__category__name" ,"company__name", "price", "unit")
-    list_filter = ("company", "service__category__name")
+    list_filter = (
+        ("company", RelatedDropdownFilter),
+        ("service__category__name", DropdownFilter),
+    )
 
 
 class WorkingHoursAdmin(ModelAdmin):
