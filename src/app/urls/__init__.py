@@ -8,6 +8,7 @@ api = [
 ]
 
 urlpatterns = [
+    path('jet/', include('jet.urls', 'jet')),
     path("select2/", include("django_select2.urls")),
     path("admin/", admin.site.urls),
     path("api/", include(api)),

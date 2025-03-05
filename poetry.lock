@@ -970,6 +970,19 @@ files = [
 python-ipware = ">=2.0.3"
 
 [[package]]
+name = "django-jet-reboot"
+version = "1.3.10"
+description = "Modern template for Django admin interface with improved functionality"
+optional = false
+python-versions = "*"
+files = [
+    {file = "django_jet_reboot-1.3.10.tar.gz", hash = "sha256:d54cd4fa4d22706bf48884191300e9c22c777b835993f8112c35126c2edcf135"},
+]
+
+[package.dependencies]
+Django = "*"
+
+[[package]]
 name = "django-js-asset"
 version = "3.1.2"
 description = "script tag with additional attributes for django.forms.Media"
@@ -3628,4 +3641,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.13"
-content-hash = "b39b84c6d0acda59032d5fb72540bbd64bbda685ec20470c4f3e197ec37527ad"
+content-hash = "43e04e111521543668c7fd4400e553fa4ab2a93ac67d45b1d7a3848cd3554b8a"
