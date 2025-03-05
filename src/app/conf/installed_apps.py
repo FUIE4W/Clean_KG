@@ -15,6 +15,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "mptt",
     "taggit",
+    "jet",
     "modeltranslation",
     "django_select2",
     "django.contrib.admin",
