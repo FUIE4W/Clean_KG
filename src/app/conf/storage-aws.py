@@ -11,6 +11,7 @@ if USE_S3_STORAGE:
     AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME", default="")
     AWS_S3_CUSTOM_DOMAIN = env("AWS_S3_CUSTOM_DOMAIN", default="")
     AWS_QUERYSTRING_AUTH = True
+    AWS_S3_USE_SSL = False
     STORAGES = {
         "default": {"BACKEND": "app.storages.MediaStorage"},
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
