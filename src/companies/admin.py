@@ -30,25 +30,31 @@ class CompanyAdmin(ModelAdmin):
 class FaqAdmin(ModelAdmin):
     list_display = ("id", "question")
     form = FaqForm
+    list_filter = ("company__name", )
+    search_fields = ("company__name", "company__phone" )
 
 
 class SocialNetworkAdmin(ModelAdmin):
     list_display = ("social_network", "link")
+    search_fields = ("company__name",)
 
 
 class GalleryAdmin(ModelAdmin):
     list_display = ("id", "company__name")
+    search_fields = ("company__name",)
 
 
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
     list_display = ("id", "service__name", "service__category__name" ,"company__name", "price", "unit")
     list_filter = ("company", "service__category__name")
+    search_fields = ("company__name", "typeof_rooms__name")
 
 
 class WorkingHoursAdmin(ModelAdmin):
     list_display = ("id", "company__name", "day", "start_time", "end_time")
     form = WorkingHoursForm
+    search_fields = ("company__name",)
 
 
 class CounterPartAdmin(ModelAdmin):
@@ -58,7 +64,7 @@ class CounterPartAdmin(ModelAdmin):
         "phone",
         "is_blacklisted"
     )
-    search_fields = ("inn", "phone")
+    search_fields = ("inn", "phone", "company__name")
     form = CounterPartyForm
 
 

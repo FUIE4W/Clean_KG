@@ -36,11 +36,14 @@ class AddressContactPersonInline(admin.TabularInline):
 
 
 class AddressAdmin(admin.ModelAdmin):
-    list_display = ("id", "city", "address")
+    list_display = ("id", "city", "address", "user")
+    list_filter = ("user__contact_persons__first_name", "user__phone")
     inlines = [AddressContactPersonInline]
 
 class ContactPersonAdmin(admin.ModelAdmin):
     list_display = ("id", "first_name", "contact_person", "phone")
+    list_filter = ("user__contact_persons__first_name", "user__phone")
+
     
 
 admin.site.register(User, CustomUserAdmin)
