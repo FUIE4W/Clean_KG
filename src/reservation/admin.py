@@ -15,6 +15,10 @@ class ReservationAdmin(ModelAdmin):
     list_display = (
         'id',
         'status',
+        'company__name',
+        'created',
+        'type_of_room',
+
     )
     list_filter = (
         'status',

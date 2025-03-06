@@ -37,11 +37,10 @@ class CategoryAdmin(DraggableMPTTAdmin, TranslationAdmin):
             'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
         }
 
-
 class ServiceAdmin(TranslationAdmin):
     list_display = ("name", "category",)
     search_fields = ("name",)
-    list_filter = ("category",)
+    list_filter = ("category", "company_services__reservation_services__reservation__status", "company_services__company__name")
     ordering = ("name",)
 
     class Media:
