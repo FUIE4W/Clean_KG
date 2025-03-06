@@ -36,6 +36,7 @@ class FaqAdmin(ModelAdmin):
 
 class SocialNetworkAdmin(ModelAdmin):
     list_display = ("social_network", "link")
+    list_filter = ("company__name",)
     search_fields = ("company__name",)
 
 
