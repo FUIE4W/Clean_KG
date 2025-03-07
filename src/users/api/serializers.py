@@ -1,4 +1,3 @@
-from django.core.exceptions import ObjectDoesNotExist
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
@@ -223,7 +222,7 @@ class TelegramUserSerializer(serializers.Serializer):
         telegram_username = attrs.get("telegram_username")
         chat_id = attrs.get("chat_id")
         try:
-            user = User.objects.ObjectDoesNotExist(telegram=telegram_username)
+            user = User.objects.get(telegram=telegram_username)
         except User.DoesNotExist:
             raise serializers.ValidationError("object_does_not_exist")
         else:

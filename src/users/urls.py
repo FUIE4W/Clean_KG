@@ -16,4 +16,5 @@ urlpatterns = [
     path("login/", viewsets.LoginView.as_view()),
     path("reset-otp/", viewsets.ResetOtpView.as_view()),
     path("activate/otp/", viewsets.ActivationOtpView.as_view()),
+    path("telegram-user/", viewsets.TelegramUserView.as_view()),
 ]
