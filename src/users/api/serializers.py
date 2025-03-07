@@ -215,16 +215,18 @@ class ContactPersonSerializer(serializers.ModelSerializer):
         fields = ("id", "first_name", "last_name", "middle_name", "phone", "contact_person")
 
 
-class TelegramActivateSerializer(serializers.Serializer):
+class TelegramUserSerializer(serializers.Serializer):
     telegram_username = serializers.CharField()
+    chat_id = serializers.CharField()
 
-    def validate_telegram_username(self, username):
+    def validate(self, attrs):
+        telegram_username = attrs.get("telegram_username")
+        chat_id = attrs.get("chat_id")
         try:
-            user = User.objects.get(telegram_username=username)
-        except ObjectDoesNotExist:
-            raise serializers.ValidationError("Такого пользователя не существует.")
-
-        if not user.chat_id:
-            raise serializers.ValidationError("Пользователь не привязал Telegram.")
-
-        return username
+            user = User.objects.ObjectDoesNotExist(telegram=telegram_username)
+        except User.DoesNotExist:
+            raise serializers.ValidationError("object_does_not_exist")
+        else:
+            user.chat_id = chat_id
+            user.save()
+        return attrs

@@ -18,7 +18,8 @@ from users.api.serializers import (
     UserPhoneSerializer,
     UserSerializer,
     UserUpdateSerializer,
-    ContactPersonSerializer, TelegramActivateSerializer,
+    ContactPersonSerializer,
+        TelegramUserSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -132,10 +133,10 @@ class ContactPersonViewSet(DefaultModelViewSet):
         return super().get_permissions()
 
 
-class TelegramActivateView(GenericAPIView):
-    serializer_class = TelegramActivateSerializer
+class TelegramUserView(GenericAPIView):
+    serializer_class = TelegramUserSerializer
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(serializer.data)
+        return Response(data={"success": True})
