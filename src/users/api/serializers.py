@@ -1,3 +1,4 @@
+from django.core.exceptions import ObjectDoesNotExist
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
@@ -212,3 +213,18 @@ class ContactPersonSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactPersonModel
         fields = ("id", "first_name", "last_name", "middle_name", "phone", "contact_person")
+
+
+class TelegramActivateSerializer(serializers.Serializer):
+    telegram_username = serializers.CharField()
+
+    def validate_telegram_username(self, username):
+        try:
+            user = User.objects.get(telegram_username=username)
+        except ObjectDoesNotExist:
+            raise serializers.ValidationError("Такого пользователя не существует.")
+
+        if not user.chat_id:
+            raise serializers.ValidationError("Пользователь не привязал Telegram.")
+
+        return username

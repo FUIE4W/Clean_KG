@@ -17,6 +17,7 @@ class User(AbstractUser):
     email = models.EmailField(_("email address"), blank=True, null=True)
     phone = models.CharField(verbose_name=_("phone number"), max_length=255, unique=True)
     telegram = models.CharField(verbose_name=_("telegram"), max_length=255, blank=True, null=True)
+    chat_id = models.CharField(verbose_name=_("chat id"), max_length=500, blank=True, null=True)
     avatar = ResizedImageField(
         size=None,
         upload_to=user_avatar_upload_path,
