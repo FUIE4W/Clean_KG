@@ -45,6 +45,16 @@ class User(AbstractUser):
         employee = self.employees.first()
         return employee.id if employee else None
 
+    @property
+    def company_name(self):
+        company = self.companies.first()
+        return company.name if company else None
+
+    @property
+    def employee_first_name(self):
+        employee = self.employees.first()
+        return employee.first_name if employee else None
+
     def __str__(self):
         return f"{self.phone} {self.first_name} {self.last_name}"
 

@@ -139,4 +139,5 @@ class TelegramUserView(GenericAPIView):
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(data={"success": True})
+        user = serializer.save()
+        return Response(data={"success": True, "company_name": user.company_name, "employee_first_name": user.employee_first_name})
