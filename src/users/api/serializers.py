@@ -228,4 +228,9 @@ class TelegramUserSerializer(serializers.Serializer):
         else:
             user.chat_id = chat_id
             user.save()
+            attrs["user"] = user
         return attrs
+
+    def create(self, validated_data):
+        user = validated_data.get("user")
+        return user
