@@ -48,7 +48,7 @@ class User(AbstractUser):
     @property
     def company_name(self):
         company = self.companies.first()
-        return company.name if company else None
+        return company.name if company else "У вас нет компании"
 
     @property
     def employee_first_name(self):
@@ -57,6 +57,7 @@ class User(AbstractUser):
 
     def __str__(self):
         return f"{self.phone} {self.first_name} {self.last_name}"
+
 
 class ActivationCode(TimestampedModel):
     """
