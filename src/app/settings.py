@@ -71,6 +71,8 @@ JET_THEMES = [
         'title': 'Light Gray'
     }
 ]
+TGBOT_TOKEN = env("TGBOT_TOKEN")
+TGBOT_ENDPOINT = env("TGBOT_ENDPOINT")
 
 if TESTING:
     DATABASES = {
