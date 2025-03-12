@@ -3,6 +3,8 @@ version: '3.10'
 
 networks:
   default: {}
+  dev-cleankg:
+    external: true
 
 
 x-shared-environment: &shared-environment
@@ -85,6 +87,7 @@ x-base-image: &base-image
     <<: *shared-environment
   networks:
     default: {}
+    dev-cleankg: {}
   logging:
     options:
       max-size: "10m"
