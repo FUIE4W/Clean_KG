@@ -38,6 +38,11 @@
         name: nginx
         state: restarted
 
+    # Ensure dev-cleankg network exists
+    - name: Ensure dev-cleankg network exists
+      ansible.builtin.command: docker network create dev-cleankg
+      ignore_errors: yes
+
     # Deploy Docker Compose
     - name: Ensure /opt/clean exist
       ansible.builtin.file:
