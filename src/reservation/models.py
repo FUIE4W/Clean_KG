@@ -3,6 +3,10 @@ from django.utils.translation import gettext_lazy as _
 from django_fsm import FSMField, transition
 
 from app.models import TimestampedModel
+from companies.choices import UnitChoices
+from notifications.choices import NotificationStatusChoices
+from notifications.models import NotificationModel
+from notifications.tasks import notification_task
 from reservation.choices import (
     ReservationStateChoices,
     ReservationStatusChoices,
@@ -102,6 +106,59 @@ class ReservationModel(TimestampedModel):
     def additionally_send(self, **kwargs):
         self.status = ReservationStatusChoices.NEW_APPEAL
 
+    def notification_create(self):
+        message = f"""
+                Обращение №{self.id}
+
+                Название компнии {self.company.name}
+
+                *Клиент*
+                - Имя: _{self.user.get_full_name()}_
+                - Телефон: _{self.user.phone}_
+
+                *Адрес*
+                - _{self.address.full_address}_
+
+                *Контактное лицо*   
+                - Имя: _{self.contact_person.first_name}_
+                - Телефон: _{self.contact_person.phone}_
+
+                *Объект уборки* 
+                - {self.type_of_room.name}
+
+                *Услуги*
+                """
+        total_sum = 0
+        if self.company.services.exists():
+            for index, company_service in enumerate(self.company.services.all(), start=1):
+                total_price = company_service.price * company_service.quantity
+                total_sum += total_price
+
+                message += f"""
+                {index}. Услуга-{index}
+                - Услуга: _{company_service.service.name}_, {company_service.price} сом/{dict(UnitChoices.choices).get(company_service.unit)}
+                - Кол-во: _{company_service.quantity} {dict(UnitChoices.choices).get(company_service.unit, company_service.unit)}_
+                - Всего: _{total_price}_ сом
+                """
+
+        if self.additional_information:
+            message += f"""
+                _Дополнительно_
+                - {self.additional_information}
+                """
+
+        message += f"""
+            - ВСЕГО: К оплате {total_sum} сом
+                """
+
+        notification = NotificationModel.objects.create(
+            user=self.user,
+            content=message,
+            status=NotificationStatusChoices.PENDING
+        )
+
+        notification_task.delay(notification.id)
+
 
 class ReservationServiceModel(TimestampedModel):
     reservation = models.ForeignKey(
@@ -141,4 +198,3 @@ class ReservationServiceModel(TimestampedModel):
     @property
     def category_id(self):
         return self.service.service.category_id
-
