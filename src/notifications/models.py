@@ -23,8 +23,8 @@ class NotificationModel(TimestampedModel):
     )
 
     class Meta:
-        verbose_name = _("Сообщение")
-        verbose_name_plural = _("Сообщения")
+        verbose_name = _("Уведомление")
+        verbose_name_plural = _("Уведомления")
         db_table = "notifications"
 
 

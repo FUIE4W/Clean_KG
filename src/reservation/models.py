@@ -129,15 +129,15 @@ class ReservationModel(TimestampedModel):
                 *Услуги*
                 """
         total_sum = 0
-        if self.company.services.exists():
-            for index, company_service in enumerate(self.company.services.all(), start=1):
-                total_price = company_service.price * company_service.quantity
+        if self.reservation_services.exists():
+            for index, reservation_service in enumerate(self.reservation_services.all(), start=1):
+                total_price = reservation_service.price * reservation_service.cleaning_area
                 total_sum += total_price
 
                 message += f"""
                 {index}. Услуга-{index}
-                - Услуга: _{company_service.service.name}_, {company_service.price} сом/{dict(UnitChoices.choices).get(company_service.unit)}
-                - Кол-во: _{company_service.quantity} {dict(UnitChoices.choices).get(company_service.unit, company_service.unit)}_
+                - Услуга: _{reservation_service.service_name}_, {reservation_service.price} сом/{dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}
+                - Кол-во: _{reservation_service.cleaning_area} {dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}_
                 - Всего: _{total_price}_ сом
                 """
 

@@ -108,7 +108,6 @@ class CompanyServiceModel(TimestampedModel):
         related_name='company_services',
         verbose_name=_('Тип помещения')
     )
-    quantity = models.PositiveIntegerField(default=1, verbose_name=_('Количество'))
 
     class Meta:
         verbose_name = _('Услуга компании')
