@@ -145,6 +145,18 @@ class AddressModel(TimestampedModel):
     def __str__(self):
         return self.address
 
+    @property
+    def full_address(self):
+        return ", ".join(filter(None, [
+            f"Город {self.city}" if self.city else None,
+            f"Улица {self.address}" if self.address else None,
+            f"Номер дома {self.house_number}" if self.house_number else None,
+            f"Номер квартиры {self.number_of_apartments}" if self.number_of_apartments else None,
+            f"Номер подъезда {self.entrance_number}" if self.entrance_number else None,
+            f"Этаж {self.floor}" if self.floor else None,
+            f"Код домофона {self.intercom_code}" if self.intercom_code else None
+        ]))
+
 
 class AddressContactPersonModel(TimestampedModel):
     address = models.ForeignKey(
