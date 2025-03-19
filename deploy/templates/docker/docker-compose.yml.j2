@@ -80,6 +80,10 @@ x-shared-environment: &shared-environment
   NIKITA_PASSWORD: "{{ lookup('ansible.builtin.env', 'NIKITA_PASSWORD') }}"
   NIKITA_SENDER: "{{ lookup('ansible.builtin.env', 'NIKITA_SENDER') }}"
 
+  # telegram bot
+  TGBOT_TOKEN: "{{ lookup('ansible.builtin.env', 'TGBOT_TOKEN') }}"
+  TGBOT_ENDPOINT: "{{ lookup('ansible.builtin.env', 'TGBOT_ENDPOINT') }}"
+
 
 x-base-image: &base-image
   restart: unless-stopped
