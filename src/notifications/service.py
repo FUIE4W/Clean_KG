@@ -1,6 +1,5 @@
 from typing import Any
 import requests
-from semgrep.env import url
 from app import settings
 
 
