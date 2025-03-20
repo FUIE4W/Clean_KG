@@ -121,8 +121,8 @@ class ReservationModel(TimestampedModel):
                 - _{self.address.full_address}_
 
                 *Контактное лицо*   
-                - Имя: _{self.contact_person.first_name}_
-                - Телефон: _{self.contact_person.phone}_
+                - Имя: _{self.contact_person.first_name if self.contact_person else ''}_
+                - Телефон: _{self.contact_person.phone if self.contact_person.phone else ''}_
 
                 *Объект уборки* 
                 - {self.type_of_room.name}
