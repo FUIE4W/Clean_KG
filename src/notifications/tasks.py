@@ -6,7 +6,7 @@ from notifications.service import SendNotificationService
 
 
 class NotificationTask(Task):
-    def run(self, notification_id,*args, **kwargs):
+    def run(self, notification_id, *args, **kwargs):
         notification = NotificationModel.objects.get(id=notification_id)
         if notification.user.chat_id:
             service = SendNotificationService()
@@ -18,5 +18,6 @@ class NotificationTask(Task):
             else:
                 notification.status = NotificationStatusChoices.PENDING
                 notification.save()
+
 
 notification_task = celery_app.register_task(NotificationTask())

@@ -152,13 +152,11 @@ class ReservationModel(TimestampedModel):
             - ВСЕГО: К оплате {total_sum} сом
                 """
 
-        notification = NotificationModel.objects.create(
+        NotificationModel.objects.create(
             user=self.user,
             content=message,
             status=NotificationStatusChoices.PENDING
         )
-
-        notification_task.delay(notification.id)
 
 
 class ReservationServiceModel(TimestampedModel):
