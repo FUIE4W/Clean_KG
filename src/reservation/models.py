@@ -153,7 +153,7 @@ class ReservationModel(TimestampedModel):
                 """
 
         NotificationModel.objects.create(
-            user=self.user,
+            user=self.company.owner,
             content=message,
             status=NotificationStatusChoices.PENDING
         )
