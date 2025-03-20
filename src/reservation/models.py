@@ -105,6 +105,7 @@ class ReservationModel(TimestampedModel):
     )
     def additionally_send(self, **kwargs):
         self.status = ReservationStatusChoices.NEW_APPEAL
+        self.notification_create()
 
     def notification_create(self):
         message = f"""
