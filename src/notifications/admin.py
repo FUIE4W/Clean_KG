@@ -5,7 +5,7 @@ from notifications.models import NotificationModel
 
 class NotificationAdmin(ModelAdmin):
     list_display = ("id", "user", "status")
-    readonly_fields = ("id", "user", "status")
+    # readonly_fields = ("id", "user", "status")
 
 
 admin.site.register(NotificationModel, NotificationAdmin)
