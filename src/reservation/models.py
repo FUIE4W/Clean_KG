@@ -1,12 +1,10 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_fsm import FSMField, transition
-import re
 from app.models import TimestampedModel
 from companies.choices import UnitChoices
 from notifications.choices import NotificationStatusChoices
 from notifications.models import NotificationModel
-from notifications.tasks import notification_task
 from reservation.choices import (
     ReservationStateChoices,
     ReservationStatusChoices,
