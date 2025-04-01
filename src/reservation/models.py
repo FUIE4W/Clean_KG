@@ -1,12 +1,10 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_fsm import FSMField, transition
-
 from app.models import TimestampedModel
 from companies.choices import UnitChoices
 from notifications.choices import NotificationStatusChoices
 from notifications.models import NotificationModel
-from notifications.tasks import notification_task
 from reservation.choices import (
     ReservationStateChoices,
     ReservationStatusChoices,
@@ -111,16 +109,16 @@ class ReservationModel(TimestampedModel):
         message = f"""
                 Обращение №{self.id}
 
-                Название компнии {self.company.name}
+                Название компаний: {self.company.name}
 
                 *Клиент*
                 - Имя: _{self.user.get_full_name()}_
-                - Телефон: _{self.user.phone}_
+                - Телефон: _+{self.user.phone}_
 
                 *Адрес*
                 - _{self.address.full_address}_
 
-                *Контактное лицо*   
+                *Контактное лицо: {self.contact_person}*   
                 - Имя: _{self.contact_person.first_name if self.contact_person else ''}_
                 - Телефон: _{self.contact_person.phone if self.contact_person else ''}_
 
@@ -142,15 +140,28 @@ class ReservationModel(TimestampedModel):
                 - Всего: _{total_price}_ сом
                 """
 
-        if self.additional_information:
+        if self.additionally.exists() or self.additional_information:
             message += f"""
-                _Дополнительно_
-                - {self.additional_information}
-                """
+                    _Дополнительно_
+                    """
+
+            if self.additionally.exists():
+                for additional in self.additionally.all():
+                    additional_name = additional.name.strip()
+                    message += f"""
+                    - {additional_name}
+                    """
+
+
+            if self.additional_information:
+                message += f"""
+                    - {self.additional_information}
+                    """
 
         message += f"""
             - ВСЕГО: К оплате {total_sum} сом
                 """
+
 
         NotificationModel.objects.create(
             user=self.company.owner,
