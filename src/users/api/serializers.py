@@ -157,6 +157,7 @@ class AddressContactPersonSerializer(serializers.ModelSerializer):
 
 class AddressSerializer(serializers.ModelSerializer):
     city = CitySerializer()
+    contact_persons = AddressContactPersonSerializer(many=True)
 
     class Meta:
         model = AddressModel
@@ -170,11 +171,14 @@ class AddressSerializer(serializers.ModelSerializer):
             "floor",
             "intercom_code",
             "is_default",
-            "additional_information"
+            "additional_information",
+            "contact_persons"
         )
 
 
 class AddressCreateSerializer(serializers.ModelSerializer):
+    contact_persons = AddressContactPersonSerializer(many=True)
+
     class Meta:
         model = AddressModel
         fields = (
@@ -187,8 +191,16 @@ class AddressCreateSerializer(serializers.ModelSerializer):
             "floor",
             "intercom_code",
             "is_default",
-            "additional_information"
+            "additional_information",
+            "contact_persons"
         )
+
+    def create(self, validated_data):
+        contact_persons = validated_data.pop("contact_persons")
+        address = AddressModel.objects.create(**validated_data)
+        for contact_person in contact_persons:
+            AddressContactPersonModel.objects.create(address=address, **contact_person)
+        return address
 
 
 class AddressUpdateSerializer(serializers.ModelSerializer):
