@@ -6,10 +6,10 @@ from users.models import ActivationCode, AddressContactPersonModel, AddressModel
 
 
 class CustomUserAdmin(UserAdmin):
-    list_display = ("phone", "first_name", "last_name", "is_active")
+    list_display = ("phone", "first_name", "last_name", "role","is_active")
     fieldsets = (
         (None, {"fields": ["password"]}),
-        (_("Personal info"), {"fields": ("phone", "first_name", "last_name", "email", "avatar", "telegram", "chat_id")}),
+        (_("Personal info"), {"fields": ("phone", "first_name", "last_name", "email", "avatar", "telegram", "chat_id", "role")}),
         (
             _("Permissions"),
             {
