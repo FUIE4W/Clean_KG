@@ -37,7 +37,8 @@ class CompanySerializer(serializers.ModelSerializer):
 
     def get_services(self, obj):
         service = obj.services.all().order_by("-id")[:6]
-        return ServiceSerializer(service, many=True).data
+        service_instances = [cs.service for cs in service if cs.service is not None]
+        return ServiceSerializer(service_instances, many=True).data
 
 
     def get_is_favorite(self, obj):
