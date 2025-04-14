@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from employees.models import EmployeeModel
 from users.models import User
+from users.tasks import send_phone_activation_code_task
 
 
 class EmployeeListSerializer(serializers.ModelSerializer):
@@ -59,6 +60,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
             )
         try:
             instance = EmployeeModel.objects.create(user=user, **validated_data)
+            send_phone_activation_code_task.delay(user.id)
         except IntegrityError:
             raise serializers.ValidationError(
                 _("Сотрудник с такими значениями полей Пользователь и Компания уже существует."))
