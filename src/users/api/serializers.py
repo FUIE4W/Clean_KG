@@ -21,13 +21,16 @@ class UserSerializer(serializers.ModelSerializer):
             "telegram",
             "avatar",
             "role",
+            "patronymic",
+            "inn",
+            "date_of_birth",
         )
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("first_name", "last_name", "telegram", "avatar")
+        fields = ("first_name", "last_name", "telegram", "avatar", "patronymic", "inn", "date_of_birth")
 
 
 class UserPhoneSerializer(serializers.ModelSerializer):
