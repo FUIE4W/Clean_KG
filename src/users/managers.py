@@ -28,7 +28,7 @@ class CustomUserManager(UserManager):
         user.save(using=self._db)
         return user
 
-    def create_user(self, phone=None, password=None, department=None, **extra_fields):
+    def create_user(self, phone=None, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
         user = self._create_user(phone, password, **extra_fields)
