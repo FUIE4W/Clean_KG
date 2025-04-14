@@ -57,6 +57,8 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
                 phone=validated_data["phone"],
                 first_name=validated_data["first_name"],
                 last_name=validated_data["last_name"],
+                patronymic=validated_data.get("patronymic"),
+                inn=validated_data["inn"]
             )
         try:
             instance = EmployeeModel.objects.create(user=user, **validated_data)
