@@ -268,17 +268,16 @@ class PasswordChangeSerializer(serializers.Serializer):
         if not ActivationCode.objects.timeout(code=data["code"]):
             raise serializers.ValidationError({"code": _("Код просрочен.")})
 
-        self.user = get_object_or_404(User, phone=code_obj.phone)
-        password_validation.validate_password(data["new_password1"], self.user)
+        data["user"] = get_object_or_404(User, phone=code_obj.phone)
+        password_validation.validate_password(data["new_password1"], data["user"])
 
         code_obj.verified = True
         code_obj.save(update_fields=["verified"])
         return data
 
-    def save(self, **kwargs):
-        user = self.context['request'].user
-        self.user.set_password(self.validated_data['new_password1'])
-        self.user.save()
+    def create(self, validated_data):
+        user = validated_data.get("user")
+        user.set_password(validated_data['new_password1'])
         user.is_active = True
         user.save()
         return user

@@ -141,15 +141,19 @@ class TelegramUserView(GenericAPIView):
         serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
-        return Response(data={"success": True, "company_name": user.company_name, "employee_first_name": user.get_full_name()})
+        return Response(
+            data={"success": True, "company_name": user.company_name, "employee_first_name": user.get_full_name()})
 
 
 class PasswordChangeView(GenericAPIView):
     serializer_class = PasswordChangeSerializer
 
     def post(self, request, *args, **kwargs):
-        serializer = self.get_serializer_class()(data=request.data, context={'request': request})
+        serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         refresh = RefreshToken.for_user(user)
-        return Response(data={"refresh": str(refresh), "access": str(refresh.access_token)}, status=status.HTTP_200_OK)
+        return Response(
+            data={"refresh": str(refresh), "access": str(refresh.access_token)},
+            status=status.HTTP_200_OK,
+        )
