@@ -1,3 +1,4 @@
+from django.contrib.auth import password_validation
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
@@ -248,4 +249,35 @@ class TelegramUserSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         user = validated_data.get("user")
+        return user
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    new_password1 = serializers.CharField(max_length=128, write_only=True, required=True)
+    new_password2 = serializers.CharField(max_length=128, write_only=True, required=True)
+
+    def validate(self, data):
+        if data['new_password1'] != data['new_password2']:
+            raise serializers.ValidationError({'new_password2': _("Пароли не совпадают.")})
+        try:
+            code_obj = ActivationCode.objects.get(code=data["code"], verified=False)
+        except ActivationCode.DoesNotExist:
+            raise serializers.ValidationError({"code": _("Неверный или уже использованный код.")})
+
+        if not ActivationCode.objects.timeout(code=data["code"]):
+            raise serializers.ValidationError({"code": _("Код просрочен.")})
+
+        data["user"] = get_object_or_404(User, phone=code_obj.phone)
+        password_validation.validate_password(data["new_password1"], data["user"])
+
+        code_obj.verified = True
+        code_obj.save(update_fields=["verified"])
+        return data
+
+    def create(self, validated_data):
+        user = validated_data.get("user")
+        user.set_password(validated_data['new_password1'])
+        user.is_active = True
+        user.save()
         return user
