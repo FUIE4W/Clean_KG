@@ -15,7 +15,7 @@ router.register("(?P<company_id>[^/.]+)/galleries", viewsets.GalleryViewSet, "ga
 router.register("(?P<company_id>[^/.]+)/company-services", viewsets.CompanyServiceViewSet, "company-services")
 router.register("(?P<company_id>[^/.]+)/working-hours", viewsets.WorkingHoursViewSet, "working_hours")
 router.register("(?P<company_id>[^/.]+)/employees", viewsets.EmployeeViewSet, "employees")
-router.register(r"(?P<company_id>[^/.]+)/counterparties", viewsets.CounterPartyViewSet, basename="counterparties")
+router.register(r"(?P<company_id>[^/.]+)/counterparties",viewsets.CounterPartyViewSet, "counterparties")
 router.register(r"(?P<company_id>[^/.]+)/categories", viewsets.CompanyCategoryViewSet, basename="company_categories")
 router.register(r"(?P<company_id>[^/.]+)/company-numbers", viewsets.CompanyNumbersViewSet, basename="company_numbers")
 router.register(r"(?P<company_id>[^/.]+)/competitors", viewsets.CompanyCompetitorsViewSet,

@@ -21,6 +21,7 @@ from users.api.serializers import (
     ContactPersonSerializer,
     TelegramUserSerializer,
     PasswordChangeSerializer,
+    AuthorizedUserChangePasswordSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -157,3 +158,15 @@ class PasswordChangeView(GenericAPIView):
             data={"refresh": str(refresh), "access": str(refresh.access_token)},
             status=status.HTTP_200_OK,
         )
+
+
+class AuthorizedUserChangePasswordView(GenericAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = AuthorizedUserChangePasswordSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = AuthorizedUserChangePasswordSerializer(data=request.data, context={'request': request})
+        if serializer.is_valid():
+            serializer.save()
+            return Response({"detail": "Пароль успешно изменён."}, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
