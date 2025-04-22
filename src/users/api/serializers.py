@@ -283,7 +283,7 @@ class PasswordChangeSerializer(serializers.Serializer):
         return user
 
 
-class AuthorizedUserChangePasswordSerializer(serializers.Serializer):
+class CurrentUserChangePasswordSerializer(serializers.Serializer):
     old_password = serializers.CharField(required=True)
     new_password1 = serializers.CharField(required=True)
     new_password2 = serializers.CharField(required=True)
