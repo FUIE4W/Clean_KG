@@ -22,6 +22,7 @@ from users.api.serializers import (
     TelegramUserSerializer,
     PasswordChangeSerializer,
     CurrentUserChangePasswordSerializer,
+    ResetPasswordSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -69,6 +70,15 @@ class ResetOtpView(GenericAPIView):
         serializer = self.get_serializer_class()(data=request.data)
         serializer.is_valid(raise_exception=True)
         return Response({"detail": _("Код выслан на phone")})
+
+
+class ResetPasswordView(GenericAPIView):
+    serializer_class = ResetPasswordSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer_class()(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response({"detail": _("Код выслан на телефон")})
 
 
 class ActivationOtpView(GenericAPIView):

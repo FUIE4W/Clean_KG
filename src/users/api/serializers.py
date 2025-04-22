@@ -87,6 +87,30 @@ class ResetActivateSerializer(serializers.Serializer):
         return phone
 
 
+class ResetPasswordSerializer(serializers.Serializer):
+    phone = serializers.CharField()
+
+    def validate_phone(self, phone):
+        if not phone.isdigit():
+            raise serializers.ValidationError("Телефон должен содержать только цифры.")
+
+
+        if len(phone) != 12:
+            raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
+
+
+        if not phone.startswith("996"):
+            raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")
+
+        phone = phone.lower()
+        try:
+            user = User.objects.get(phone=phone, is_active=True)
+        except User.DoesNotExist:
+            raise serializers.ValidationError(_("Пользователь уже активирован"))
+        send_phone_activation_code_task.delay(user.id)
+        return phone
+
+
 class ActivationSerializer(serializers.Serializer):
     code = serializers.CharField()
 
