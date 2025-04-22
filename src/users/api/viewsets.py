@@ -160,13 +160,13 @@ class PasswordChangeView(GenericAPIView):
         )
 
 
-class CurrentUserChangePasswordView(GenericAPIView):
-    permission_classes = [IsAuthenticated]
+class CurrentPasswordChangeView(GenericAPIView):
     serializer_class = CurrentUserChangePasswordSerializer
 
     def post(self, request, *args, **kwargs):
-        serializer = CurrentUserChangePasswordSerializer(data=request.data, context={'request': request})
-        if serializer.is_valid():
-            serializer.save()
-            return Response({"detail": "Пароль успешно изменён."}, status=status.HTTP_200_OK)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        refresh = RefreshToken.for_user(user)
+        return Response(data={'refresh': str(refresh), 'access': str(refresh.access_token)},
+                        status=status.HTTP_200_OK)
