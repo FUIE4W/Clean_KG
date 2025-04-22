@@ -21,6 +21,7 @@ from users.api.serializers import (
     ContactPersonSerializer,
     TelegramUserSerializer,
     PasswordChangeSerializer,
+    CurrentUserChangePasswordSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -157,3 +158,15 @@ class PasswordChangeView(GenericAPIView):
             data={"refresh": str(refresh), "access": str(refresh.access_token)},
             status=status.HTTP_200_OK,
         )
+
+
+class CurrentPasswordChangeView(GenericAPIView):
+    serializer_class = CurrentUserChangePasswordSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        refresh = RefreshToken.for_user(user)
+        return Response(data={'refresh': str(refresh), 'access': str(refresh.access_token)},
+                        status=status.HTTP_200_OK)
