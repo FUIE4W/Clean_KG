@@ -2,16 +2,26 @@ from django.contrib.auth import password_validation
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
+
+from companies.models import CompanyModel
 from directories.api.serializers import CitySerializer
 from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
 from users.tasks import send_phone_activation_code_task
 
 
+class UserCompanySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyModel
+        fields = ("id", "slug")
+
+
 class UserSerializer(serializers.ModelSerializer):
+    company = UserCompanySerializer(source='companies.first', read_only=True)
     class Meta:
         model = User
         fields = (
             "id",
+            "company",
             "company_id",
             "employee_id",
             "username",
