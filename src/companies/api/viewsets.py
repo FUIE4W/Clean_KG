@@ -6,7 +6,7 @@ from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
-from companies.api.filters import CompanyFilter, CompanyServiceFilter, CompanyCategoryFilter
+from companies.api.filters import CompanyFilter, CompanyServiceFilter, CompanyCategoryFilter, CounterPartyFilter
 from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers
 from companies.models import (
     CompanyModel,
@@ -163,6 +163,9 @@ class CounterPartyViewSet(DefaultModelViewSet):
         "list": serializers.CounterPartySerializer,
         "retrieve": serializers.CounterPartySerializer,
     }
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    search_fields = ["first_name", "last_name", "patronymic"]
+    filterset_class = CounterPartyFilter
 
     def get_queryset(self):
         return CounterPartyModel.objects.filter(company_id=self.kwargs['company_id'])

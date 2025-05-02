@@ -155,6 +155,14 @@ class CounterPartySerializer(serializers.ModelSerializer):
             "description",
             "is_blacklisted",
             "blacklist_reason",
+            "contact_person",
+            "category",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "work",
+            "position",
+            "main_area_activity"
         )
 
 
@@ -168,7 +176,15 @@ class CounterPartyCreateSerializer(serializers.ModelSerializer):
             "organization_name",
             "phone",
             "field_activity",
-            "description"
+            "description",
+            "contact_person",
+            "category",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "work",
+            "position",
+            "main_area_activity"
         )
 
 
@@ -184,7 +200,15 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
             "field_activity",
             "description",
             "is_blacklisted",
-            "blacklist_reason"
+            "blacklist_reason",
+            "contact_person",
+            "category",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "work",
+            "position",
+            "main_area_activity"
         )
 
     def validate(self, data):

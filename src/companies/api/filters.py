@@ -1,6 +1,6 @@
 from django_filters import rest_framework as filters
 
-from companies.models import CompanyModel, CompanyServiceModel
+from companies.models import CompanyModel, CompanyServiceModel, CounterPartyModel
 from directories.models import CategoryModel
 
 
@@ -45,7 +45,12 @@ class CompanyServiceFilter(filters.FilterSet):
 
 
 class CompanyCategoryFilter(filters.FilterSet):
-
     class Meta:
         model = CategoryModel
         fields = ['typeof_rooms']
+
+
+class CounterPartyFilter(filters.FilterSet):
+    class Meta:
+        model = CounterPartyModel
+        fields = ['type_counterparty']
