@@ -26,6 +26,13 @@ class WorkingHoursDayChoices(models.TextChoices):
     SATURDAY = "saturday", _("Суббота")
     SUNDAY = "sunday", _("Воскресенье")
 
+
 class CounterPartyChoices(models.TextChoices):
     LEGAL_ENTITY = "legal_entity", _("Юридическое лицо")
     INDIVIDUAL = "individual", _("Физическое лицо")
+
+
+class CounterPartyCategoryChoices(models.TextChoices):
+    CONTRACTOR = "contractor", _("Подрядчик")
+    SUPPLIER = "supplier", _("Поставщик")
+    PARTNER = "partner", _("Партнер")

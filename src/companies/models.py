@@ -4,7 +4,8 @@ from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
-from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices, CounterPartyChoices
+from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices, CounterPartyChoices, \
+    CounterPartyCategoryChoices
 from companies.media_path import (
     company_logo_upload_path,
     company_background_photo_upload_path,
@@ -123,7 +124,6 @@ class CompanyServiceModel(TimestampedModel):
         return self.service.name
 
 
-
 class GalleryModel(TimestampedModel):
     company = models.ForeignKey(
         to='companies.CompanyModel',
@@ -190,6 +190,22 @@ class CounterPartyModel(TimestampedModel):
     description = models.TextField(max_length=255, blank=True, null=True, verbose_name=_("Описание"))
     is_blacklisted = models.BooleanField(default=False, blank=True, verbose_name=_("В черном списке"))
     blacklist_reason = models.TextField(blank=True, null=True, verbose_name=_("Причина почему в черном списке"))
+    contact_person = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='contact_persons',
+        verbose_name=_("Контактное лицо")
+    )
+    category = models.CharField(choices=CounterPartyCategoryChoices.choices, max_length=20, blank=True, null=True,
+                                verbose_name=_("Категория контрагента"))
+    first_name = models.CharField(max_length=255, verbose_name=_("Имя"), blank=True, null=True)
+    last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)
+    patronymic = models.CharField(max_length=255, verbose_name=_("Отчество"), blank=True, null=True)
+    work = models.CharField(max_length=255, verbose_name=_("Место работы"), blank=True, null=True)
+    position = models.CharField(max_length=255, verbose_name=_("Должность"), blank=True, null=True)
+    main_area_activity = models.TextField(blank=True, null=True, verbose_name=_("Основная сфера деятельности"))
 
     class Meta:
         verbose_name = _("Контрагент")
