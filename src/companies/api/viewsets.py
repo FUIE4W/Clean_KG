@@ -5,9 +5,9 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
-from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet
+from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet, DefaultUpdateModelMixin
 from companies.api.filters import CompanyFilter, CompanyServiceFilter, CompanyCategoryFilter, CounterPartyFilter
-from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers
+from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers, IsOwner
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -23,16 +23,30 @@ from employees.models import EmployeeModel
 
 
 class CompanyViewSet(
-    mixins.ListModelMixin,
     mixins.RetrieveModelMixin,
-    ResponseWithRetrieveSerializerMixin,
-    GenericViewSet):
+    DefaultUpdateModelMixin,  # Update response is overriden
+    mixins.ListModelMixin,
+    ResponseWithRetrieveSerializerMixin,  # Response with retrieve or default serializer
+    GenericViewSet,
+):
     queryset = CompanyModel.objects.all()
     serializer_class = serializers.CompanySerializer
     filter_backends = [DjangoFilterBackend, SearchFilter]
     search_fields = ["name"]
     filterset_class = CompanyFilter
     lookup_field = "slug"
+
+    serializer_action_classes = {
+        "update": serializers.CompanyUpdateSerializer,
+        "partial_update": serializers.CompanyUpdateSerializer,
+        "list": serializers.CompanySerializer,
+        "retrieve": serializers.CompanySerializer,
+    }
+
+    def get_permissions(self):
+        if self.action in ("update", "partial_update"):
+            self.permission_classes = [IsOwner]
+        return super().get_permissions()
 
 
 class FaqViewSet(DefaultModelViewSet):
@@ -221,4 +235,3 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
                 company__certified_company=False
             ).values_list('service_id', flat=True)
         ).exclude(id=company_id).distinct()
-

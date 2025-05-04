@@ -25,3 +25,9 @@ class IsOwnerCompanyNumbers(BasePermission):
             return CompanyModel.objects.get(pk=view.kwargs['company_id'], certified_company=True).owner == request.user
         except CompanyModel.DoesNotExist:
             return False
+
+
+class IsOwner(BasePermission):
+
+    def has_object_permission(self, request, view, obj) -> bool:
+        return obj.owner == request.user
