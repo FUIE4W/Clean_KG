@@ -40,7 +40,6 @@ class CompanySerializer(serializers.ModelSerializer):
         service_instances = [cs.service for cs in service if cs.service is not None]
         return ServiceSerializer(service_instances, many=True).data
 
-
     def get_is_favorite(self, obj):
         request = self.context.get("request")
         if request and request.user.is_authenticated:
@@ -51,6 +50,24 @@ class CompanySerializer(serializers.ModelSerializer):
         if obj.certified_company:
             return CompanyNumbersSerializer(instance=obj.company_numbers, many=True).data
         return []
+
+
+class CompanyUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanyModel
+        fields = (
+            "description",
+            "website",
+            "phone",
+            "address",
+            "email",
+            "logo",
+            "background_photo",
+            "latitude",
+            "longitude",
+            "equipment",
+            "city"
+        )
 
 
 class SocialNetworkSerializer(serializers.ModelSerializer):
@@ -221,9 +238,10 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
 
 class CompanyCategorySerializer(serializers.ModelSerializer):
     typeof_rooms = serializers.StringRelatedField(many=True)
+
     class Meta:
         model = CategoryModel
-        fields = ("id", "typeof_rooms","name_ru", "name_ky", "name_en", "icon")
+        fields = ("id", "typeof_rooms", "name_ru", "name_ky", "name_en", "icon")
 
 
 class FaqSerializer(serializers.ModelSerializer):
