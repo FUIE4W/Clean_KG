@@ -2,6 +2,7 @@ from django.db import IntegrityError
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
 
+from companies.models import CompanyModel
 from employees.models import EmployeeModel
 from users.models import User
 from users.tasks import send_phone_activation_code_task
@@ -26,8 +27,33 @@ class EmployeeListSerializer(serializers.ModelSerializer):
             "start_of_work",
             "avatar",
             "is_blacklist",
-            "is_active"
+            "is_active",
+            "blacklist_reason",
         )
+
+    def validate(self, data):
+        request = self.context.get('request')
+        company = self.instance.company if self.instance else None
+        inn = data.get('inn')
+
+        # Если объект создаётся, нужно определить компанию (например, через request.user)
+        if not company and request:
+            # Предполагаем, что у пользователя одна компания
+            company = CompanyModel.objects.filter(owner=request.user).first()
+            if not company:
+                raise serializers.ValidationError("Компания не найдена для текущего пользователя.")
+
+        if inn and company:
+            qs = EmployeeModel.objects.filter(company=company, inn=inn)
+            if self.instance:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                raise serializers.ValidationError({
+                    'inn': "Сотрудник с таким ИНН уже существует в этой компании."
+                })
+
+        return data
 
 
 class EmployeeCreateSerializer(serializers.ModelSerializer):
@@ -67,4 +93,3 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 _("Сотрудник с такими значениями полей Пользователь и Компания уже существует."))
         return instance
-

@@ -211,6 +211,9 @@ class CounterPartyModel(TimestampedModel):
         verbose_name = _("Контрагент")
         verbose_name_plural = _("Контрагент")
         db_table = 'counter_parties'
+        constraints = [
+            models.UniqueConstraint(fields=['company', 'inn'], name='unique_inn_per_company_counter_partie')
+        ]
 
     def __str__(self):
         return str(self.inn)

@@ -204,6 +204,13 @@ class CounterPartyCreateSerializer(serializers.ModelSerializer):
             "main_area_activity"
         )
 
+    def create(self, validated_data):
+        try:
+            return CounterPartyModel.objects.create(**validated_data)
+        except IntegrityError:
+            raise serializers.ValidationError(
+                _("Контрагент с таким ИНН уже существует в этой компании."))
+
 
 class CounterPartyUpdateSerializer(serializers.ModelSerializer):
     class Meta:
@@ -234,6 +241,27 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
                 {"blacklist_reason": "Необходимо указать причину для добавления в черный список."}
             )
         return data
+
+    def validate_inn(self, value):
+        request = self.context.get('request')
+        company = self.instance.company if self.instance else None
+
+        if not company and request:
+            company = CompanyModel.objects.filter(owner=request.user).first()
+            if not company:
+                raise serializers.ValidationError("Компания не найдена для текущего пользователя.")
+
+        if value and company:
+            qs = CounterPartyModel.objects.filter(company=company, inn=value)
+            if self.instance:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                raise serializers.ValidationError({
+                    'inn': "Контрагент с таким ИНН уже существует в этой компании."
+                })
+
+        return value
 
 
 class CompanyCategorySerializer(serializers.ModelSerializer):
