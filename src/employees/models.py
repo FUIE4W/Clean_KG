@@ -46,9 +46,9 @@ class EmployeeModel(TimestampedModel):
         verbose_name_plural = _("Сотрудники")
         db_table = "employees"
         unique_together = ("user", "company")
-        # constraints = [
-        #     models.UniqueConstraint(fields=['company', 'inn'], name='unique_inn_per_company')
-        # ]
+        constraints = [
+            models.UniqueConstraint(fields=['company', 'inn'], name='unique_inn_per_company')
+        ]
 
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
