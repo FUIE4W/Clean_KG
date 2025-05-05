@@ -184,7 +184,7 @@ class CounterPartyModel(TimestampedModel):
         default=CounterPartyChoices.INDIVIDUAL
     )
     inn = models.IntegerField(verbose_name=_("ИНН"), help_text="Введите 14 чисел")
-    organization_name = models.CharField(max_length=255, verbose_name=_('Название организаций'))
+    organization_name = models.CharField(max_length=255, verbose_name=_('Название организаций'), blank=True, null=True)
     phone = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Телефон'))
     field_activity = models.CharField(max_length=255, verbose_name=_("Основная сфера деятельности"))
     description = models.TextField(max_length=255, blank=True, null=True, verbose_name=_("Описание"))
