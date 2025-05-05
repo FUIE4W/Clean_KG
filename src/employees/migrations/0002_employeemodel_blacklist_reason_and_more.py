@@ -5,12 +5,21 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-    dependencies: list = []
+
+    dependencies = [
+        ('companies', '0015_counterpartymodel_category_and_more'),
+        ('employees', '0001_initial'),
+        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+    ]
 
     operations = [
         migrations.AddField(
             model_name='employeemodel',
             name='blacklist_reason',
             field=models.TextField(blank=True, null=True, verbose_name='Причина почему в черном списке'),
-        )
+        ),
+        migrations.AddConstraint(
+            model_name='employeemodel',
+            constraint=models.UniqueConstraint(fields=('company', 'inn'), name='unique_inn_per_company'),
+        ),
     ]
