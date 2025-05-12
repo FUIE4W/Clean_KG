@@ -1,7 +1,7 @@
 from django.db import IntegrityError
 from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
-from taggit.serializers import TagListSerializerField
+from taggit.serializers import TagListSerializerField, TaggitSerializer
 
 from companies.models import (
     CompanyModel,
@@ -16,6 +16,9 @@ from companies.models import (
 from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, ServiceSerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+from reservation.api.serializers import ReservationCompanySerializer
+from reservation.models import ReservationModel, ReservationServiceModel
+from users.api.serializers import ContactPersonSerializer, AddressSerializer
 
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
@@ -52,7 +55,9 @@ class CompanySerializer(serializers.ModelSerializer):
         return []
 
 
-class CompanyUpdateSerializer(serializers.ModelSerializer):
+class CompanyUpdateSerializer(TaggitSerializer, serializers.ModelSerializer):
+    equipment = TagListSerializerField()
+
     class Meta:
         model = CompanyModel
         fields = (
@@ -66,7 +71,7 @@ class CompanyUpdateSerializer(serializers.ModelSerializer):
             "latitude",
             "longitude",
             "equipment",
-            "city"
+            "city",
         )
 
 
@@ -276,3 +281,107 @@ class FaqSerializer(serializers.ModelSerializer):
     class Meta:
         model = FaqModel
         fields = ("id", "question", "answer")
+
+
+class CompanyReservationServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationServiceModel
+        fields = ("id", "service", "cleaning_area")
+
+
+class CompanyReservationListServiceSerializer(serializers.ModelSerializer):
+    service = serializers.CharField(source="service_name")
+
+    class Meta:
+        model = ReservationServiceModel
+        fields = ("id", "service")
+
+
+class CompanyReservationListSerializer(serializers.ModelSerializer):
+    reservation_services = CompanyReservationListServiceSerializer(many=True)
+    status = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ReservationModel
+        fields = (
+            "id",
+            "date_time_of_cleaning",
+            "reservation_services",
+            "phones",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "status",
+            "price"
+        )
+
+    def get_status(self, obj):
+        return obj.get_status_display()
+
+
+class CompanyReservationServiceRetrieveSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationServiceModel
+        fields = "__all__"
+
+
+class CompanyReservationRetrieveSerializer(serializers.ModelSerializer):
+    company = ReservationCompanySerializer()
+    contact_person = ContactPersonSerializer()
+    address = AddressSerializer()
+    reservation_services = CompanyReservationServiceRetrieveSerializer(many=True)
+    manager = EmployeeSerializer()
+    payment_method = serializers.CharField(source="get_payment_method_display")
+
+    class Meta:
+        model = ReservationModel
+        fields = (
+            "id",
+            "created",
+            "modified",
+            "company",
+            "contact_person",
+            "address",
+            "reservation_services",
+            "date_time_of_cleaning",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "phones",
+            "manager",
+            "payment_method",
+            "type_of_appeal",
+            "status",
+            "regularity",
+            "additional_information",
+            "type_of_room",
+            "type_of_room",
+            "additionally",
+            "acceptance",
+            "agreement",
+            "price",
+        )
+
+
+class CompanyReservationUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = (
+            "id",
+            "type_of_appeal",
+            "date_time_of_cleaning",
+            "regularity",
+            "payment_method",
+            "additional_information",
+            "type_of_room",
+            "additionally",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "email",
+            "phones",
+        )
+
+
+class CompanyReservationRouteMovementSerializer:
+    pass

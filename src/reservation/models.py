@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_fsm import FSMField, transition
@@ -16,7 +18,8 @@ from reservation.choices import (
 class ReservationModel(TimestampedModel):
     user = models.ForeignKey(
         to='users.User',
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        blank=True, null=True,
         related_name='reservations',
         verbose_name=_("Пользователь")
     )
@@ -82,11 +85,41 @@ class ReservationModel(TimestampedModel):
     )
     acceptance = models.BooleanField(blank=True, null=True, verbose_name=_("Принятие"))
     agreement = models.BooleanField(blank=True, null=True, verbose_name=_("Согласие"))
+    first_name = models.CharField(_("first name"), max_length=150, blank=True)
+    last_name = models.CharField(_("last name"), max_length=150, blank=True)
+    patronymic = models.CharField(verbose_name=_("Отчество"), max_length=255, blank=True, null=True)
+    email = models.EmailField(_("email address"), blank=True, null=True)
+    phones = models.JSONField(
+        verbose_name=_("phone numbers"),
+        default=list,
+        help_text=_("List of phone numbers")
+    )
+    manager = models.ForeignKey(
+        to='employees.EmployeeModel',
+        blank=True, null=True,
+        on_delete=models.SET_NULL,
+        related_name='manager_reservations',
+        verbose_name=_("Менеджер")
+    )
 
     class Meta:
         verbose_name = _("Бронирование")
         verbose_name_plural = _("Бронирования")
         db_table = 'reservation'
+
+    def save(self, *args, **kwargs):
+        is_new = self._state.adding
+        super().save(*args, **kwargs)
+        if is_new:
+            self.first_name = self.user.first_name
+            self.last_name = self.user.last_name
+            self.patronymic = self.user.patronymic
+            self.email = self.user.email
+            self.phones = [{
+                "phone": self.user.phone,
+                "is_whatsapp": self.user.is_whatsapp,
+            }]
+            self.save()
 
     @transition(
         field=state,
@@ -104,6 +137,27 @@ class ReservationModel(TimestampedModel):
     def additionally_send(self, **kwargs):
         self.status = ReservationStatusChoices.NEW_APPEAL
         self.notification_create()
+
+    @property
+    def price(self):
+        return self.calculate_price()
+
+    def calculate_price(self):
+        total_sum = 0
+        if self.reservation_services.exists():
+            for reservation_service in self.reservation_services.all():
+                total_price = reservation_service.price * reservation_service.cleaning_area
+                total_sum += total_price
+                if reservation_service.discount_currency > 0:
+                    discount = reservation_service.discount_currency
+                    total_sum -= discount
+                if reservation_service.discount_percentage > 0:
+                    discount = (total_price * reservation_service.discount_percentage) / 100
+                    total_sum -= discount
+                if reservation_service.complexity_factor:
+                    complexity_factor = Decimal(reservation_service.complexity_factor)
+                    total_sum *= complexity_factor
+        return total_sum
 
     def notification_create(self):
         message = f"""
@@ -152,7 +206,6 @@ class ReservationModel(TimestampedModel):
                     - {additional_name}
                     """
 
-
             if self.additional_information:
                 message += f"""
                     - {self.additional_information}
@@ -161,7 +214,6 @@ class ReservationModel(TimestampedModel):
         message += f"""
             - ВСЕГО: К оплате {total_sum} сом
                 """
-
 
         NotificationModel.objects.create(
             user=self.company.owner,
@@ -184,6 +236,9 @@ class ReservationServiceModel(TimestampedModel):
         verbose_name=_("Услуга компании")
     )
     cleaning_area = models.IntegerField(default=0, verbose_name=_("площадь уборки"))
+    discount_currency = models.PositiveIntegerField(default=0, verbose_name=_("Скидка в валюте"))
+    discount_percentage = models.PositiveIntegerField(default=0, verbose_name=_("Скидка в проценте"))
+    complexity_factor = models.FloatField(blank=True, null=True, verbose_name=_("коэффициент сложности"))
 
     class Meta:
         verbose_name = _("Услуга бронирование")

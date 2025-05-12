@@ -1,5 +1,7 @@
 from django.db.models import Case, When, Value, IntegerField
-from rest_framework import mixins
+from rest_framework import mixins, status
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
@@ -20,6 +22,8 @@ from companies.models import (
 )
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+from reservation.choices import ReservationStatusChoices
+from reservation.models import ReservationModel
 
 
 class CompanyViewSet(
@@ -235,3 +239,43 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
                 company__certified_company=False
             ).values_list('service_id', flat=True)
         ).exclude(id=company_id).distinct()
+
+
+class CompanyReservationViewSet(
+    mixins.RetrieveModelMixin,
+    DefaultUpdateModelMixin,  # Update response is overriden
+    mixins.ListModelMixin,
+    ResponseWithRetrieveSerializerMixin,  # Response with retrieve or default serializer
+    GenericViewSet, ):
+    queryset = ReservationModel.objects.all()
+    serializer_class = serializers.CompanyReservationRetrieveSerializer
+
+    serializer_action_classes = {
+        "list": serializers.CompanyReservationListSerializer,
+        "retrieve": serializers.CompanyReservationRetrieveSerializer,
+        "update": serializers.CompanyReservationUpdateSerializer,
+        "partial_update": serializers.CompanyReservationUpdateSerializer,
+        "route_movement": serializers.CompanyReservationRouteMovementSerializer,
+    }
+
+    def get_queryset(self):
+        return ReservationModel.objects.filter(company_id=self.kwargs['company_id']).exclude(
+            status=ReservationStatusChoices.DRAFT)
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update"):
+            self.permission_classes = [IsOwnerCompany]
+        return super().get_permissions()
+
+    @action(methods=["PATCH"], detail=True, url_path="route-movement")
+    def route_movement(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.status == ReservationStatusChoices.NEW_APPEAL:
+            instance.manager = self.request.user.employees.first()
+            instance.status = ReservationStatusChoices.IN_PROCESSING
+        elif instance.state == ReservationStatusChoices.IN_PROCESSING:
+            instance.state = ReservationStatusChoices.TRANSFERRED_TO_ORDER
+        else:
+            instance.state = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
+        instance.save()
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)

@@ -4,8 +4,13 @@ from django_resized import ResizedImageField
 from taggit.managers import TaggableManager
 
 from app.models import TimestampedModel
-from companies.choices import SocialNetworkChoices, UnitChoices, WorkingHoursDayChoices, CounterPartyChoices, \
+from companies.choices import (
+    SocialNetworkChoices,
+    UnitChoices,
+    WorkingHoursDayChoices,
+    CounterPartyChoices,
     CounterPartyCategoryChoices
+)
 from companies.media_path import (
     company_logo_upload_path,
     company_background_photo_upload_path,
