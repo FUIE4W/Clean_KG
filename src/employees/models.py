@@ -40,6 +40,7 @@ class EmployeeModel(TimestampedModel):
     is_blacklist = models.BooleanField(default=False, verbose_name=_("В черном списке"))
     is_active = models.BooleanField(default=True, verbose_name=_("Активный"))
     blacklist_reason = models.TextField(blank=True, null=True, verbose_name=_("Причина почему в черном списке"))
+    is_top = models.BooleanField(default=False, verbose_name=_("Топ сотрудник"))
 
     class Meta:
         verbose_name = _("Сотрудник")
