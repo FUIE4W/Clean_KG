@@ -168,7 +168,7 @@ class EmployeeViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = serializers.EmployeeSerializer
 
     def get_queryset(self):
-        return EmployeeModel.objects.filter(company_id=self.kwargs['company_id'])
+        return EmployeeModel.objects.filter(company_id=self.kwargs['company_id'], is_top=True)
 
 
 class CounterPartyViewSet(DefaultModelViewSet):

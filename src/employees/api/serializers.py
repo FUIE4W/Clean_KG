@@ -29,6 +29,7 @@ class EmployeeListSerializer(serializers.ModelSerializer):
             "is_blacklist",
             "is_active",
             "blacklist_reason",
+            "is_top",
         )
 
     def validate(self, data):
@@ -73,6 +74,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
             "role",
             "work_experience",
             "start_of_work",
+            "is_top"
         )
 
     def create(self, validated_data):
