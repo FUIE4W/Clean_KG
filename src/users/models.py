@@ -16,6 +16,7 @@ from users.service import generate_random_id
 class User(AbstractUser):
     email = models.EmailField(_("email address"), blank=True, null=True)
     phone = models.CharField(verbose_name=_("phone number"), max_length=255, unique=True)
+    whatsapp = models.CharField(verbose_name=_("whatsapp"), max_length=255, blank=True, null=True)
     telegram = models.CharField(verbose_name=_("telegram"), max_length=255, blank=True, null=True)
     chat_id = models.CharField(verbose_name=_("chat id"), max_length=500, blank=True, null=True)
     avatar = ResizedImageField(
@@ -58,6 +59,10 @@ class User(AbstractUser):
     def employee_first_name(self):
         employee = self.employees.first()
         return employee.first_name if employee else None
+
+    @property
+    def is_whatsapp(self):
+        return True if self.whatsapp else False
 
     def __str__(self):
         return f"{self.phone} {self.first_name} {self.last_name}"

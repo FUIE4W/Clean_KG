@@ -17,6 +17,7 @@ class UserCompanySerializer(serializers.ModelSerializer):
 
 class UserSerializer(serializers.ModelSerializer):
     company = UserCompanySerializer(source='companies.first', read_only=True)
+
     class Meta:
         model = User
         fields = (
@@ -35,13 +36,14 @@ class UserSerializer(serializers.ModelSerializer):
             "patronymic",
             "inn",
             "date_of_birth",
+            "whatsapp"
         )
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("first_name", "last_name", "telegram", "avatar", "patronymic", "inn", "date_of_birth")
+        fields = ("first_name", "last_name", "telegram", "avatar", "patronymic", "inn", "date_of_birth", "whatsapp")
 
 
 class UserPhoneSerializer(serializers.ModelSerializer):
@@ -104,10 +106,8 @@ class ResetPasswordSerializer(serializers.Serializer):
         if not phone.isdigit():
             raise serializers.ValidationError("Телефон должен содержать только цифры.")
 
-
         if len(phone) != 12:
             raise serializers.ValidationError("Телефон должен содержать 12 цифр.")
-
 
         if not phone.startswith("996"):
             raise serializers.ValidationError("Телефон страны должен начинаться с '996'.")

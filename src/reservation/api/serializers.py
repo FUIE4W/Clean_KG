@@ -25,6 +25,7 @@ class ReservationServiceSerializer(serializers.ModelSerializer):
             "name_en": obj.service.service.name_en,
         }
 
+
 class ReservationCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
