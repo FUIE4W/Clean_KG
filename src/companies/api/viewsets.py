@@ -24,7 +24,8 @@ from companies.api.permissions import (
     IsOwnerCompany,
     IsOwnerCompanyNumbers,
     IsOwner,
-    IsCompanyReservationServicePermission, IsCompanyReservationContactPersonPermission, IsCompanyReservationAddressPermission
+    IsCompanyReservationServicePermission, IsCompanyReservationContactPersonPermission,
+    IsCompanyReservationAddressPermission
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
@@ -285,7 +286,14 @@ class CompanyReservationViewSet(
             status=ReservationStatusChoices.DRAFT)
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update", "route_movement", "closed_unsuccessfully"):
+        if self.action in (
+                "create",
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
+                "change_manager"
+        ):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
