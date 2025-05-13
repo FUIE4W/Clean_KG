@@ -1,6 +1,7 @@
 from rest_framework.permissions import BasePermission
 
 from companies.models import CompanyModel
+from reservation.models import ReservationModel
 
 
 class IsOwnerCompany(BasePermission):
@@ -31,3 +32,11 @@ class IsOwner(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:
         return obj.owner == request.user
+
+
+class IsCompanyReservationServicePermission(BasePermission):
+    def has_object_permission(self, request, view, obj) -> bool:
+        return obj.reservation.company.owner == request.user
+
+    def has_permission(self, request, view):
+        return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).company.owner == request.user

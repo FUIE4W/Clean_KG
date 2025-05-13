@@ -15,12 +15,15 @@ router.register("(?P<company_id>[^/.]+)/galleries", viewsets.GalleryViewSet, "ga
 router.register("(?P<company_id>[^/.]+)/company-services", viewsets.CompanyServiceViewSet, "company-services")
 router.register("(?P<company_id>[^/.]+)/working-hours", viewsets.WorkingHoursViewSet, "working_hours")
 router.register("(?P<company_id>[^/.]+)/employees", viewsets.EmployeeViewSet, "employees")
-router.register(r"(?P<company_id>[^/.]+)/counterparties",viewsets.CounterPartyViewSet, "counterparties")
+router.register(r"(?P<company_id>[^/.]+)/counterparties", viewsets.CounterPartyViewSet, "counterparties")
 router.register(r"(?P<company_id>[^/.]+)/categories", viewsets.CompanyCategoryViewSet, basename="company_categories")
 router.register(r"(?P<company_id>[^/.]+)/company-numbers", viewsets.CompanyNumbersViewSet, basename="company_numbers")
 router.register(r"(?P<company_id>[^/.]+)/competitors", viewsets.CompanyCompetitorsViewSet,
                 basename="company_competitors")
 router.register("(?P<company_id>[^/.]+)/reservations", viewsets.CompanyReservationViewSet, "company_reservation")
+router.register("(?P<company_id>[^/.]+)/reservations/(?P<reservation_id>[^/.]+)/reservation-services",
+                viewsets.CompanyReservationServiceViewSet,
+                "company_reservation_services")
 
 urlpatterns = [
     path('', include(router.urls)),

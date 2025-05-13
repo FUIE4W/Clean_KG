@@ -385,3 +385,9 @@ class CompanyReservationUpdateSerializer(serializers.ModelSerializer):
 
 class CompanyReservationRouteMovementSerializer:
     pass
+
+
+class CompanyReservationServiceUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationServiceModel
+        fields = ("id", "service", "cleaning_area")
