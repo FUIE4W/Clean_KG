@@ -1,15 +1,30 @@
 from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins, status
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
-from app.api.viewsets import ResponseWithRetrieveSerializerMixin, DefaultModelViewSet, DefaultUpdateModelMixin
-from companies.api.filters import CompanyFilter, CompanyServiceFilter, CompanyCategoryFilter, CounterPartyFilter
-from companies.api.permissions import IsOwnerCompany, IsOwnerCompanyNumbers, IsOwner
+from app.api.viewsets import (
+    ResponseWithRetrieveSerializerMixin,
+    DefaultModelViewSet,
+    DefaultUpdateModelMixin,
+    DefaultCreateModelMixin
+)
+from companies.api.filters import (
+    CompanyFilter,
+    CompanyServiceFilter,
+    CompanyCategoryFilter,
+    CounterPartyFilter)
+from companies.api.permissions import (
+    IsOwnerCompany,
+    IsOwnerCompanyNumbers,
+    IsOwner,
+    IsCompanyReservationServicePermission
+)
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -23,7 +38,7 @@ from companies.models import (
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
 from reservation.choices import ReservationStatusChoices
-from reservation.models import ReservationModel
+from reservation.models import ReservationModel, ReservationServiceModel
 
 
 class CompanyViewSet(
@@ -249,6 +264,7 @@ class CompanyReservationViewSet(
     GenericViewSet, ):
     queryset = ReservationModel.objects.all()
     serializer_class = serializers.CompanyReservationRetrieveSerializer
+    permission_classes = [IsAuthenticated]
 
     serializer_action_classes = {
         "list": serializers.CompanyReservationListSerializer,
@@ -279,3 +295,29 @@ class CompanyReservationViewSet(
             instance.state = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
         instance.save()
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+
+class CompanyReservationServiceViewSet(
+    DefaultCreateModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    DefaultUpdateModelMixin,
+    mixins.DestroyModelMixin,
+    GenericViewSet):
+    queryset = ReservationServiceModel.objects.all()
+    serializer_class = serializers.CompanyReservationServiceSerializer
+    serializer_action_classes = {
+        "update": serializers.CompanyReservationServiceUpdateSerializer,
+        "partial_update": serializers.CompanyReservationServiceUpdateSerializer,
+    }
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return ReservationServiceModel.objects.filter(reservation_id=self.kwargs.get("reservation_id"))
+
+    def perform_create(self, serializer):
+        return serializer.save(reservation_id=self.kwargs.get("reservation_id"))
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsCompanyReservationServicePermission]
+        return super().get_permissions()
