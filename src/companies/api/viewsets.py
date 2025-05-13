@@ -1,6 +1,7 @@
 from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins, status
 from rest_framework.decorators import action
+from rest_framework.mixins import UpdateModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
@@ -23,7 +24,7 @@ from companies.api.permissions import (
     IsOwnerCompany,
     IsOwnerCompanyNumbers,
     IsOwner,
-    IsCompanyReservationServicePermission
+    IsCompanyReservationServicePermission, IsCompanyReservationContactPerson
 )
 from companies.models import (
     CompanyModel,
@@ -39,6 +40,7 @@ from directories.models import CategoryModel
 from employees.models import EmployeeModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
+from users.models import ContactPersonModel
 
 
 class CompanyViewSet(
@@ -272,6 +274,7 @@ class CompanyReservationViewSet(
         "update": serializers.CompanyReservationUpdateSerializer,
         "partial_update": serializers.CompanyReservationUpdateSerializer,
         "route_movement": serializers.CompanyReservationRouteMovementSerializer,
+        "update_contact_person": serializers.CompanyReservationContactPersonSerializer
     }
 
     def get_queryset(self):
@@ -320,4 +323,15 @@ class CompanyReservationServiceViewSet(
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsCompanyReservationServicePermission]
+        return super().get_permissions()
+
+
+class CompanyReservationContactPersonViewSet(UpdateModelMixin, GenericViewSet):
+    queryset = ContactPersonModel.objects.all()
+    serializer_class = serializers.CompanyReservationContactPersonSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self):
+        if self.action in ("update", "partial_update"):
+            self.permission_classes = [IsCompanyReservationContactPerson]
         return super().get_permissions()
