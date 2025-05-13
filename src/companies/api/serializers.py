@@ -17,6 +17,7 @@ from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, Se
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
 from reservation.api.serializers import ReservationCompanySerializer
+from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.api.serializers import ContactPersonSerializer, AddressSerializer
 from users.models import ContactPersonModel, AddressModel
@@ -414,3 +415,16 @@ class CompanyReservationAddressUpdateSerializer(serializers.ModelSerializer):
             "intercom_code",
             "additional_information",
         )
+
+
+class CompanyReservationClosedUnsuccessfullySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = ("id", "closed_unsuccessfully_description")
+        extra_kwargs = {"closed_unsuccessfully_description": {"required": True}}
+
+    def save(self, **kwargs):
+        instance = super().save(**kwargs)
+        instance.status = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
+        instance.save()
+        return instance

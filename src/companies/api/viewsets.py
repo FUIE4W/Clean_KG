@@ -275,7 +275,8 @@ class CompanyReservationViewSet(
         "update": serializers.CompanyReservationUpdateSerializer,
         "partial_update": serializers.CompanyReservationUpdateSerializer,
         "route_movement": serializers.CompanyReservationRouteMovementSerializer,
-        "update_contact_person": serializers.CompanyReservationContactPersonSerializer
+        "update_contact_person": serializers.CompanyReservationContactPersonSerializer,
+        "closed_unsuccessfully": serializers.CompanyReservationClosedUnsuccessfullySerializer,
     }
 
     def get_queryset(self):
@@ -283,7 +284,7 @@ class CompanyReservationViewSet(
             status=ReservationStatusChoices.DRAFT)
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update"):
+        if self.action in ("create", "update", "partial_update", "route_movement", "closed_unsuccessfully"):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
 
@@ -298,6 +299,14 @@ class CompanyReservationViewSet(
         else:
             instance.state = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
         instance.save()
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="closed-unsuccessfully")
+    def closed_unsuccessfully(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
 
 
