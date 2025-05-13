@@ -24,8 +24,9 @@ from companies.api.permissions import (
     IsOwnerCompany,
     IsOwnerCompanyNumbers,
     IsOwner,
-    IsCompanyReservationServicePermission, IsCompanyReservationContactPerson
+    IsCompanyReservationServicePermission, IsCompanyReservationContactPersonPermission, IsCompanyReservationAddressPermission
 )
+from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -40,7 +41,7 @@ from directories.models import CategoryModel
 from employees.models import EmployeeModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.models import ContactPersonModel
+from users.models import ContactPersonModel, AddressModel
 
 
 class CompanyViewSet(
@@ -333,5 +334,16 @@ class CompanyReservationContactPersonViewSet(UpdateModelMixin, GenericViewSet):
 
     def get_permissions(self):
         if self.action in ("update", "partial_update"):
-            self.permission_classes = [IsCompanyReservationContactPerson]
+            self.permission_classes = [IsCompanyReservationContactPersonPermission]
+        return super().get_permissions()
+
+
+class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
+    queryset = AddressModel.objects.all()
+    serializer_class = CompanyReservationAddressUpdateSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self):
+        if self.action in ("update", "partial_update"):
+            self.permission_classes = [IsCompanyReservationAddressPermission]
         return super().get_permissions()

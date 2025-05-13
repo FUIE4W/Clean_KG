@@ -19,7 +19,7 @@ from employees.models import EmployeeModel
 from reservation.api.serializers import ReservationCompanySerializer
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.api.serializers import ContactPersonSerializer, AddressSerializer
-from users.models import ContactPersonModel
+from users.models import ContactPersonModel, AddressModel
 
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
@@ -398,3 +398,19 @@ class CompanyReservationContactPersonSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactPersonModel
         fields = ("id", "first_name", "last_name", "middle_name", "phone", "contact_person")
+
+
+class CompanyReservationAddressUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AddressModel
+        fields = (
+            "id",
+            "city",
+            "address",
+            "house_number",
+            "number_of_apartments",
+            "entrance_number",
+            "floor",
+            "intercom_code",
+            "additional_information",
+        )
