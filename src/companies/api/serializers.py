@@ -428,3 +428,10 @@ class CompanyReservationClosedUnsuccessfullySerializer(serializers.ModelSerializ
         instance.status = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
         instance.save()
         return instance
+
+
+class CompanyReservationManagerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = ("id", "manager")
+        extra_kwargs = {"manager": {"required": True}}

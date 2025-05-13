@@ -277,6 +277,7 @@ class CompanyReservationViewSet(
         "route_movement": serializers.CompanyReservationRouteMovementSerializer,
         "update_contact_person": serializers.CompanyReservationContactPersonSerializer,
         "closed_unsuccessfully": serializers.CompanyReservationClosedUnsuccessfullySerializer,
+        "change_manager": serializers.CompanyReservationManagerSerializer,
     }
 
     def get_queryset(self):
@@ -306,6 +307,14 @@ class CompanyReservationViewSet(
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="change-manager")
+    def change_manager(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
 
 
 class CompanyReservationServiceViewSet(
