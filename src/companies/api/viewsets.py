@@ -296,8 +296,6 @@ class CompanyReservationViewSet(
             instance.status = ReservationStatusChoices.IN_PROCESSING
         elif instance.state == ReservationStatusChoices.IN_PROCESSING:
             instance.state = ReservationStatusChoices.TRANSFERRED_TO_ORDER
-        else:
-            instance.state = ReservationStatusChoices.CLOSED_UNSUCCESSFULLY
         instance.save()
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
 
