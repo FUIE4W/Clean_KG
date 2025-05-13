@@ -101,6 +101,7 @@ class ReservationModel(TimestampedModel):
         related_name='manager_reservations',
         verbose_name=_("Менеджер")
     )
+    closed_unsuccessfully_description = models.TextField(blank=True, null=True, verbose_name=_("Причина закрытия"))
 
     class Meta:
         verbose_name = _("Бронирование")
