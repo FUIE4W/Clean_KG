@@ -288,7 +288,7 @@ class FaqSerializer(serializers.ModelSerializer):
 class CompanyReservationServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "service", "cleaning_area")
+        fields = ("id", "service", "cleaning_area", "discount_currency", "discount_percentage", "complexity_factor")
 
 
 class CompanyReservationListServiceSerializer(serializers.ModelSerializer):
@@ -392,7 +392,7 @@ class CompanyReservationRouteMovementSerializer:
 class CompanyReservationServiceUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "service", "cleaning_area")
+        fields = ("id", "service", "cleaning_area", "discount_currency", "discount_percentage", "complexity_factor")
 
 
 class CompanyReservationContactPersonSerializer(serializers.ModelSerializer):
