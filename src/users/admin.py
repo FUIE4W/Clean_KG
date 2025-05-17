@@ -6,7 +6,7 @@ from users.models import ActivationCode, AddressContactPersonModel, AddressModel
 
 
 class CustomUserAdmin(UserAdmin):
-    list_display = ("phone", "first_name", "last_name", "role", "is_active")
+    list_display = ("phone", "first_name", "last_name", "role", "is_active", "telegram")
     search_fields = ("phone", "first_name", "last_name")
     ordering = ("phone",)
     list_filter = ("is_active", "role", "groups")
