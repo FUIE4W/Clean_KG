@@ -6,10 +6,14 @@ from users.models import ActivationCode, AddressContactPersonModel, AddressModel
 
 
 class CustomUserAdmin(UserAdmin):
-    list_display = ("phone", "first_name", "last_name", "role","is_active")
+    list_display = ("phone", "first_name", "last_name", "role", "is_active")
+    search_fields = ("phone", "first_name", "last_name")
+    ordering = ("phone",)
+    list_filter = ("is_active", "role", "groups")
     fieldsets = (
         (None, {"fields": ["password"]}),
-        (_("Personal info"), {"fields": ("phone", "first_name", "last_name", "email", "avatar", "telegram", "chat_id", "role")}),
+        (_("Personal info"),
+         {"fields": ("phone", "first_name", "last_name", "email", "avatar", "telegram", "chat_id", "role")}),
         (
             _("Permissions"),
             {
@@ -40,13 +44,13 @@ class AddressAdmin(admin.ModelAdmin):
     list_filter = ("user__contact_persons__first_name", "user__phone")
     inlines = [AddressContactPersonInline]
 
+
 class ContactPersonAdmin(admin.ModelAdmin):
     list_display = ("id", "first_name", "contact_person", "phone")
     list_filter = ("user__contact_persons__first_name", "user__phone")
 
-    
 
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(ActivationCode, ActivationCodeAdmin)
 admin.site.register(AddressModel, AddressAdmin)
-admin.site.register(ContactPersonModel, ContactPersonAdmin )
+admin.site.register(ContactPersonModel, ContactPersonAdmin)
