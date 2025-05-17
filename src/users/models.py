@@ -33,7 +33,7 @@ class User(AbstractUser):
         default=RoleChoices.IS_CLIENT
     )
     patronymic = models.CharField(verbose_name=_("Отчество"), max_length=255, blank=True, null=True)
-    inn = models.CharField(max_length=12, verbose_name=_("ИНН"), blank=True, null=True)
+    inn = models.CharField(max_length=14, verbose_name=_("ИНН"), blank=True, null=True)
     date_of_birth = models.DateField(verbose_name=_("Дата рождения"), blank=True, null=True)
 
     objects = CustomUserManager()

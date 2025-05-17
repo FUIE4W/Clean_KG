@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 
 from app.admin import ModelAdmin
 from companies.forms import CompanyForm, CompanyServiceForm, WorkingHoursForm, FaqForm, CounterPartyForm
@@ -27,11 +28,21 @@ class CompanyAdmin(ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
 
 
-class FaqAdmin(ModelAdmin):
+class FaqAdmin(TranslationAdmin):
     list_display = ("id", "question")
     form = FaqForm
-    list_filter = ("company__name", )
-    search_fields = ("company__name", "company__phone" )
+    list_filter = ("company__name",)
+    search_fields = ("company__name", "company__phone")
+
+    class Media:
+        js = (
+            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
+            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
+            'modeltranslation/js/tabbed_translation_fields.js',
+        )
+        css = {
+            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+        }
 
 
 class SocialNetworkAdmin(ModelAdmin):
@@ -47,7 +58,7 @@ class GalleryAdmin(ModelAdmin):
 
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
-    list_display = ("id", "service__name", "service__category__name" ,"company__name", "price", "unit")
+    list_display = ("id", "service__name", "service__category__name", "company__name", "price", "unit")
     list_filter = ("company", "service__category__name")
     search_fields = ("company__name", "typeof_rooms__name")
 
