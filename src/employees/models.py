@@ -21,7 +21,7 @@ class EmployeeModel(TimestampedModel):
     first_name = models.CharField(max_length=255, verbose_name=_("Имя"))
     last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)
     patronymic = models.CharField(max_length=255, verbose_name=_("Отчество"), blank=True, null=True)
-    inn = models.CharField(max_length=12, verbose_name=_("ИНН"))
+    inn = models.CharField(max_length=14, verbose_name=_("ИНН"))
     email = models.EmailField(unique=True, verbose_name=_("Email"), null=True, blank=True)
     phone = models.CharField(max_length=20, verbose_name=_("Телефон"))
     address = models.TextField(verbose_name=_("Адрес проживания"))
