@@ -30,6 +30,7 @@ router.register("(?P<company_id>[^/.]+)/reservations/(?P<reservation_id>[^/.]+)/
 router.register("(?P<company_id>[^/.]+)/reservations/(?P<reservation_id>[^/.]+)/address",
                 viewsets.CompanyReservationAddressViewSet,
                 "company_reservation_address")
+router.register("(?P<company_id>[^/.]+)/orders", viewsets.CompanyOrderViewSet, "company_order")
 
 urlpatterns = [
     path('', include(router.urls)),
