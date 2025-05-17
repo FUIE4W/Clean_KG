@@ -282,7 +282,7 @@ class CompanyCategorySerializer(serializers.ModelSerializer):
 class FaqSerializer(serializers.ModelSerializer):
     class Meta:
         model = FaqModel
-        fields = ("id", "question", "answer")
+        fields = ("id", "question_ru", "question_ky", "question_en", "answer_ru", "answer_ky", "answer_en")
 
 
 class CompanyReservationServiceSerializer(serializers.ModelSerializer):
