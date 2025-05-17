@@ -9,6 +9,7 @@ INSTALLED_APPS = [
     "reservation",
     "favorites",
     "notifications",
+    "orders",
     "rest_framework",
     "django_filters",
     "drf_spectacular",

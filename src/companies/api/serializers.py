@@ -16,6 +16,8 @@ from companies.models import (
 from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, ServiceSerializer
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+from orders.choices import OrderStatusChoices
+from orders.models import OrderModel
 from reservation.api.serializers import ReservationCompanySerializer
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
@@ -435,3 +437,61 @@ class CompanyReservationManagerSerializer(serializers.ModelSerializer):
         model = ReservationModel
         fields = ("id", "manager")
         extra_kwargs = {"manager": {"required": True}}
+
+
+class CompanyReservationOrderListSerializer(serializers.ModelSerializer):
+    reservation_services = CompanyReservationListServiceSerializer(many=True)
+
+    class Meta:
+        model = ReservationModel
+        fields = (
+            "id",
+            "date_time_of_cleaning",
+            "reservation_services",
+            "phones",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "price"
+        )
+
+
+class CompanyOrderListSerializer(serializers.ModelSerializer):
+    reservation = CompanyReservationOrderListSerializer()
+
+    class Meta:
+        model = OrderModel
+        fields = ("id", "reservation", "status")
+
+
+class CompanyOrderRetrieveSerializer(serializers.ModelSerializer):
+    reservation = CompanyReservationRetrieveSerializer()
+    foreman = EmployeeSerializer()
+    performers = EmployeeSerializer(many=True)
+
+    class Meta:
+        model = OrderModel
+        fields = ("id", "reservation", "status", "foreman", "performers")
+
+
+class CompanyOrderUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OrderModel
+        fields = ("id", "foreman", "performers")
+
+
+class CompanyOrderRouteMovementSerializer:
+    pass
+
+
+class CompanyOrderClosedUnsuccessfullySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = ("id", "closed_unsuccessfully_description")
+        extra_kwargs = {"closed_unsuccessfully_description": {"required": True}}
+
+    def save(self, **kwargs):
+        instance = super().save(**kwargs)
+        instance.status = OrderStatusChoices.CLOSED_UNSUCCESSFULLY
+        instance.save()
+        return instance

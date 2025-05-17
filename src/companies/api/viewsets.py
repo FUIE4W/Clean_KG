@@ -1,6 +1,7 @@
 from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins, status
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.mixins import UpdateModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -19,13 +20,18 @@ from companies.api.filters import (
     CompanyFilter,
     CompanyServiceFilter,
     CompanyCategoryFilter,
-    CounterPartyFilter)
+    CounterPartyFilter,
+    CompanyReservationFilter,
+    CompanyOrderModelFilter
+)
 from companies.api.permissions import (
     IsOwnerCompany,
     IsOwnerCompanyNumbers,
     IsOwner,
-    IsCompanyReservationServicePermission, IsCompanyReservationContactPersonPermission,
-    IsCompanyReservationAddressPermission
+    IsCompanyReservationServicePermission,
+    IsCompanyReservationContactPersonPermission,
+    IsCompanyReservationAddressPermission,
+    IsOwnerCompanyOrderPermission
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
@@ -40,6 +46,8 @@ from companies.models import (
 )
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
+from orders.choices import OrderStatusChoices
+from orders.models import OrderModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.models import ContactPersonModel, AddressModel
@@ -269,6 +277,7 @@ class CompanyReservationViewSet(
     queryset = ReservationModel.objects.all()
     serializer_class = serializers.CompanyReservationRetrieveSerializer
     permission_classes = [IsAuthenticated]
+    filterset_class = CompanyReservationFilter
 
     serializer_action_classes = {
         "list": serializers.CompanyReservationListSerializer,
@@ -303,8 +312,8 @@ class CompanyReservationViewSet(
         if instance.status == ReservationStatusChoices.NEW_APPEAL:
             instance.manager = self.request.user.employees.first()
             instance.status = ReservationStatusChoices.IN_PROCESSING
-        elif instance.state == ReservationStatusChoices.IN_PROCESSING:
-            instance.state = ReservationStatusChoices.TRANSFERRED_TO_ORDER
+        elif instance.status == ReservationStatusChoices.IN_PROCESSING:
+            instance.status = ReservationStatusChoices.TRANSFERRED_TO_ORDER
         instance.save()
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
 
@@ -370,4 +379,60 @@ class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
     def get_permissions(self):
         if self.action in ("update", "partial_update"):
             self.permission_classes = [IsCompanyReservationAddressPermission]
+        return super().get_permissions()
+
+
+class CompanyOrderViewSet(
+    mixins.RetrieveModelMixin,
+    DefaultUpdateModelMixin,  # Update response is overriden
+    mixins.ListModelMixin,
+    ResponseWithRetrieveSerializerMixin,  # Response with retrieve or default serializer
+    GenericViewSet,
+):
+    queryset = OrderModel.objects.all()
+    serializer_action_classes = {
+        "list": serializers.CompanyOrderListSerializer,
+        "retrieve": serializers.CompanyOrderRetrieveSerializer,
+        "update": serializers.CompanyOrderUpdateSerializer,
+        "partial_update": serializers.CompanyOrderUpdateSerializer,
+        "route_movement": serializers.CompanyOrderRouteMovementSerializer,
+        "closed_unsuccessfully": serializers.CompanyOrderClosedUnsuccessfullySerializer,
+    }
+    filterset_class = CompanyOrderModelFilter
+
+    def get_queryset(self):
+        return OrderModel.objects.filter(reservation__company_id=self.kwargs['company_id'])
+
+    @action(methods=["PATCH"], detail=True, url_path="route-movement")
+    def route_movement(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.status == OrderStatusChoices.IN_PROCESSING:
+            if len(instance.performers.all()) == 0 and instance.foreman is None:
+                raise ValidationError("A foreman and at least one performer are required to proceed with the order.")
+            instance.status = OrderStatusChoices.TRANSFERRED_BRIGADE
+        elif instance.status == OrderStatusChoices.TRANSFERRED_BRIGADE:
+            instance.status = OrderStatusChoices.EXECUTION
+        elif instance.status == OrderStatusChoices.EXECUTION:
+            instance.status = OrderStatusChoices.COMPLETED
+        elif instance.status == OrderStatusChoices.COMPLETED:
+            instance.status = OrderStatusChoices.SUCCESSFULLY_COMPLETED
+        instance.save()
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    @action(methods=["PATCH"], detail=True, url_path="closed-unsuccessfully")
+    def closed_unsuccessfully(self, request, *args, **kwargs):
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    def get_permissions(self):
+        if self.action in (
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
+        ):
+            self.permission_classes = [IsOwnerCompanyOrderPermission]
         return super().get_permissions()
