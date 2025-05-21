@@ -118,6 +118,7 @@ class CompanyServiceModel(TimestampedModel):
     typeof_rooms = models.ManyToManyField(
         to='directories.TypeOfRoomModel',
         related_name='company_services',
+        blank=True,
         verbose_name=_('Тип помещения')
     )
 
@@ -129,6 +130,13 @@ class CompanyServiceModel(TimestampedModel):
 
     def __str__(self):
         return self.service.name
+
+    def save(self, *args, **kwargs):
+        is_new = self._state.adding
+        super().save(*args, **kwargs)
+        if is_new:
+            self.unit = self.service.unit
+            self.save()
 
     @property
     def service_name(self):
