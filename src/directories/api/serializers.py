@@ -30,7 +30,7 @@ class CategorySerializer(serializers.ModelSerializer):
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServiceModel
-        fields = ("id", "name_ru", "name_ky", "name_en", "icon")
+        fields = ("id", "name_ru", "name_ky", "name_en", "icon", "unit")
 
 
 class ServiceAllSerializer(serializers.ModelSerializer):

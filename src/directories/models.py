@@ -5,6 +5,7 @@ from django.utils.translation import gettext_lazy as _
 from mptt.models import MPTTModel, TreeForeignKey
 
 from app.models import TimestampedModel
+from companies.choices import UnitChoices
 from directories.media_path import category_icon_upload_path, service_icon_upload_path
 from directories.validate import validate_svg
 
@@ -63,6 +64,8 @@ class ServiceModel(TimestampedModel):
         related_name="services",
         verbose_name=_("Категория")
     )
+    unit = models.CharField(max_length=255, choices=UnitChoices.choices, default=UnitChoices.M2,
+                            verbose_name=_('Единица измерения'))
 
     class Meta:
         verbose_name = _("Услуга")
