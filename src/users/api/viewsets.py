@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from app.api.viewsets import DefaultModelViewSet
-from users.api.permissions import IsOwner
+from users.api.permissions import IsOwner, IsContactPersonPermission
 from users.api.serializers import (
     ActivationSerializer,
     AddressCreateSerializer,
@@ -22,7 +22,7 @@ from users.api.serializers import (
     TelegramUserSerializer,
     PasswordChangeSerializer,
     CurrentUserChangePasswordSerializer,
-    ResetPasswordSerializer,
+    ResetPasswordSerializer, AddressListSerializer,
 )
 from users.models import AddressModel, User, ContactPersonModel
 
@@ -109,7 +109,7 @@ class AddressViewSet(DefaultModelViewSet):
     serializer_class = AddressSerializer
     permission_classes = [IsAuthenticated]
     serializer_action_classes = {
-        "list": AddressSerializer,
+        "list": AddressListSerializer,
         "retrieve": AddressSerializer,
         "create": AddressCreateSerializer,
         "update": AddressUpdateSerializer,
@@ -134,14 +134,14 @@ class ContactPersonViewSet(DefaultModelViewSet):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return ContactPersonModel.objects.filter(user=self.request.user)
+        return ContactPersonModel.objects.filter(address_id=self.kwargs["address_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(user=self.request.user)
+        return serializer.save(address_id=self.kwargs["address_id"])
 
     def get_permissions(self):
         if self.action in ("partial_update", "update", "retrieve", "destroy"):
-            self.permission_classes = [IsOwner]
+            self.permission_classes = [IsContactPersonPermission]
         return super().get_permissions()
 
 

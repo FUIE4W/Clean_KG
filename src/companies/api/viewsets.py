@@ -31,7 +31,6 @@ from companies.api.permissions import (
     IsOwnerCompanyNumbers,
     IsOwner,
     IsCompanyReservationServicePermission,
-    IsCompanyReservationContactPersonPermission,
     IsCompanyReservationAddressPermission,
     IsOwnerCompanyOrderPermission
 )
@@ -290,7 +289,6 @@ class CompanyReservationViewSet(
         "update": serializers.CompanyReservationUpdateSerializer,
         "partial_update": serializers.CompanyReservationUpdateSerializer,
         "route_movement": serializers.CompanyReservationRouteMovementSerializer,
-        "update_contact_person": serializers.CompanyReservationContactPersonSerializer,
         "closed_unsuccessfully": serializers.CompanyReservationClosedUnsuccessfullySerializer,
         "change_manager": serializers.CompanyReservationManagerSerializer,
     }
@@ -362,17 +360,6 @@ class CompanyReservationServiceViewSet(
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsCompanyReservationServicePermission]
-        return super().get_permissions()
-
-
-class CompanyReservationContactPersonViewSet(UpdateModelMixin, GenericViewSet):
-    queryset = ContactPersonModel.objects.all()
-    serializer_class = serializers.CompanyReservationContactPersonSerializer
-    permission_classes = [IsAuthenticated]
-
-    def get_permissions(self):
-        if self.action in ("update", "partial_update"):
-            self.permission_classes = [IsCompanyReservationContactPersonPermission]
         return super().get_permissions()
 
 

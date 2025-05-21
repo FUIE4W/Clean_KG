@@ -190,7 +190,15 @@ class AddressContactPersonModel(TimestampedModel):
 
 class ContactPersonModel(TimestampedModel):
     user = models.ForeignKey(
-        User, on_delete=models.CASCADE, related_name="contact_persons", verbose_name=_("Пользователь")
+        User, on_delete=models.SET_NULL,
+        blank=True, null=True,
+        related_name="contact_persons",
+        verbose_name=_("Пользователь")
+    )
+    address = models.ForeignKey(
+        AddressModel, on_delete=models.SET_NULL,
+        blank=True, null=True, verbose_name=_("Адрес"),
+        related_name="address_contact_persons"
     )
     first_name = models.CharField(max_length=255, verbose_name=_("Имя"))
     last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)

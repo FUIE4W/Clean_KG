@@ -397,12 +397,6 @@ class CompanyReservationServiceUpdateSerializer(serializers.ModelSerializer):
         fields = ("id", "service", "cleaning_area", "discount_currency", "discount_percentage", "complexity_factor")
 
 
-class CompanyReservationContactPersonSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ContactPersonModel
-        fields = ("id", "first_name", "last_name", "middle_name", "phone", "contact_person")
-
-
 class CompanyReservationAddressUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddressModel
