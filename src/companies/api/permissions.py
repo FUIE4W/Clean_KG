@@ -16,14 +16,11 @@ class IsOwnerCompany(BasePermission):
 class IsOwnerCompanyNumbers(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:
-        if obj.company.certified_company is True:
-            return True
-        if obj.company.owner == request.user:
-            return True
+        return obj.company.owner == request.user
 
     def has_permission(self, request, view):
         try:
-            return CompanyModel.objects.get(pk=view.kwargs['company_id'], certified_company=True).owner == request.user
+            return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
         except CompanyModel.DoesNotExist:
             return False
 

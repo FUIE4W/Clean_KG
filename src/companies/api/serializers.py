@@ -22,13 +22,20 @@ from reservation.api.serializers import ReservationCompanySerializer
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.api.serializers import ContactPersonSerializer, AddressSerializer
-from users.models import ContactPersonModel, AddressModel
+from users.models import AddressModel
 
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyNumbersModel
         fields = ("id", "phone_number")
+
+    def create(self, validated_data):
+        try:
+            return CompanyNumbersModel.objects.create(**validated_data)
+        except IntegrityError:
+            raise serializers.ValidationError(
+                _("Номер компании уже существует."))
 
 
 class CompanySerializer(serializers.ModelSerializer):
