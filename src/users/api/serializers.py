@@ -174,7 +174,7 @@ class LoginSerializer(serializers.Serializer):
 
 class AddressContactPersonSerializer(serializers.ModelSerializer):
     class Meta:
-        model = AddressContactPersonModel
+        model = ContactPersonModel
         fields = ("id", "first_name", "last_name", "middle_name", "contact_person", "phone")
 
     def validate_phone(self, value):
@@ -193,9 +193,8 @@ class AddressContactPersonSerializer(serializers.ModelSerializer):
         return value
 
 
-class AddressSerializer(serializers.ModelSerializer):
+class AddressListSerializer(serializers.ModelSerializer):
     city = CitySerializer()
-    contact_persons = AddressContactPersonSerializer(many=True)
 
     class Meta:
         model = AddressModel
@@ -210,12 +209,32 @@ class AddressSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
-            "contact_persons"
+        )
+
+
+class AddressSerializer(serializers.ModelSerializer):
+    city = CitySerializer()
+    address_contact_persons = AddressContactPersonSerializer(many=True)
+
+    class Meta:
+        model = AddressModel
+        fields = (
+            "id",
+            "city",
+            "address",
+            "house_number",
+            "number_of_apartments",
+            "entrance_number",
+            "floor",
+            "intercom_code",
+            "is_default",
+            "additional_information",
+            "address_contact_persons"
         )
 
 
 class AddressCreateSerializer(serializers.ModelSerializer):
-    contact_persons = AddressContactPersonSerializer(many=True)
+    address_contact_persons = AddressContactPersonSerializer(many=True, required=False)
 
     class Meta:
         model = AddressModel
@@ -230,14 +249,25 @@ class AddressCreateSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
-            "contact_persons"
+            "address_contact_persons"
         )
 
     def create(self, validated_data):
-        contact_persons = validated_data.pop("contact_persons")
+        address_contact_persons = validated_data.pop("address_contact_persons", None)
         address = AddressModel.objects.create(**validated_data)
-        for contact_person in contact_persons:
-            AddressContactPersonModel.objects.create(address=address, **contact_person)
+        if address_contact_persons:
+            for contact_person in address_contact_persons:
+                ContactPersonModel.objects.create(address=address, **contact_person)
+        else:
+            user = self.context['request'].user
+            ContactPersonModel.objects.create(
+                address=address,
+                first_name=user.first_name,
+                last_name=user.last_name,
+                middle_name=user.patronymic,
+                contact_person="Я сам",
+                phone=user.phone
+            )
         return address
 
 

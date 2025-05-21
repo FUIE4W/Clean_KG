@@ -54,13 +54,6 @@ class ReservationStageServiceSerializer(serializers.ModelSerializer):
         }
 
 
-class ReservationStageContactSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = ReservationModel
-        fields = ("id", "contact_person")
-        extra_kwargs = {'contact_person': {'required': True}}
-
-
 class ReservationStageAddressSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel

@@ -42,12 +42,6 @@ class IsCompanyReservationServicePermission(BasePermission):
         return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).company.owner == request.user
 
 
-class IsCompanyReservationContactPersonPermission(BasePermission):
-
-    def has_object_permission(self, request, view, obj) -> bool:
-        return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).company.owner == request.user
-
-
 class IsCompanyReservationAddressPermission(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:

@@ -7,7 +7,7 @@ app_name = "users"
 
 router = SimpleRouter()
 router.register("addresses", viewsets.AddressViewSet, "addresses")
-router.register("contact-persons", viewsets.ContactPersonViewSet, "contact-persons")
+router.register("(?P<address_id>[^/.]+)/contact-persons", viewsets.ContactPersonViewSet, "contact-persons")
 urlpatterns = [
     path("", include(router.urls)),
     path("me/", viewsets.SelfView.as_view()),
