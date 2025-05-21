@@ -7,6 +7,8 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.exceptions import ValidationError as DRFValidationError
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.filters import SearchFilter
 
 from companies.api import serializers
@@ -88,7 +90,10 @@ class FaqViewSet(DefaultModelViewSet):
         return FaqModel.objects.filter(company_id=self.kwargs['company_id'])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        try:
+            return serializer.save(company_id=self.kwargs['company_id'])
+        except DjangoValidationError as e:
+            raise DRFValidationError(e.message_dict if hasattr(e, 'message_dict') else e.messages)
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):

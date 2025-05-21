@@ -70,6 +70,12 @@ class FaqModel(TimestampedModel):
         verbose_name_plural = _("Вопросы и ответы")
         db_table = 'faqs'
 
+    def save(self, *args, **kwargs):
+        if not self.pk and FaqModel.objects.filter(company=self.company).count() >= 5:
+            from django.core.exceptions import ValidationError
+            raise ValidationError(_("Нельзя создать больше 5 FAQ для одной компании."))
+        super().save(*args, **kwargs)
+
 
 class SocialNetworkModel(TimestampedModel):
     company = models.ForeignKey(
