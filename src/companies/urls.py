@@ -28,6 +28,12 @@ router.register("(?P<company_id>[^/.]+)/reservations/(?P<reservation_id>[^/.]+)/
                 viewsets.CompanyReservationAddressViewSet,
                 "company_reservation_address")
 router.register("(?P<company_id>[^/.]+)/orders", viewsets.CompanyOrderViewSet, "company_order")
+router.register("(?P<company_id>[^/.]+)/chain-of-agreements", viewsets.CompanyChainOfAgreementViewSet,
+                "chain_of_agreements")
+router.register(
+    "(?P<company_id>[^/.]+)/chain-of-agreements/(?P<chain_of_agreement_id>[^/.]+)/chain-of-agreement-stages",
+    viewsets.ChainOfAgreementStageViewSet,
+    "chain_of_agreement_stages")
 
 urlpatterns = [
     path('', include(router.urls)),

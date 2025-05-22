@@ -66,3 +66,22 @@ class ChainOfAgreementStageModel(TimestampedModel):
         verbose_name = _("Этап цепочки согласования")
         verbose_name_plural = _("Этап цепочки согласования")
         db_table = "chain_of_agreement_stages"
+
+    def save(self, *args, **kwargs):
+        if not self.pk and not self.order:
+            chain_of_agreement_id = self.chain_of_agreement_id
+            if chain_of_agreement_id:
+                last_stage = ChainOfAgreementStageModel.objects.filter(
+                    chain_of_agreement_id=chain_of_agreement_id
+                ).order_by("-order").first()
+                self.order = (last_stage.order + 1) if last_stage and last_stage.order else 1
+        super().save(*args, **kwargs)
+
+    def delete(self, using=None, keep_parents=False):
+        if self.pk:
+            # Decrease the order of all stages that come after the deleted stage
+            ChainOfAgreementStageModel.objects.filter(
+                chain_of_agreement=self.chain_of_agreement,
+                order__gt=self.order
+            ).update(order=models.F('order') - 1)
+        super().delete(using, keep_parents)

@@ -3,6 +3,7 @@ from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
 from taggit.serializers import TagListSerializerField, TaggitSerializer
 
+from chain_of_agreement.models import ChainOfAgreementModel, ChainOfAgreementStageModel
 from companies.models import (
     CompanyModel,
     FaqModel,
@@ -15,6 +16,7 @@ from companies.models import (
 )
 from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, ServiceSerializer
 from directories.models import CategoryModel
+from employees.choices import EmployeeRoleChoices
 from employees.models import EmployeeModel
 from orders.choices import OrderStatusChoices
 from orders.models import OrderModel
@@ -496,3 +498,155 @@ class CompanyOrderClosedUnsuccessfullySerializer(serializers.ModelSerializer):
         instance.status = OrderStatusChoices.CLOSED_UNSUCCESSFULLY
         instance.save()
         return instance
+
+
+class ChainOfAgreementStageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChainOfAgreementStageModel
+        fields = (
+            "id",
+            "agreement_by",
+            "amount"
+        )
+
+
+class ChainOfAgreementCreateSerializer(serializers.ModelSerializer):
+    chain_of_agreement_stages = ChainOfAgreementStageSerializer(many=True)
+
+    class Meta:
+        model = ChainOfAgreementModel
+        fields = (
+            "id",
+            "name",
+            "initiator",
+            "familiarizer",
+            "chain_of_agreement_stages",
+            "accountant",
+            "closed_by",
+        )
+
+    def validate_chain_of_agreement_stages(self, value):
+        if len(value) == 1 and value[0].get("amount"):
+            raise serializers.ValidationError(_("Нельзя указывать сумму, если только один этап согласования."))
+        if len(value) >= 2:
+            for idx, stage in enumerate(value, start=1):
+                if idx == 1 and stage.get("amount"):
+                    raise serializers.ValidationError(_(f"Нельзя указывать сумму для этапа №{idx}."))
+                if idx == 2 and not stage.get("amount"):
+                    raise serializers.ValidationError(_(
+                        f"Необходимо указать сумму для этапа №{idx}, если этапов больше двух."))
+        return value
+
+    def validate_accountant(self, value):
+        try:
+            employee = EmployeeModel.objects.get(id=value.id)
+        except EmployeeModel.DoesNotExist:
+            raise serializers.ValidationError(_("Сотрудник не найден."))
+        else:
+            if employee.role != EmployeeRoleChoices.ACCOUNTANT:
+                raise serializers.ValidationError(_("Выбранный сотрудник не является бухгалтером."))
+        return value
+
+    def create(self, validated_data):
+        chain_of_agreement_stages_data = validated_data.pop("chain_of_agreement_stages")
+        chain_of_agreement = ChainOfAgreementModel.objects.create(**validated_data)
+        for idx, stage_data in enumerate(chain_of_agreement_stages_data, start=1):
+            stage_data["order"] = idx
+            ChainOfAgreementStageModel.objects.create(chain_of_agreement=chain_of_agreement, **stage_data)
+        return chain_of_agreement
+
+
+class ChainOfAgreementUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChainOfAgreementModel
+        fields = (
+            "id",
+            "name",
+            "initiator",
+            "familiarizer",
+            "accountant",
+            "closed_by",
+        )
+
+    def validate_accountant(self, value):
+        try:
+            employee = EmployeeModel.objects.get(id=value.id)
+        except EmployeeModel.DoesNotExist:
+            raise serializers.ValidationError(_("Сотрудник не найден."))
+        else:
+            if employee.role != EmployeeRoleChoices.ACCOUNTANT:
+                raise serializers.ValidationError(_("Выбранный сотрудник не является бухгалтером."))
+        return value
+
+
+class ChainOfAgreementListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChainOfAgreementModel
+        fields = ("id", "name")
+
+
+class ChainOfAgreementStageRetrieveSerializer(serializers.ModelSerializer):
+    agreement_by = EmployeeSerializer()
+
+    class Meta:
+        model = ChainOfAgreementStageModel
+        fields = (
+            "id",
+            "agreement_by",
+            "amount",
+            "order",
+        )
+
+
+class ChainOfAgreementRetrieveSerializer(serializers.ModelSerializer):
+    initiator = EmployeeSerializer()
+    familiarizer = EmployeeSerializer()
+    accountant = EmployeeSerializer()
+    closed_by = EmployeeSerializer()
+    chain_of_agreement_stages = ChainOfAgreementStageRetrieveSerializer(many=True)
+
+    class Meta:
+        model = ChainOfAgreementModel
+        fields = (
+            "id",
+            "name",
+            "initiator",
+            "familiarizer",
+            "accountant",
+            "closed_by",
+            "chain_of_agreement_stages"
+        )
+
+
+class ChainOfAgreementStageCreateUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChainOfAgreementStageModel
+        fields = (
+            "id",
+            "agreement_by",
+            "amount"
+        )
+
+    def validate(self, attrs):
+        if self.instance is None:
+            chain_of_agreement_id = self.context["request"].parser_context["kwargs"].get("chain_of_agreement_id")
+            if chain_of_agreement_id:
+                count_stages = ChainOfAgreementStageModel.objects.filter(
+                    chain_of_agreement_id=chain_of_agreement_id).count()
+            if count_stages == 0 and attrs.get("amount"):
+                raise serializers.ValidationError(
+                    {"amount": _("Нельзя указывать сумму для первого этапа согласования.")}
+                )
+            if count_stages >= 1 and not attrs.get("amount"):
+                raise serializers.ValidationError(
+                    {"amount": _("Необходимо указать сумму, если этапов больше двух.")}
+                )
+        if self.instance and self.instance.order == 1 and attrs.get("amount"):
+            raise serializers.ValidationError(
+                {"amount": _("Нельзя указывать сумму для первого этапа согласования.")}
+            )
+        if self.instance and self.instance.order == 2 and not self.instance.amount and not attrs.get("amount"):
+            raise serializers.ValidationError(
+                {"amount": _("Необходимо указать сумму для второго этапа согласования.")}
+            )
+        return super().validate(attrs)

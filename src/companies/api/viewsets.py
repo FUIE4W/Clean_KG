@@ -2,7 +2,7 @@ from django.db.models import Case, When, Value, IntegerField
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
-from rest_framework.mixins import UpdateModelMixin
+from rest_framework.mixins import UpdateModelMixin, CreateModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
@@ -11,6 +11,7 @@ from rest_framework.exceptions import ValidationError as DRFValidationError
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.filters import SearchFilter
 
+from chain_of_agreement.models import ChainOfAgreementModel, ChainOfAgreementStageModel
 from companies.api import serializers
 from app.api.viewsets import (
     ResponseWithRetrieveSerializerMixin,
@@ -32,7 +33,7 @@ from companies.api.permissions import (
     IsOwner,
     IsCompanyReservationServicePermission,
     IsCompanyReservationAddressPermission,
-    IsOwnerCompanyOrderPermission
+    IsOwnerCompanyOrderPermission, IsOwnerCompanyChainOfAgreementPermission, IsOwnerChainOfAgreementStagePermission
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
@@ -51,7 +52,7 @@ from orders.choices import OrderStatusChoices
 from orders.models import OrderModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.models import ContactPersonModel, AddressModel
+from users.models import AddressModel
 
 
 class CompanyViewSet(
@@ -427,4 +428,48 @@ class CompanyOrderViewSet(
                 "closed_unsuccessfully",
         ):
             self.permission_classes = [IsOwnerCompanyOrderPermission]
+        return super().get_permissions()
+
+
+class CompanyChainOfAgreementViewSet(DefaultModelViewSet):
+    queryset = ChainOfAgreementModel.objects.all()
+    serializer_action_classes = {
+        "create": serializers.ChainOfAgreementCreateSerializer,
+        "update": serializers.ChainOfAgreementUpdateSerializer,
+        "partial_update": serializers.ChainOfAgreementUpdateSerializer,
+        "list": serializers.ChainOfAgreementListSerializer,
+        "retrieve": serializers.ChainOfAgreementRetrieveSerializer,
+    }
+
+    def get_queryset(self):
+        return ChainOfAgreementModel.objects.filter(company_id=self.kwargs['company_id'])
+
+    def perform_create(self, serializer):
+        return serializer.save(company_id=self.kwargs['company_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy", "retrieve"):
+            self.permission_classes = [IsOwnerCompanyChainOfAgreementPermission]
+        return super().get_permissions()
+
+
+class ChainOfAgreementStageViewSet(
+    CreateModelMixin,
+    UpdateModelMixin,
+    mixins.DestroyModelMixin,
+    GenericViewSet):
+    queryset = ChainOfAgreementStageModel.objects.all()
+    serializer_class = serializers.ChainOfAgreementStageCreateUpdateSerializer
+
+    def get_queryset(self):
+        return ChainOfAgreementStageModel.objects.filter(
+            chain_of_agreement_id=self.kwargs['chain_of_agreement_id']
+        )
+
+    def perform_create(self, serializer):
+        return serializer.save(chain_of_agreement_id=self.kwargs['chain_of_agreement_id'])
+
+    def get_permissions(self):
+        if self.action in ("create", "update", "partial_update", "destroy"):
+            self.permission_classes = [IsOwnerChainOfAgreementStagePermission]
         return super().get_permissions()
