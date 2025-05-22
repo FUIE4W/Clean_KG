@@ -10,6 +10,7 @@ INSTALLED_APPS = [
     "favorites",
     "notifications",
     "orders",
+    "chain_of_agreement",
     "rest_framework",
     "django_filters",
     "drf_spectacular",
