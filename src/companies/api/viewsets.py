@@ -433,6 +433,7 @@ class CompanyOrderViewSet(
 
 class CompanyChainOfAgreementViewSet(DefaultModelViewSet):
     queryset = ChainOfAgreementModel.objects.all()
+    permission_classes = [IsAuthenticated]
     serializer_action_classes = {
         "create": serializers.ChainOfAgreementCreateSerializer,
         "update": serializers.ChainOfAgreementUpdateSerializer,
@@ -460,6 +461,7 @@ class ChainOfAgreementStageViewSet(
     GenericViewSet):
     queryset = ChainOfAgreementStageModel.objects.all()
     serializer_class = serializers.ChainOfAgreementStageCreateUpdateSerializer
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return ChainOfAgreementStageModel.objects.filter(
