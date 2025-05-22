@@ -17,6 +17,13 @@ class ChainOfAgreementModel(TimestampedModel):
         related_name="initiator_chain_of_agreements",
         verbose_name=_("Инициатор"),
     )
+    familiarizer = models.ForeignKey(
+        to="employees.EmployeeModel",
+        on_delete=models.SET_NULL,
+        blank=True, null=True,
+        related_name="familiarizer_chain_of_agreements",
+        verbose_name=_("Ознакомитель"),
+    )
     accountant = models.ForeignKey(
         to="employees.EmployeeModel",
         on_delete=models.CASCADE,
