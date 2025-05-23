@@ -11,7 +11,8 @@ from companies.models import (
     CompanyServiceModel,
     WorkingHoursModel,
     CounterPartyModel,
-    CompanyNumbersModel
+    CompanyNumbersModel,
+    CompanySettingModel
 )
 
 
@@ -20,8 +21,13 @@ class CompanyNumbersInline(admin.TabularInline):
     extra = 1
 
 
+class CompanySettingInline(admin.TabularInline):
+    model = CompanySettingModel
+    extra = 1
+
+
 class CompanyAdmin(ModelAdmin):
-    inlines = [CompanyNumbersInline]
+    inlines = [CompanySettingInline, CompanyNumbersInline]
     form = CompanyForm
     list_display = ("name",)
     search_fields = ("name",)

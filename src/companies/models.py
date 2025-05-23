@@ -255,3 +255,29 @@ class CompanyNumbersModel(TimestampedModel):
 
     def __str__(self):
         return f"{self.company}: {self.phone_number}"
+
+
+class CompanySettingModel(TimestampedModel):
+    company = models.OneToOneField(
+        to="companies.CompanyModel",
+        on_delete=models.CASCADE,
+        related_name="settings",
+        verbose_name=_("Настройки компании")
+    )
+    is_leads = models.BooleanField(default=False, verbose_name=_("Лиды"))
+    is_orders = models.BooleanField(default=False, verbose_name=_("Заказы"))
+    is_employees = models.BooleanField(default=False, verbose_name=_("Сотрудники"))
+    is_company = models.BooleanField(default=False, verbose_name=_("Компания"))
+    is_widgets = models.BooleanField(default=False, verbose_name=_("Виджеты"))
+    is_counterparties = models.BooleanField(default=False, verbose_name=_("Контрагенты"))
+    is_memos = models.BooleanField(default=False, verbose_name=_("Служебные записки"))
+    is_tasks = models.BooleanField(default=False, verbose_name=_("Задачи"))
+    is_settings = models.BooleanField(default=False, verbose_name=_("Настройки"))
+
+    class Meta:
+        verbose_name = _("Настройки компании")
+        verbose_name_plural = _("Настройки компании")
+        db_table = "company_settings"
+
+    def __str__(self):
+        return str(self.company)
