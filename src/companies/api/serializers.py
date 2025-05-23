@@ -580,9 +580,27 @@ class ChainOfAgreementUpdateSerializer(serializers.ModelSerializer):
 
 
 class ChainOfAgreementListSerializer(serializers.ModelSerializer):
+    participants = serializers.SerializerMethodField()
+
     class Meta:
         model = ChainOfAgreementModel
-        fields = ("id", "name")
+        fields = ("id", "name", "participants")
+
+    def get_participants(self, obj):
+        participants = []
+
+        stages = obj.chain_of_agreement_stages.order_by("order")
+        for stage in stages:
+            if stage.agreement_by:
+                participants.append(str(stage.agreement_by))
+
+        if obj.accountant:
+            participants.append(str(obj.accountant))
+
+        if obj.closed_by:
+            participants.append(str(obj.closed_by))
+
+        return participants
 
 
 class ChainOfAgreementStageRetrieveSerializer(serializers.ModelSerializer):
