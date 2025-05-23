@@ -15,6 +15,8 @@ class UnitChoices(models.TextChoices):
     PIECE = "piece", _("Штука")
     M2 = "m2", _("Квадратный метр")
     KIT = "kit", _("Комплект")
+    LANDING_PLACE = "landing_place", _("Посадочное место")
+    PLACE = "place", _("Место")
 
 
 class WorkingHoursDayChoices(models.TextChoices):
