@@ -11,7 +11,10 @@ from directories.models import (
     KeyValueModel,
     TypeOfRoomModel,
     ServicesAdditionalDetailsModel,
-    ServicesAdditionalDetailsSelectionModel, TypeOfAppealModel, OrderTypeModel
+    ServicesAdditionalDetailsSelectionModel,
+    TypeOfAppealModel,
+    OrderTypeModel,
+    ItemOfExpenditureModel
 )
 
 
@@ -23,9 +26,9 @@ class CityAdmin(ModelAdmin):
 
 
 class CategoryAdmin(DraggableMPTTAdmin, TranslationAdmin):
-    list_display = ("tree_actions", "name",)
-    search_fields = ("name",)
-    list_display_links = ("name",)
+    list_display = ("tree_actions", "name_ru", "name_ky", "name_en")
+    search_fields = ("name_ru", "name_ky", "name_en")
+    list_display_links = ("name_ru",)
 
     class Media:
         js = (
@@ -37,10 +40,12 @@ class CategoryAdmin(DraggableMPTTAdmin, TranslationAdmin):
             'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
         }
 
+
 class ServiceAdmin(TranslationAdmin):
     list_display = ("name", "category",)
     search_fields = ("name",)
-    list_filter = ("category", "company_services__reservation_services__reservation__status", "company_services__company__name")
+    list_filter = ("category", "company_services__reservation_services__reservation__status",
+                   "company_services__company__name")
     ordering = ("name",)
 
     class Media:
@@ -136,6 +141,22 @@ class OrderTypeModelAdmin(TranslationAdmin):
         }
 
 
+class ItemOfExpenditureAdmin(DraggableMPTTAdmin, TranslationAdmin):
+    list_display = ("tree_actions", "name_ru", "name_ky", "name_en")
+    search_fields = ("name_ru", "name_ky", "name_en")
+    list_display_links = ("name_ru",)
+
+    class Media:
+        js = (
+            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
+            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
+            'modeltranslation/js/tabbed_translation_fields.js',
+        )
+        css = {
+            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+        }
+
+
 admin.site.register(CityModel, CityAdmin)
 admin.site.register(CategoryModel, CategoryAdmin)
 admin.site.register(ServiceModel, ServiceAdmin)
@@ -145,3 +166,4 @@ admin.site.register(TypeOfRoomModel, TypeOfRoomAdmin)
 admin.site.register(ServicesAdditionalDetailsModel, ServicesAdditionalDetailsAdmin)
 admin.site.register(TypeOfAppealModel, TypeOfAppealModelAdmin)
 admin.site.register(OrderTypeModel, OrderTypeModelAdmin)
+admin.site.register(ItemOfExpenditureModel, ItemOfExpenditureAdmin)

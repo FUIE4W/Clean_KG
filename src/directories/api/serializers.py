@@ -9,7 +9,10 @@ from directories.models import (
     KeyValueModel,
     TypeOfRoomModel,
     ServicesAdditionalDetailsModel,
-    ServicesAdditionalDetailsSelectionModel, TypeOfAppealModel, OrderTypeModel
+    ServicesAdditionalDetailsSelectionModel,
+    TypeOfAppealModel,
+    OrderTypeModel,
+    ItemOfExpenditureModel
 )
 
 
@@ -102,12 +105,22 @@ class CategoriesAllSerializer(serializers.ModelSerializer):
         model = CategoryModel
         fields = ("id", "name_ru", "name_ky", "name_en", "icon", "additionally")
 
+
 class TypeOfAppealSerializer(serializers.ModelSerializer):
     class Meta:
         model = TypeOfAppealModel
         fields = ("id", "name", "by_default")
 
+
 class OrderTypeSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderTypeModel
         fields = ("id", "name")
+
+
+class ItemOfExpenditureSerializer(serializers.ModelSerializer):
+    children = RecursiveField(many=True)
+
+    class Meta:
+        model = ItemOfExpenditureModel
+        fields = ("id", "name_ru", "name_ky", "name_en", "children")
