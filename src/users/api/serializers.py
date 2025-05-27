@@ -195,6 +195,7 @@ class AddressContactPersonSerializer(serializers.ModelSerializer):
 
 class AddressListSerializer(serializers.ModelSerializer):
     city = CitySerializer()
+    address_contact_persons = AddressContactPersonSerializer(many=True)
 
     class Meta:
         model = AddressModel
@@ -209,6 +210,7 @@ class AddressListSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
+            "address_contact_persons"
         )
 
 
