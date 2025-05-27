@@ -11,6 +11,7 @@ INSTALLED_APPS = [
     "notifications",
     "orders",
     "chain_of_agreement",
+    "memos",
     "rest_framework",
     "django_filters",
     "drf_spectacular",

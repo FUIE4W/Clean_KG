@@ -161,3 +161,16 @@ class OrderTypeModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
+
+class ItemOfExpenditureModel(MPTTModel, TimestampedModel):
+    name = models.CharField(verbose_name=_("Название"), max_length=1024)
+    parent = TreeForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children')
+
+    class Meta:
+        verbose_name = _("Статья расходов")
+        verbose_name_plural = _("Статьи расходов")
+        db_table = "items_of_expenditure"
+
+    def __str__(self):
+        return self.name

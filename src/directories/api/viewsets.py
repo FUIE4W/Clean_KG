@@ -16,7 +16,10 @@ from directories.models import (
     ServiceModel,
     KeyModel,
     TypeOfRoomModel,
-    ServicesAdditionalDetailsModel, TypeOfAppealModel, OrderTypeModel
+    ServicesAdditionalDetailsModel,
+    TypeOfAppealModel,
+    OrderTypeModel,
+    ItemOfExpenditureModel
 )
 
 
@@ -180,6 +183,22 @@ class TypeOfAppealViewSet(mixins.ListModelMixin, GenericViewSet):
 class OrderTypeViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = OrderTypeModel.objects.all()
     serializer_class = serializers.OrderTypeSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
+    search_fields = ["name_ru", "name_ky", "name_en"]
+
+    @method_decorator(cache_page(60 * 1))
+    @method_decorator(
+        vary_on_headers(
+            "Authorization",
+        )
+    )
+    def dispatch(self, request, *args, **kwargs):
+        return super().dispatch(request, *args, **kwargs)
+
+
+class ItemOfExpenditureViewSet(mixins.ListModelMixin, GenericViewSet):
+    queryset = ItemOfExpenditureModel.objects.filter(parent=None)
+    serializer_class = serializers.ItemOfExpenditureSerializer
     filter_backends = [DjangoFilterBackend, OrderingFilter, SearchFilter]
     search_fields = ["name_ru", "name_ky", "name_en"]
 
