@@ -18,6 +18,7 @@ from companies.media_path import (
     company_after_photo,
 )
 from companies.ru_taggit import RuTaggedItem
+from users.models import User
 
 
 class CompanyModel(TimestampedModel):
@@ -53,6 +54,9 @@ class CompanyModel(TimestampedModel):
 
     def __str__(self):
         return self.name
+
+    def is_employee(self, user: User) -> bool:
+        return self.employees.filter(user=user, is_active=True).exists()
 
 
 class FaqModel(TimestampedModel):

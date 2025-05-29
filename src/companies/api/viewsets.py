@@ -25,7 +25,7 @@ from companies.api.filters import (
     CompanyCategoryFilter,
     CounterPartyFilter,
     CompanyReservationFilter,
-    CompanyOrderModelFilter
+    CompanyOrderModelFilter, CompanyChainOfAgreementFilter
 )
 from companies.api.permissions import (
     IsOwnerCompany,
@@ -441,6 +441,7 @@ class CompanyChainOfAgreementViewSet(DefaultModelViewSet):
         "list": serializers.ChainOfAgreementListSerializer,
         "retrieve": serializers.ChainOfAgreementRetrieveSerializer,
     }
+    filterset_class = CompanyChainOfAgreementFilter
 
     def get_queryset(self):
         return ChainOfAgreementModel.objects.filter(company_id=self.kwargs['company_id'])

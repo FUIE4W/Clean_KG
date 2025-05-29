@@ -2,7 +2,12 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from app.models import TimestampedModel
-from memos.choices import MemosCurrencyChoices, MemosTypeOfPaymentChoices, MemosPaymentRegularityChoices
+from memos.choices import (
+    MemosCurrencyChoices,
+    MemosTypeOfPaymentChoices,
+    MemosPaymentRegularityChoices,
+    MemosStatusChoices
+)
 from memos.media_path import memo_files_upload_path
 
 
@@ -12,6 +17,13 @@ class MemosModel(TimestampedModel):
         on_delete=models.CASCADE,
         related_name="memos",
         verbose_name=_("Компания")
+    )
+    initiator = models.ForeignKey(
+        to="employees.EmployeeModel",
+        on_delete=models.SET_NULL,
+        blank=True, null=True,
+        related_name="initiator_memos",
+        verbose_name=_("Инициатор"),
     )
     chain_of_agreement = models.ForeignKey(
         to="chain_of_agreement.ChainOfAgreementModel",
@@ -57,6 +69,12 @@ class MemosModel(TimestampedModel):
         verbose_name=_("Заказ")
     )
     payment_term = models.DateField(blank=True, null=True, verbose_name=_("Срок оплаты"))
+    status = models.CharField(
+        choices=MemosStatusChoices.choices,
+        default=MemosStatusChoices.CREATED,
+        max_length=50,
+        verbose_name=_("Статус")
+    )
 
     class Meta:
         verbose_name = _("Служебная записка")

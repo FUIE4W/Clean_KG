@@ -16,3 +16,13 @@ class MemosTypeOfPaymentChoices(models.TextChoices):
 class MemosPaymentRegularityChoices(models.TextChoices):
     ONE_TIME = "one_time", _("Разовый")
     REGULAR = "regular", _("Регулярный")
+
+
+class MemosStatusChoices(models.TextChoices):
+    CREATED = "created", _("Создан")
+    AGREEMENT = "agreement", _("Согласование")
+    rejected = "rejected", _("Отклонен")
+    TRANSFERRED_PAYMENT = "transferred_payment", _("Передан на оплату")
+    PAID = "paid", _("Оплачено")
+    WAITING_DOCUMENTS = "waiting_documents", _("Ожидание документов")
+    COMPLETED = "completed", _("Исполнен")
