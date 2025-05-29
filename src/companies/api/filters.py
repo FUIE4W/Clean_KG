@@ -1,5 +1,6 @@
 from django_filters import rest_framework as filters
 
+from chain_of_agreement.models import ChainOfAgreementModel
 from companies.models import CompanyModel, CompanyServiceModel, CounterPartyModel
 from directories.models import CategoryModel
 from orders.models import OrderModel
@@ -68,3 +69,9 @@ class CompanyOrderModelFilter(filters.FilterSet):
     class Meta:
         model = OrderModel
         fields = ["status"]
+
+
+class CompanyChainOfAgreementFilter(filters.FilterSet):
+    class Meta:
+        model = ChainOfAgreementModel
+        fields = ["initiator"]
