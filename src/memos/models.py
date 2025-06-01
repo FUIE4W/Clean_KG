@@ -6,7 +6,9 @@ from memos.choices import (
     MemosCurrencyChoices,
     MemosTypeOfPaymentChoices,
     MemosPaymentRegularityChoices,
-    MemosStatusChoices
+    MemosStatusChoices,
+    MemoAgreementStageChoices,
+    MemoAgreementDecisionChoices
 )
 from memos.media_path import memo_files_upload_path
 
@@ -81,6 +83,20 @@ class MemosModel(TimestampedModel):
         verbose_name_plural = _("Служебные записки")
         db_table = "memos"
 
+    def save(self, *args, **kwargs):
+        is_new = self._state.adding
+        old_status = None
+
+        if not is_new:
+            old_status = type(self).objects.get(pk=self.pk).status
+
+        super().save(*args, **kwargs)  # сначала сохраняем, чтобы был pk
+
+        # вызываем transition только если статус изменился
+        if not is_new and old_status != self.status:
+            from memos.services import MemoStateMachine
+            MemoStateMachine(self).transition(self.status)
+
 
 class MemoFileModel(TimestampedModel):
     memo = models.ForeignKey(
@@ -95,3 +111,35 @@ class MemoFileModel(TimestampedModel):
         verbose_name = _("Файл служебной записки")
         verbose_name_plural = _("Файлы служебных записок")
         db_table = "memo_files"
+
+
+class MemoAgreementModel(TimestampedModel):
+    memo = models.ForeignKey(
+        to=MemosModel,
+        on_delete=models.CASCADE,
+        related_name="agreements",
+        verbose_name=_("Служебная записка")
+    )
+    comment = models.TextField(blank=True, null=True, verbose_name=_("Комментарий"))
+    stage = models.CharField(
+        choices=MemoAgreementStageChoices.choices,
+        blank=True, null=True, max_length=50,
+        verbose_name=_("Этап согласования")
+    )
+    decision = models.CharField(
+        choices=MemoAgreementDecisionChoices.choices,
+        blank=True, null=True, max_length=50,
+        verbose_name=_("Решение по согласованию")
+    )
+    employee = models.ForeignKey(
+        to="employees.EmployeeModel",
+        on_delete=models.CASCADE,
+        related_name="memo_agreements",
+        verbose_name=_("Согласующий сотрудник")
+    )
+
+    class Meta:
+        verbose_name = _("Согласование служебной записки")
+        verbose_name_plural = _("Согласования служебных записок")
+        db_table = "memo_agreements"
+        ordering = ("-created",)
