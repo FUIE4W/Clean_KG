@@ -1,49 +1,56 @@
-from memos.models import MemoAgreementModel
-from django.db import transaction
+from memos.choices import MemosStatusChoices, MemoAgreementStageChoices, MemoAgreementDecisionChoices
+from memos.models import MemoAgreementModel, MemosModel
 
 
 class MemoStateMachine:
-    def __init__(self, memo):
+    def __init__(self, memo: MemosModel):
         self.memo = memo
 
     def transition(self, new_status: str):
-        old_status = self.memo.status
-
-        if old_status == new_status:
-            return
-
-        with transaction.atomic():
-            if new_status == "agreement":
-                self._create_agreement_stages()
-            elif new_status == "transferred_payment":
-                self._create_accountant_agreement()
-            elif new_status == "waiting_documents":
-                self._create_closed_by_agreement()
-
-            self.memo.status = new_status
-            self.memo.save()
+        if new_status == MemosStatusChoices.AGREEMENT:
+            self._create_agreement_stages()
+        elif new_status == MemosStatusChoices.TRANSFERRED_PAYMENT:
+            self._create_accountant_agreement()
+        elif new_status == MemosStatusChoices.WAITING_DOCUMENTS:
+            self._create_closed_by_agreement()
 
     def _create_agreement_stages(self):
         if self.memo.initiator:
-            MemoAgreementModel.objects.create(
+            exists = MemoAgreementModel.objects.filter(
                 memo=self.memo,
-                employee=self.memo.initiator,
-                stage="created"
-            )
+                stage=MemoAgreementStageChoices.CREATED
+            ).exists()
+            if not exists:
+                MemoAgreementModel.objects.create(
+                    memo=self.memo,
+                    employee=self.memo.initiator,
+                    stage=MemoAgreementStageChoices.CREATED
+                )
         familiarizer = self.memo.chain_of_agreement.familiarizer
         if familiarizer:
-            MemoAgreementModel.objects.create(
+            exists = MemoAgreementModel.objects.filter(
                 memo=self.memo,
-                employee=familiarizer,
-                stage="familiarization"
-            )
+                stage=MemoAgreementStageChoices.FAMILIARIZATION
+            ).exists()
+            if not exists:
+                MemoAgreementModel.objects.create(
+                    memo=self.memo,
+                    employee=familiarizer,
+                    stage=MemoAgreementStageChoices.FAMILIARIZATION
+                )
+        exists = MemoAgreementModel.objects.filter(
+            stage=MemoAgreementStageChoices.AGREEMENT,
+            memo=self.memo,
+            decision=MemoAgreementDecisionChoices.REJECT).exists()
+        if exists:
+            MemoAgreementModel.objects.filter(stage=MemoAgreementStageChoices.AGREEMENT, memo=self.memo).delete()
         stages = self.memo.chain_of_agreement.chain_of_agreement_stages.order_by("order")
         first_stage = stages.first()
         if first_stage:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=first_stage.agreement_by,
-                stage="agreement"
+                stage=MemoAgreementStageChoices.AGREEMENT
             )
 
     def _create_accountant_agreement(self):
@@ -52,7 +59,7 @@ class MemoStateMachine:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=accountant,
-                stage="payment_confirmation"
+                stage=MemoAgreementStageChoices.PAYMENT_CONFIRMATION
             )
 
     def _create_closed_by_agreement(self):
@@ -61,5 +68,5 @@ class MemoStateMachine:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=closed_by,
-                stage="payment_confirmation"
+                stage=MemoAgreementStageChoices.WAITING_DOCUMENTS
             )

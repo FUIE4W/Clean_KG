@@ -1,5 +1,6 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import status, mixins
+from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticated
@@ -10,8 +11,8 @@ from memos.api import serializers
 from app.api.viewsets import DefaultModelViewSet
 from memos.api.filters import MemosFilter
 from memos.api.permissions import IsOwnerMemosPermission, IsOwnerMemoFilePermission
-from memos.choices import MemosStatusChoices
-from memos.models import MemosModel, MemoFileModel
+from memos.choices import MemosStatusChoices, MemoAgreementDecisionChoices, MemoAgreementStageChoices
+from memos.models import MemosModel, MemoFileModel, MemoAgreementModel
 
 
 class MemosViewSet(DefaultModelViewSet):
@@ -23,6 +24,8 @@ class MemosViewSet(DefaultModelViewSet):
         "retrieve": serializers.MemosDetailSerializer,
         "update": serializers.MemosUpdateSerializer,
         "partial_update": serializers.MemosUpdateSerializer,
+        "route_movement": serializers.MemosRouteMovementSerializer,
+        "decision": serializers.DecisionSerializer,
     }
     filter_backends = [DjangoFilterBackend, SearchFilter]
     search_fields = ["initiator__first_name", "initiator__last_name", "initiator__patronymic"]
@@ -46,9 +49,87 @@ class MemosViewSet(DefaultModelViewSet):
         return serializer.save()
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update", "destroy", "list", "retrieve"):
+        if self.action in (
+                "create",
+                "update",
+                "partial_update",
+                "destroy",
+                "list",
+                "retrieve",
+                "route_movement",
+                "decision"
+        ):
             self.permission_classes = [IsOwnerMemosPermission]
         return super().get_permissions()
+
+    @action(methods=["PATCH"], detail=True, url_path="route-movement")
+    def route_movement(self, request, *args, **kwargs):
+        instance = self.get_object()
+        if instance.status == MemosStatusChoices.CREATED:
+            instance.status = MemosStatusChoices.AGREEMENT
+            instance.save()
+        elif instance.status == MemosStatusChoices.REJECTED:
+            instance.status = MemosStatusChoices.AGREEMENT
+            instance.save()
+        else:
+            raise ValidationError(f"Невозможно изменить статус на {instance.status}.")
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    @action(detail=True, methods=["post"], url_path="decision/(?P<agreement_id>[^/.]+)")
+    def decision(self, request, agreement_id=None, *args, **kwargs):
+        instance = self.get_object()
+        memo_agreement = MemoAgreementModel.objects.get(id=agreement_id, memo_id=instance.id)
+        serializer = self.get_serializer(memo_agreement, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        if memo_agreement.stage == MemoAgreementStageChoices.AGREEMENT:
+            if instance.status == MemosStatusChoices.AGREEMENT and memo_agreement.decision == MemoAgreementDecisionChoices.SUBMIT_PAYMENT:
+                self._create_next_agreement_stage(memo_agreement)
+            else:
+                self._reject_memo(instance)
+        if memo_agreement.stage == MemoAgreementStageChoices.PAYMENT_CONFIRMATION:
+            if instance.status == MemosStatusChoices.TRANSFERRED_PAYMENT and memo_agreement.decision == MemoAgreementDecisionChoices.CONFIRM_PAYMENT:
+                if instance.chain_of_agreement.closed_by:
+                    instance.status = MemosStatusChoices.WAITING_DOCUMENTS
+                    instance.save()
+                instance.status = MemosStatusChoices.COMPLETED
+                instance.save()
+        if memo_agreement.stage == MemoAgreementStageChoices.WAITING_DOCUMENTS:
+            if instance.status == MemosStatusChoices.WAITING_DOCUMENTS and memo_agreement.decision == MemoAgreementDecisionChoices.GET_DOCUMENTS:
+                instance.status = MemosStatusChoices.COMPLETED
+                instance.save()
+        return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
+
+    def _create_next_agreement_stage(self, agreement: MemoAgreementModel):
+        memo = agreement.memo
+        current_employee = agreement.employee
+
+        stages = memo.chain_of_agreement.chain_of_agreement_stages.order_by("order")
+        current_stage = stages.filter(agreement_by=current_employee).first()
+
+        if not current_stage:
+            if memo.chain_of_agreement.familiarizer == current_employee:
+                self._mark_memo_as_agreed(memo)
+            return
+
+        next_stage = stages.filter(order__gt=current_stage.order).order_by("order").first()
+
+        if next_stage:
+            MemoAgreementModel.objects.create(
+                memo=memo,
+                employee=next_stage.agreement_by,
+                stage="agreement"
+            )
+        else:
+            self._mark_memo_as_agreed(memo)
+
+    def _mark_memo_as_agreed(self, memo):
+        memo.status = MemosStatusChoices.TRANSFERRED_PAYMENT
+        memo.save()
+
+    def _reject_memo(self, memo):
+        memo.status = MemosStatusChoices.REJECTED
+        memo.save()
 
 
 class MemoFileViewSet(mixins.CreateModelMixin, mixins.DestroyModelMixin, GenericViewSet):

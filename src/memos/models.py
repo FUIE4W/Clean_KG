@@ -11,7 +11,6 @@ from memos.choices import (
     MemoAgreementDecisionChoices
 )
 from memos.media_path import memo_files_upload_path
-from memos.services import MemoStateMachine
 
 
 class MemosModel(TimestampedModel):
@@ -95,6 +94,7 @@ class MemosModel(TimestampedModel):
 
         # вызываем transition только если статус изменился
         if not is_new and old_status != self.status:
+            from memos.services import MemoStateMachine
             MemoStateMachine(self).transition(self.status)
 
 
@@ -142,3 +142,4 @@ class MemoAgreementModel(TimestampedModel):
         verbose_name = _("Согласование служебной записки")
         verbose_name_plural = _("Согласования служебных записок")
         db_table = "memo_agreements"
+        ordering = ("-created",)

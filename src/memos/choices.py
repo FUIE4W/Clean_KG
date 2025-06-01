@@ -33,6 +33,7 @@ class MemoAgreementStageChoices(models.TextChoices):
     FAMILIARIZATION = "familiarization", _("Ознакомление")
     AGREEMENT = "agreement", _("Согласование")
     PAYMENT_CONFIRMATION = "payment_confirmation", _("Подтверждение оплаты")
+    WAITING_DOCUMENTS = "waiting_documents", _("Ожидание документов")
 
 
 class MemoAgreementDecisionChoices(models.TextChoices):
