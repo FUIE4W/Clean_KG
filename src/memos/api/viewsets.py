@@ -13,6 +13,8 @@ from memos.api.filters import MemosFilter
 from memos.api.permissions import IsOwnerMemosPermission, IsOwnerMemoFilePermission
 from memos.choices import MemosStatusChoices, MemoAgreementDecisionChoices, MemoAgreementStageChoices
 from memos.models import MemosModel, MemoFileModel, MemoAgreementModel
+from memos.utils import escape_telegram_markdown
+from notifications.models import NotificationModel
 
 
 class MemosViewSet(DefaultModelViewSet):
@@ -120,8 +122,29 @@ class MemosViewSet(DefaultModelViewSet):
                 employee=next_stage.agreement_by,
                 stage="agreement"
             )
+            self._notify(next_stage.agreement_by.user, "СОГЛАСУЙТЕ Заявку", memo)
         else:
             self._mark_memo_as_agreed(memo)
+
+    def _notify(self, user, title, memo):
+        title = escape_telegram_markdown(title)
+        number = escape_telegram_markdown(str(memo.id))
+        amount = escape_telegram_markdown(str(memo.amount))
+        due_date = escape_telegram_markdown(memo.payment_term.strftime("%d.%m.%Y") if memo.payment_term else "")
+        description = escape_telegram_markdown(memo.description or "")
+        full_url = escape_telegram_markdown(f"https://example.com/{number}")
+
+        content = f"""*{title}*
+
+    *Заявка:* {number}  
+    *Сумма:* {amount} сом  
+    *Срок оплаты:* {due_date}"""
+
+        if description:
+            content += f"\n*Описание:* {description}"
+
+        content += f"\n\n[Перейти к заявке]({full_url})"
+        NotificationModel.objects.create(user=user, content=content)
 
     def _mark_memo_as_agreed(self, memo):
         memo.status = MemosStatusChoices.TRANSFERRED_PAYMENT
