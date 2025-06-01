@@ -6,7 +6,6 @@ from app.models import TimestampedModel
 from notifications.choices import NotificationStatusChoices
 
 
-
 class NotificationModel(TimestampedModel):
     user = models.ForeignKey(
         to="users.User",
@@ -32,4 +31,4 @@ class NotificationModel(TimestampedModel):
 def send_notification(sender, instance, created, **kwargs):
     from notifications.tasks import notification_task
     if created:
-        notification_task.apply_async(args=(instance.id, ), countdown=1)
+        notification_task.apply_async(args=(instance.id,), countdown=1)

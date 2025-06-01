@@ -174,6 +174,8 @@ class DecisionSerializer(serializers.ModelSerializer):
         if self.instance.stage == MemoAgreementStageChoices.CREATED:
             raise serializers.ValidationError("Нельзя принимать решение на этапе создания.")
         if self.instance.stage == MemoAgreementStageChoices.AGREEMENT:
+            if self.instance.decision == decision:
+                raise serializers.ValidationError("Вы уже приняли это решение.")
             if self.instance.memo.status == MemosStatusChoices.AGREEMENT and decision not in [
                 MemoAgreementDecisionChoices.SUBMIT_PAYMENT,
                 MemoAgreementDecisionChoices.REJECT,
@@ -181,14 +183,20 @@ class DecisionSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     "Нельзя принимать решение, если служебная записка не на этапе согласования.")
         if self.instance.stage == MemoAgreementStageChoices.FAMILIARIZATION:
+            if self.instance.decision == decision:
+                raise serializers.ValidationError("Вы уже приняли это решение.")
             if self.instance.memo.status == MemosStatusChoices.AGREEMENT and decision != MemoAgreementDecisionChoices.FAMILIARIZATION:
                 raise serializers.ValidationError(
                     "Нельзя принимать решение, если служебная записка не на этапе ознакомления.")
         if self.instance.stage == MemoAgreementStageChoices.PAYMENT_CONFIRMATION:
+            if self.instance.decision == decision:
+                raise serializers.ValidationError("Вы уже приняли это решение.")
             if self.instance.memo.status == MemosStatusChoices.TRANSFERRED_PAYMENT and decision != MemoAgreementDecisionChoices.CONFIRM_PAYMENT:
                 raise serializers.ValidationError(
                     "Нельзя принимать решение, если служебная записка не на этапе перевода платежа.")
         if self.instance.stage == MemoAgreementStageChoices.WAITING_DOCUMENTS:
+            if self.instance.decision == decision:
+                raise serializers.ValidationError("Вы уже приняли это решение.")
             if self.instance.memo.status == MemosStatusChoices.WAITING_DOCUMENTS and decision != MemoAgreementDecisionChoices.GET_DOCUMENTS:
                 raise serializers.ValidationError(
                     "Нельзя принимать решение, если служебная записка не на этапе ожидания документов.")
