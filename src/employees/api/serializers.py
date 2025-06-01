@@ -76,6 +76,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
             "start_of_work",
             "is_top"
         )
+        extra_kwargs = {"telegram": {"required": True}}
 
     def create(self, validated_data):
         try:

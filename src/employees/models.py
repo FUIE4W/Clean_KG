@@ -26,7 +26,7 @@ class EmployeeModel(TimestampedModel):
     phone = models.CharField(max_length=20, verbose_name=_("Телефон"))
     address = models.TextField(verbose_name=_("Адрес проживания"))
     position = models.CharField(max_length=255, verbose_name=_("Должность"))
-    telegram = models.CharField(max_length=255, verbose_name=_("Telegram"), blank=True, null=True)
+    telegram = models.CharField(max_length=255, verbose_name=_("Telegram"), blank=True, null=True, unique=True)
     role = models.CharField(max_length=50, choices=EmployeeRoleChoices.choices, verbose_name=_("Роль"))
     work_experience = models.PositiveIntegerField(verbose_name=_("Опыт работы"), default=0)
     start_of_work = models.DateField(verbose_name=_("Дата начала работы"))
