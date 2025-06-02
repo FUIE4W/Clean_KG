@@ -2,6 +2,7 @@ from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils.translation import gettext_lazy as _
+
 from app.models import TimestampedModel
 from notifications.choices import NotificationStatusChoices
 
@@ -30,5 +31,6 @@ class NotificationModel(TimestampedModel):
 @receiver(post_save, sender=NotificationModel)
 def send_notification(sender, instance, created, **kwargs):
     from notifications.tasks import notification_task
+
     if created:
         notification_task.apply_async(args=(instance.id,), countdown=1)

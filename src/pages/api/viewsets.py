@@ -5,9 +5,6 @@ from pages.api import serializers
 from pages.models import MainPageModel
 
 
-class MainPageViewSet(
-    mixins.ListModelMixin,
-    GenericViewSet
-):
+class MainPageViewSet(mixins.ListModelMixin, GenericViewSet):
     queryset = MainPageModel.objects.all()
     serializer_class = serializers.MainPageSerializer

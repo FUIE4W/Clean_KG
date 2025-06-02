@@ -7,24 +7,37 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0001_initial'),
+        ("companies", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='FaqModel',
+            name="FaqModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('question', models.CharField(max_length=255, verbose_name='Вопрос')),
-                ('answer', models.TextField(verbose_name='Ответ')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='faqs', to='companies.companymodel', verbose_name='Компания')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("question", models.CharField(max_length=255, verbose_name="Вопрос")),
+                ("answer", models.TextField(verbose_name="Ответ")),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="faqs",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Вопрос и ответ',
-                'verbose_name_plural': 'Вопросы и ответы',
-                'db_table': 'faqs',
+                "verbose_name": "Вопрос и ответ",
+                "verbose_name_plural": "Вопросы и ответы",
+                "db_table": "faqs",
             },
         ),
     ]

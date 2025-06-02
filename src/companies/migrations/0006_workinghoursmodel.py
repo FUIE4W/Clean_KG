@@ -7,24 +7,58 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0005_companyservicemodel'),
+        ("companies", "0005_companyservicemodel"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='WorkingHoursModel',
+            name="WorkingHoursModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('day', models.CharField(choices=[('monday', 'Понедельник'), ('tuesday', 'Вторник'), ('wednesday', 'Среда'), ('thursday', 'Четверг'), ('friday', 'Пятница'), ('saturday', 'Суббота'), ('sunday', 'Воскресенье')], max_length=10, verbose_name='День')),
-                ('start_time', models.TimeField(blank=True, null=True, verbose_name='Время начала')),
-                ('end_time', models.TimeField(blank=True, null=True, verbose_name='Время окончания')),
-                ('is_closed', models.BooleanField(default=False)),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='working_hours', to='companies.companymodel', verbose_name='Компания')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                (
+                    "day",
+                    models.CharField(
+                        choices=[
+                            ("monday", "Понедельник"),
+                            ("tuesday", "Вторник"),
+                            ("wednesday", "Среда"),
+                            ("thursday", "Четверг"),
+                            ("friday", "Пятница"),
+                            ("saturday", "Суббота"),
+                            ("sunday", "Воскресенье"),
+                        ],
+                        max_length=10,
+                        verbose_name="День",
+                    ),
+                ),
+                (
+                    "start_time",
+                    models.TimeField(blank=True, null=True, verbose_name="Время начала"),
+                ),
+                (
+                    "end_time",
+                    models.TimeField(blank=True, null=True, verbose_name="Время окончания"),
+                ),
+                ("is_closed", models.BooleanField(default=False)),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="working_hours",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Рабочее время',
-                'verbose_name_plural': 'Рабочее время',
-                'db_table': 'working_hours',
+                "verbose_name": "Рабочее время",
+                "verbose_name_plural": "Рабочее время",
+                "db_table": "working_hours",
             },
         ),
     ]

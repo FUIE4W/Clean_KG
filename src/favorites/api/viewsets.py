@@ -1,8 +1,8 @@
-from rest_framework import viewsets, mixins
+from rest_framework import mixins, viewsets
 from rest_framework.permissions import IsAuthenticated
 
-from favorites.api import serializers
 from app.api.viewsets import ResponseWithRetrieveSerializerMixin
+from favorites.api import serializers
 from favorites.api.filters import FavoriteFilter
 from favorites.models import FavoriteModel
 
@@ -12,7 +12,8 @@ class FavoriteViewSet(
     mixins.CreateModelMixin,
     mixins.DestroyModelMixin,
     ResponseWithRetrieveSerializerMixin,
-    viewsets.GenericViewSet):
+    viewsets.GenericViewSet,
+):
     permission_classes = [IsAuthenticated]
     serializer_class = serializers.FavoriteSerializer
     queryset = FavoriteModel.objects.all()

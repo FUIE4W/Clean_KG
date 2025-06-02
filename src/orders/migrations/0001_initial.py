@@ -9,27 +9,76 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('employees', '0004_alter_employeemodel_inn'),
-        ('reservation', '0006_reservationmodel_closed_unsuccessfully_description'),
+        ("employees", "0004_alter_employeemodel_inn"),
+        ("reservation", "0006_reservationmodel_closed_unsuccessfully_description"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='OrderModel',
+            name="OrderModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('status', models.CharField(choices=[('in_processing', 'В работе'), ('transferred_brigade', 'Передан бригаде'), ('execution', 'На исполнение'), ('completed', 'Завершен'), ('successfully_completed', 'Успешно завершен'), ('closed_unsuccessfully', 'Закрыт неуспешно')], default='in_processing', max_length=50, verbose_name='Статус')),
-                ('closed_unsuccessfully_description', models.TextField(blank=True, null=True, verbose_name='Причина закрытия')),
-                ('foreman', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='foreman_orders', to='employees.employeemodel', verbose_name='Бригадир')),
-                ('performers', models.ManyToManyField(blank=True, related_name='order_performers', to='employees.employeemodel', verbose_name='Исполнители')),
-                ('reservation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='orders', to='reservation.reservationmodel', verbose_name='Бронирование')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("in_processing", "В работе"),
+                            ("transferred_brigade", "Передан бригаде"),
+                            ("execution", "На исполнение"),
+                            ("completed", "Завершен"),
+                            ("successfully_completed", "Успешно завершен"),
+                            ("closed_unsuccessfully", "Закрыт неуспешно"),
+                        ],
+                        default="in_processing",
+                        max_length=50,
+                        verbose_name="Статус",
+                    ),
+                ),
+                (
+                    "closed_unsuccessfully_description",
+                    models.TextField(blank=True, null=True, verbose_name="Причина закрытия"),
+                ),
+                (
+                    "foreman",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="foreman_orders",
+                        to="employees.employeemodel",
+                        verbose_name="Бригадир",
+                    ),
+                ),
+                (
+                    "performers",
+                    models.ManyToManyField(
+                        blank=True,
+                        related_name="order_performers",
+                        to="employees.employeemodel",
+                        verbose_name="Исполнители",
+                    ),
+                ),
+                (
+                    "reservation",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="orders",
+                        to="reservation.reservationmodel",
+                        verbose_name="Бронирование",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Заказ',
-                'verbose_name_plural': 'Заказы',
-                'db_table': 'orders',
+                "verbose_name": "Заказ",
+                "verbose_name_plural": "Заказы",
+                "db_table": "orders",
             },
         ),
     ]

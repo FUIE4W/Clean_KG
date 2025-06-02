@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from app.admin import ModelAdmin
 from notifications.models import NotificationModel
 

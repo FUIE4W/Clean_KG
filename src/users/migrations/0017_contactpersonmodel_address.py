@@ -7,13 +7,20 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0016_alter_user_telegram'),
+        ("users", "0016_alter_user_telegram"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='contactpersonmodel',
-            name='address',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='address_contact_persons', to='users.addressmodel', verbose_name='Адрес'),
+            model_name="contactpersonmodel",
+            name="address",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="address_contact_persons",
+                to="users.addressmodel",
+                verbose_name="Адрес",
+            ),
         ),
     ]

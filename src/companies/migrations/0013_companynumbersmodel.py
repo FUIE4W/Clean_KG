@@ -7,24 +7,37 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0012_alter_companyservicemodel_service'),
+        ("companies", "0012_alter_companyservicemodel_service"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='CompanyNumbersModel',
+            name="CompanyNumbersModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('phone_number', models.CharField(max_length=255, verbose_name='Телефон')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='company_numbers', to='companies.companymodel', verbose_name='Компания')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("phone_number", models.CharField(max_length=255, verbose_name="Телефон")),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="company_numbers",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Номер компании',
-                'verbose_name_plural': 'Номера компаний',
-                'db_table': 'company_numbers',
-                'unique_together': {('company', 'phone_number')},
+                "verbose_name": "Номер компании",
+                "verbose_name_plural": "Номера компаний",
+                "db_table": "company_numbers",
+                "unique_together": {("company", "phone_number")},
             },
         ),
     ]

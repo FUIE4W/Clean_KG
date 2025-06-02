@@ -6,7 +6,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://api.clean.kg",
     "https://api.clean.kg",
     "https://front.clean.kg",
-    "https://*.front.clean.kg"
+    "https://*.front.clean.kg",
 ]
 # CORS_ALLOWED_ORIGINS = [
 #     "http://localhost:3000",

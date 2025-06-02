@@ -1,20 +1,20 @@
 from django.db import IntegrityError
-from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
-from taggit.serializers import TagListSerializerField, TaggitSerializer
+from rest_framework import serializers
+from taggit.serializers import TaggitSerializer, TagListSerializerField
 
 from chain_of_agreement.models import ChainOfAgreementModel, ChainOfAgreementStageModel
 from companies.models import (
     CompanyModel,
-    FaqModel,
-    SocialNetworkModel,
-    GalleryModel,
-    CompanyServiceModel,
-    WorkingHoursModel,
-    CounterPartyModel,
     CompanyNumbersModel,
+    CompanyServiceModel,
+    CounterPartyModel,
+    FaqModel,
+    GalleryModel,
+    SocialNetworkModel,
+    WorkingHoursModel,
 )
-from directories.api.serializers import TypeOfRoomSerializer, CitySerializer, ServiceSerializer
+from directories.api.serializers import CitySerializer, ServiceSerializer, TypeOfRoomSerializer
 from directories.models import CategoryModel
 from employees.choices import EmployeeRoleChoices
 from employees.models import EmployeeModel
@@ -23,7 +23,7 @@ from orders.models import OrderModel
 from reservation.api.serializers import ReservationCompanySerializer
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.api.serializers import ContactPersonSerializer, AddressSerializer
+from users.api.serializers import AddressSerializer, ContactPersonSerializer
 from users.models import AddressModel
 
 
@@ -36,8 +36,7 @@ class CompanyNumbersSerializer(serializers.ModelSerializer):
         try:
             return CompanyNumbersModel.objects.create(**validated_data)
         except IntegrityError:
-            raise serializers.ValidationError(
-                _("Номер компании уже существует."))
+            raise serializers.ValidationError(_("Номер компании уже существует."))
 
 
 class CompanySerializer(serializers.ModelSerializer):
@@ -110,7 +109,8 @@ class CompanyCreateServiceSerializer(serializers.ModelSerializer):
                 return CompanyServiceModel.objects.create(**validated_data)
             except IntegrityError:
                 raise serializers.ValidationError(
-                    _("Услуга компании с такими значениями полей Компания и Услуга уже существует."))
+                    _("Услуга компании с такими значениями полей Компания и Услуга уже существует.")
+                )
 
 
 class CompanyUpdateServiceSerializer(serializers.ModelSerializer):
@@ -141,7 +141,7 @@ class WorkingHoursCreateSerializer(serializers.ModelSerializer):
         fields = ("id", "day", "start_time", "end_time", "is_closed")
 
     def validate(self, data):
-        if data['end_time'] <= data['start_time']:
+        if data["end_time"] <= data["start_time"]:
             raise serializers.ValidationError(_("Укажите время окончания больше чем время начала"))
         return data
 
@@ -149,7 +149,9 @@ class WorkingHoursCreateSerializer(serializers.ModelSerializer):
         try:
             return WorkingHoursModel.objects.create(**validated_data)
         except IntegrityError:
-            raise serializers.ValidationError(_("Рабочее время с таким значениями День уже существует."))
+            raise serializers.ValidationError(
+                _("Рабочее время с таким значениями День уже существует.")
+            )
 
 
 class WorkingHoursUpdateSerializer(serializers.ModelSerializer):
@@ -158,7 +160,7 @@ class WorkingHoursUpdateSerializer(serializers.ModelSerializer):
         fields = ("id", "start_time", "end_time", "is_closed")
 
     def validate(self, data):
-        if data['end_time'] <= data['start_time']:
+        if data["end_time"] <= data["start_time"]:
             raise serializers.ValidationError(_("Укажите время окончания больше чем время начала"))
         return data
 
@@ -168,7 +170,7 @@ class EmployeeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = EmployeeModel
-        fields = ('id', 'first_name', 'last_name', 'avatar', 'is_favorite')
+        fields = ("id", "first_name", "last_name", "avatar", "is_favorite")
 
     def get_is_favorite(self, obj):
         request = self.context.get("request")
@@ -197,7 +199,7 @@ class CounterPartySerializer(serializers.ModelSerializer):
             "patronymic",
             "work",
             "position",
-            "main_area_activity"
+            "main_area_activity",
         )
 
 
@@ -219,7 +221,7 @@ class CounterPartyCreateSerializer(serializers.ModelSerializer):
             "patronymic",
             "work",
             "position",
-            "main_area_activity"
+            "main_area_activity",
         )
 
     def create(self, validated_data):
@@ -227,7 +229,8 @@ class CounterPartyCreateSerializer(serializers.ModelSerializer):
             return CounterPartyModel.objects.create(**validated_data)
         except IntegrityError:
             raise serializers.ValidationError(
-                _("Контрагент с таким ИНН уже существует в этой компании."))
+                _("Контрагент с таким ИНН уже существует в этой компании.")
+            )
 
 
 class CounterPartyUpdateSerializer(serializers.ModelSerializer):
@@ -250,7 +253,7 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
             "patronymic",
             "work",
             "position",
-            "main_area_activity"
+            "main_area_activity",
         )
 
     def validate(self, data):
@@ -261,7 +264,7 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
         return data
 
     def validate_inn(self, value):
-        request = self.context.get('request')
+        request = self.context.get("request")
         company = self.instance.company if self.instance else None
 
         if not company and request:
@@ -275,9 +278,9 @@ class CounterPartyUpdateSerializer(serializers.ModelSerializer):
                 qs = qs.exclude(pk=self.instance.pk)
 
             if qs.exists():
-                raise serializers.ValidationError({
-                    'inn': "Контрагент с таким ИНН уже существует в этой компании."
-                })
+                raise serializers.ValidationError(
+                    {"inn": "Контрагент с таким ИНН уже существует в этой компании."}
+                )
 
         return value
 
@@ -293,13 +296,28 @@ class CompanyCategorySerializer(serializers.ModelSerializer):
 class FaqSerializer(serializers.ModelSerializer):
     class Meta:
         model = FaqModel
-        fields = ("id", "question_ru", "question_ky", "question_en", "answer_ru", "answer_ky", "answer_en")
+        fields = (
+            "id",
+            "question_ru",
+            "question_ky",
+            "question_en",
+            "answer_ru",
+            "answer_ky",
+            "answer_en",
+        )
 
 
 class CompanyReservationServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "service", "cleaning_area", "discount_currency", "discount_percentage", "complexity_factor")
+        fields = (
+            "id",
+            "service",
+            "cleaning_area",
+            "discount_currency",
+            "discount_percentage",
+            "complexity_factor",
+        )
 
 
 class CompanyReservationListServiceSerializer(serializers.ModelSerializer):
@@ -325,7 +343,7 @@ class CompanyReservationListSerializer(serializers.ModelSerializer):
             "last_name",
             "patronymic",
             "status",
-            "price"
+            "price",
         )
 
     def get_status(self, obj):
@@ -403,7 +421,14 @@ class CompanyReservationRouteMovementSerializer:
 class CompanyReservationServiceUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
-        fields = ("id", "service", "cleaning_area", "discount_currency", "discount_percentage", "complexity_factor")
+        fields = (
+            "id",
+            "service",
+            "cleaning_area",
+            "discount_currency",
+            "discount_percentage",
+            "complexity_factor",
+        )
 
 
 class CompanyReservationAddressUpdateSerializer(serializers.ModelSerializer):
@@ -455,7 +480,7 @@ class CompanyReservationOrderListSerializer(serializers.ModelSerializer):
             "first_name",
             "last_name",
             "patronymic",
-            "price"
+            "price",
         )
 
 
@@ -503,11 +528,7 @@ class CompanyOrderClosedUnsuccessfullySerializer(serializers.ModelSerializer):
 class ChainOfAgreementStageSerializer(serializers.ModelSerializer):
     class Meta:
         model = ChainOfAgreementStageModel
-        fields = (
-            "id",
-            "agreement_by",
-            "amount"
-        )
+        fields = ("id", "agreement_by", "amount")
 
 
 class ChainOfAgreementCreateSerializer(serializers.ModelSerializer):
@@ -527,14 +548,19 @@ class ChainOfAgreementCreateSerializer(serializers.ModelSerializer):
 
     def validate_chain_of_agreement_stages(self, value):
         if len(value) == 1 and value[0].get("amount"):
-            raise serializers.ValidationError(_("Нельзя указывать сумму, если только один этап согласования."))
+            raise serializers.ValidationError(
+                _("Нельзя указывать сумму, если только один этап согласования.")
+            )
         if len(value) >= 2:
             for idx, stage in enumerate(value, start=1):
                 if idx == 1 and stage.get("amount"):
-                    raise serializers.ValidationError(_(f"Нельзя указывать сумму для этапа №{idx}."))
+                    raise serializers.ValidationError(
+                        _(f"Нельзя указывать сумму для этапа №{idx}.")
+                    )
                 if idx == 2 and not stage.get("amount"):
-                    raise serializers.ValidationError(_(
-                        f"Необходимо указать сумму для этапа №{idx}, если этапов больше двух."))
+                    raise serializers.ValidationError(
+                        _(f"Необходимо указать сумму для этапа №{idx}, если этапов больше двух.")
+                    )
         return value
 
     def validate_accountant(self, value):
@@ -552,7 +578,9 @@ class ChainOfAgreementCreateSerializer(serializers.ModelSerializer):
         chain_of_agreement = ChainOfAgreementModel.objects.create(**validated_data)
         for idx, stage_data in enumerate(chain_of_agreement_stages_data, start=1):
             stage_data["order"] = idx
-            ChainOfAgreementStageModel.objects.create(chain_of_agreement=chain_of_agreement, **stage_data)
+            ChainOfAgreementStageModel.objects.create(
+                chain_of_agreement=chain_of_agreement, **stage_data
+            )
         return chain_of_agreement
 
 
@@ -632,25 +660,24 @@ class ChainOfAgreementRetrieveSerializer(serializers.ModelSerializer):
             "familiarizer",
             "accountant",
             "closed_by",
-            "chain_of_agreement_stages"
+            "chain_of_agreement_stages",
         )
 
 
 class ChainOfAgreementStageCreateUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ChainOfAgreementStageModel
-        fields = (
-            "id",
-            "agreement_by",
-            "amount"
-        )
+        fields = ("id", "agreement_by", "amount")
 
     def validate(self, attrs):
         if self.instance is None:
-            chain_of_agreement_id = self.context["request"].parser_context["kwargs"].get("chain_of_agreement_id")
+            chain_of_agreement_id = (
+                self.context["request"].parser_context["kwargs"].get("chain_of_agreement_id")
+            )
             if chain_of_agreement_id:
                 count_stages = ChainOfAgreementStageModel.objects.filter(
-                    chain_of_agreement_id=chain_of_agreement_id).count()
+                    chain_of_agreement_id=chain_of_agreement_id
+                ).count()
             if count_stages == 0 and attrs.get("amount"):
                 raise serializers.ValidationError(
                     {"amount": _("Нельзя указывать сумму для первого этапа согласования.")}
@@ -663,7 +690,12 @@ class ChainOfAgreementStageCreateUpdateSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {"amount": _("Нельзя указывать сумму для первого этапа согласования.")}
             )
-        if self.instance and self.instance.order == 2 and not self.instance.amount and not attrs.get("amount"):
+        if (
+            self.instance
+            and self.instance.order == 2
+            and not self.instance.amount
+            and not attrs.get("amount")
+        ):
             raise serializers.ValidationError(
                 {"amount": _("Необходимо указать сумму для второго этапа согласования.")}
             )

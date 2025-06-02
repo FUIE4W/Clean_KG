@@ -1,17 +1,17 @@
 from django_filters import rest_framework as filters
 
-from directories.models import ServiceModel, CategoryModel
+from directories.models import CategoryModel, ServiceModel
 
 
 class ServiceFilter(filters.FilterSet):
-    category = filters.CharFilter(method='filter_by_category')
+    category = filters.CharFilter(method="filter_by_category")
 
     class Meta:
         model = ServiceModel
-        fields = ['category']
+        fields = ["category"]
 
     def filter_by_category(self, queryset, name, value):
-        lookup = '__'.join(['category_id', 'in'])
+        lookup = "__".join(["category_id", "in"])
         if value:
             categories = CategoryModel.objects.filter(pk=value)
             categories_ids = []

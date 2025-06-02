@@ -5,15 +5,15 @@ from favorites.models import FavoriteModel
 
 
 class FavoriteFilter(filters.FilterSet):
-    type = filters.ChoiceFilter(method='filter_by_type', choices=FavoriteChoices.choices)
+    type = filters.ChoiceFilter(method="filter_by_type", choices=FavoriteChoices.choices)
 
     class Meta:
         model = FavoriteModel
-        fields = ['type']
+        fields = ["type"]
 
     def filter_by_type(self, queryset, name, value):
-        if value == 'company':
+        if value == "company":
             return queryset.filter(company__isnull=False)
-        elif value == 'employee':
+        elif value == "employee":
             return queryset.filter(employee__isnull=False)
         return queryset

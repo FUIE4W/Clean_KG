@@ -7,14 +7,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0012_ordertypemodel_typeofappealmodel'),
-        ('reservation', '0001_initial'),
+        ("directories", "0012_ordertypemodel_typeofappealmodel"),
+        ("reservation", "0001_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reservationmodel',
-            name='type_of_room',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='reservations', to='directories.typeofroommodel', verbose_name='Тип помещения'),
+            model_name="reservationmodel",
+            name="type_of_room",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="reservations",
+                to="directories.typeofroommodel",
+                verbose_name="Тип помещения",
+            ),
         ),
     ]

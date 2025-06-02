@@ -7,7 +7,9 @@ app_name = "users"
 
 router = SimpleRouter()
 router.register("addresses", viewsets.AddressViewSet, "addresses")
-router.register("(?P<address_id>[^/.]+)/contact-persons", viewsets.ContactPersonViewSet, "contact-persons")
+router.register(
+    "(?P<address_id>[^/.]+)/contact-persons", viewsets.ContactPersonViewSet, "contact-persons"
+)
 urlpatterns = [
     path("", include(router.urls)),
     path("me/", viewsets.SelfView.as_view()),
@@ -19,5 +21,5 @@ urlpatterns = [
     path("activate/otp/", viewsets.ActivationOtpView.as_view()),
     path("telegram-user/", viewsets.TelegramUserView.as_view()),
     path("change-password/", viewsets.PasswordChangeView.as_view()),
-    path("current-password-change/", viewsets.CurrentPasswordChangeView.as_view())
+    path("current-password-change/", viewsets.CurrentPasswordChangeView.as_view()),
 ]

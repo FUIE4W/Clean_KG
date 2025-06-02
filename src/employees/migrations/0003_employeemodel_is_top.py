@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('employees', '0002_employeemodel_blacklist_reason_and_more'),
+        ("employees", "0002_employeemodel_blacklist_reason_and_more"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='employeemodel',
-            name='is_top',
-            field=models.BooleanField(default=False, verbose_name='Топ сотрудник'),
+            model_name="employeemodel",
+            name="is_top",
+            field=models.BooleanField(default=False, verbose_name="Топ сотрудник"),
         ),
     ]

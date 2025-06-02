@@ -1,12 +1,10 @@
+from django.urls import include, path
 from rest_framework.routers import SimpleRouter
-
-from django.urls import include
-from django.urls import path
 
 from orders.api import viewsets
 
 router = SimpleRouter()
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path("", include(router.urls)),
 ]

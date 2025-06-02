@@ -6,13 +6,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('employees', '0004_alter_employeemodel_inn'),
+        ("employees", "0004_alter_employeemodel_inn"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='employeemodel',
-            name='role',
-            field=models.CharField(choices=[('employee', 'Сотрудник'), ('executor', 'Исполнитель'), ('accountant', 'Бухгалтер')], max_length=50, verbose_name='Роль'),
+            model_name="employeemodel",
+            name="role",
+            field=models.CharField(
+                choices=[
+                    ("employee", "Сотрудник"),
+                    ("executor", "Исполнитель"),
+                    ("accountant", "Бухгалтер"),
+                ],
+                max_length=50,
+                verbose_name="Роль",
+            ),
         ),
     ]

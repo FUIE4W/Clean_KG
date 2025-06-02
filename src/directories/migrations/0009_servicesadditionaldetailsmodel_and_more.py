@@ -7,47 +7,74 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0008_categorymodel_additionally'),
+        ("directories", "0008_categorymodel_additionally"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ServicesAdditionalDetailsModel',
+            name="ServicesAdditionalDetailsModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('description', models.TextField(blank=True, null=True, verbose_name='Описание')),
-                ('description_ru', models.TextField(blank=True, null=True, verbose_name='Описание')),
-                ('description_ky', models.TextField(blank=True, null=True, verbose_name='Описание')),
-                ('description_en', models.TextField(blank=True, null=True, verbose_name='Описание')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("description", models.TextField(blank=True, null=True, verbose_name="Описание")),
+                (
+                    "description_ru",
+                    models.TextField(blank=True, null=True, verbose_name="Описание"),
+                ),
+                (
+                    "description_ky",
+                    models.TextField(blank=True, null=True, verbose_name="Описание"),
+                ),
+                (
+                    "description_en",
+                    models.TextField(blank=True, null=True, verbose_name="Описание"),
+                ),
             ],
             options={
-                'verbose_name': 'Дополнительная деталь услуг',
-                'verbose_name_plural': 'Дополнительные детали услуг',
-                'db_table': 'services_additional_details',
+                "verbose_name": "Дополнительная деталь услуг",
+                "verbose_name_plural": "Дополнительные детали услуг",
+                "db_table": "services_additional_details",
             },
         ),
         migrations.CreateModel(
-            name='ServicesAdditionalDetailsSelectionModel',
+            name="ServicesAdditionalDetailsSelectionModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('additional_details', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='services', to='directories.servicesadditionaldetailsmodel', verbose_name='Услуги и дополнительные детали выбора')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                (
+                    "additional_details",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="services",
+                        to="directories.servicesadditionaldetailsmodel",
+                        verbose_name="Услуги и дополнительные детали выбора",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Выбор дополнительной детали',
-                'verbose_name_plural': 'Выборы дополнительных деталей',
-                'db_table': 'services_additional_details_selection',
+                "verbose_name": "Выбор дополнительной детали",
+                "verbose_name_plural": "Выборы дополнительных деталей",
+                "db_table": "services_additional_details_selection",
             },
         ),
     ]

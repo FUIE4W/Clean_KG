@@ -6,13 +6,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('memos', '0003_memoagreementmodel'),
+        ("memos", "0003_memoagreementmodel"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='memoagreementmodel',
-            name='stage',
-            field=models.CharField(blank=True, choices=[('created', 'Создан'), ('familiarization', 'Ознакомление'), ('agreement', 'Согласование'), ('payment_confirmation', 'Подтверждение оплаты'), ('waiting_documents', 'Ожидание документов')], max_length=50, null=True, verbose_name='Этап согласования'),
+            model_name="memoagreementmodel",
+            name="stage",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("created", "Создан"),
+                    ("familiarization", "Ознакомление"),
+                    ("agreement", "Согласование"),
+                    ("payment_confirmation", "Подтверждение оплаты"),
+                    ("waiting_documents", "Ожидание документов"),
+                ],
+                max_length=50,
+                null=True,
+                verbose_name="Этап согласования",
+            ),
         ),
     ]

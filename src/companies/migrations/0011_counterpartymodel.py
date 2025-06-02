@@ -7,30 +7,76 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0010_companyservicemodel_typeof_rooms'),
+        ("companies", "0010_companyservicemodel_typeof_rooms"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='CounterPartyModel',
+            name="CounterPartyModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('type_counterparty', models.CharField(choices=[('legal_entity', 'Юридическое лицо'), ('individual', 'Физическое лицо')], default='individual', max_length=12, verbose_name='Тип контрагента')),
-                ('inn', models.IntegerField(help_text='Введите 14 чисел', verbose_name='ИНН')),
-                ('organization_name', models.CharField(max_length=255, verbose_name='Название организаций')),
-                ('phone', models.CharField(blank=True, max_length=255, null=True, verbose_name='Телефон')),
-                ('field_activity', models.CharField(max_length=255, verbose_name='Основная сфера деятельности')),
-                ('description', models.TextField(blank=True, max_length=255, null=True, verbose_name='Описание')),
-                ('is_blacklisted', models.BooleanField(blank=True, default=False, verbose_name='В черном списке')),
-                ('blacklist_reason', models.TextField(blank=True, null=True, verbose_name='Причина почему в черном списке')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='counter_parties', to='companies.companymodel', verbose_name='Компания')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "type_counterparty",
+                    models.CharField(
+                        choices=[
+                            ("legal_entity", "Юридическое лицо"),
+                            ("individual", "Физическое лицо"),
+                        ],
+                        default="individual",
+                        max_length=12,
+                        verbose_name="Тип контрагента",
+                    ),
+                ),
+                ("inn", models.IntegerField(help_text="Введите 14 чисел", verbose_name="ИНН")),
+                (
+                    "organization_name",
+                    models.CharField(max_length=255, verbose_name="Название организаций"),
+                ),
+                (
+                    "phone",
+                    models.CharField(blank=True, max_length=255, null=True, verbose_name="Телефон"),
+                ),
+                (
+                    "field_activity",
+                    models.CharField(max_length=255, verbose_name="Основная сфера деятельности"),
+                ),
+                (
+                    "description",
+                    models.TextField(
+                        blank=True, max_length=255, null=True, verbose_name="Описание"
+                    ),
+                ),
+                (
+                    "is_blacklisted",
+                    models.BooleanField(blank=True, default=False, verbose_name="В черном списке"),
+                ),
+                (
+                    "blacklist_reason",
+                    models.TextField(
+                        blank=True, null=True, verbose_name="Причина почему в черном списке"
+                    ),
+                ),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="counter_parties",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Контрагент',
-                'verbose_name_plural': 'Контрагент',
-                'db_table': 'counter_parties',
+                "verbose_name": "Контрагент",
+                "verbose_name_plural": "Контрагент",
+                "db_table": "counter_parties",
             },
         ),
     ]

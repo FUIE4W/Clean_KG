@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0011_alter_addressmodel_house_number'),
+        ("users", "0011_alter_addressmodel_house_number"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='chat_id',
-            field=models.CharField(blank=True, max_length=500, null=True, verbose_name='chat id'),
+            model_name="user",
+            name="chat_id",
+            field=models.CharField(blank=True, max_length=500, null=True, verbose_name="chat id"),
         ),
     ]

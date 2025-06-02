@@ -6,13 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0006_contactpersonmodel'),
+        ("users", "0006_contactpersonmodel"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='role',
-            field=models.CharField(choices=[('is_owner', 'is owner'), ('is_employee', 'is employee'), ('is_executor', 'is executor'), ('is_client', 'is client')], default='is_client', max_length=255, verbose_name='role'),
+            model_name="user",
+            name="role",
+            field=models.CharField(
+                choices=[
+                    ("is_owner", "is owner"),
+                    ("is_employee", "is employee"),
+                    ("is_executor", "is executor"),
+                    ("is_client", "is client"),
+                ],
+                default="is_client",
+                max_length=255,
+                verbose_name="role",
+            ),
         ),
     ]

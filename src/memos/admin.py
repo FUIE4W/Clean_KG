@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from app.admin import ModelAdmin
-from memos.models import MemosModel, MemoFileModel, MemoAgreementModel
+from memos.models import MemoAgreementModel, MemoFileModel, MemosModel
 
 
 class MemoFileInline(admin.TabularInline):

@@ -1,18 +1,19 @@
 from rest_framework import serializers
 from taggit.models import Tag
+
 from app.api.serializers import RecursiveField
 from directories.models import (
-    CityModel,
     CategoryModel,
-    ServiceModel,
+    CityModel,
+    ItemOfExpenditureModel,
     KeyModel,
     KeyValueModel,
-    TypeOfRoomModel,
+    OrderTypeModel,
+    ServiceModel,
     ServicesAdditionalDetailsModel,
     ServicesAdditionalDetailsSelectionModel,
     TypeOfAppealModel,
-    OrderTypeModel,
-    ItemOfExpenditureModel
+    TypeOfRoomModel,
 )
 
 
@@ -45,10 +46,10 @@ class ServiceAllSerializer(serializers.ModelSerializer):
         fields = ("id", "name_ru", "name_ky", "name_en", "icon", "min_price", "max_price")
 
     def get_min_price(self, obj):
-        return obj.company_services.all().order_by('price').first().price
+        return obj.company_services.all().order_by("price").first().price
 
     def get_max_price(self, obj):
-        return obj.company_services.all().order_by('-price').first().price
+        return obj.company_services.all().order_by("-price").first().price
 
 
 class TagSerializer(serializers.ModelSerializer):
@@ -60,7 +61,7 @@ class TagSerializer(serializers.ModelSerializer):
 class KeyValueSerializer(serializers.ModelSerializer):
     class Meta:
         model = KeyValueModel
-        fields = ('name_ru', 'name_ky', 'name_en')
+        fields = ("name_ru", "name_ky", "name_en")
 
 
 class TranslateSerializer(serializers.ModelSerializer):
@@ -68,7 +69,7 @@ class TranslateSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = KeyModel
-        fields = ('id', 'name', 'key_values')
+        fields = ("id", "name", "key_values")
 
 
 class TypeOfRoomSerializer(serializers.ModelSerializer):
@@ -96,7 +97,7 @@ class ServicesAdditionalDetailsSerializer(serializers.ModelSerializer):
             "description_ru",
             "description_ky",
             "description_en",
-            "selections"
+            "selections",
         )
 
 

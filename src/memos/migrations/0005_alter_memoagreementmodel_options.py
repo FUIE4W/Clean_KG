@@ -6,12 +6,16 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('memos', '0004_alter_memoagreementmodel_stage'),
+        ("memos", "0004_alter_memoagreementmodel_stage"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='memoagreementmodel',
-            options={'ordering': ('-created',), 'verbose_name': 'Согласование служебной записки', 'verbose_name_plural': 'Согласования служебных записок'},
+            name="memoagreementmodel",
+            options={
+                "ordering": ("-created",),
+                "verbose_name": "Согласование служебной записки",
+                "verbose_name_plural": "Согласования служебных записок",
+            },
         ),
     ]

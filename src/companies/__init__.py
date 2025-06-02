@@ -1,1 +1,1 @@
-default_app_config = 'companies.apps.CompaniesConfig'
+default_app_config = "companies.apps.CompaniesConfig"

@@ -6,18 +6,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('reservation', '0003_reservationmodel_additionally'),
+        ("reservation", "0003_reservationmodel_additionally"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reservationmodel',
-            name='acceptance',
-            field=models.BooleanField(blank=True, null=True, verbose_name='Принятие'),
+            model_name="reservationmodel",
+            name="acceptance",
+            field=models.BooleanField(blank=True, null=True, verbose_name="Принятие"),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='agreement',
-            field=models.BooleanField(blank=True, null=True, verbose_name='Согласие'),
+            model_name="reservationmodel",
+            name="agreement",
+            field=models.BooleanField(blank=True, null=True, verbose_name="Согласие"),
         ),
     ]

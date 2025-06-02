@@ -8,22 +8,35 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('companies', '0009_rutag_rutaggeditem_alter_companymodel_equipment'),
+        ("companies", "0009_rutag_rutaggeditem_alter_companymodel_equipment"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='MainPageModel',
+            name="MainPageModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('companies', models.ManyToManyField(blank=True, related_name='main_page_companies', to='companies.companymodel', verbose_name='Промо')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "companies",
+                    models.ManyToManyField(
+                        blank=True,
+                        related_name="main_page_companies",
+                        to="companies.companymodel",
+                        verbose_name="Промо",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Главная страница',
-                'verbose_name_plural': 'Главная страница',
-                'db_table': 'main_page',
+                "verbose_name": "Главная страница",
+                "verbose_name_plural": "Главная страница",
+                "db_table": "main_page",
             },
         ),
     ]

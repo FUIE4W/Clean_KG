@@ -9,44 +9,109 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('companies', '0019_alter_companyservicemodel_typeof_rooms'),
-        ('employees', '0005_alter_employeemodel_role'),
+        ("companies", "0019_alter_companyservicemodel_typeof_rooms"),
+        ("employees", "0005_alter_employeemodel_role"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ChainOfAgreementModel',
+            name="ChainOfAgreementModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=255, verbose_name='Название')),
-                ('accountant', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='accountant_chain_of_agreements', to='employees.employeemodel', verbose_name='Бухгалтер')),
-                ('closed_by', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='closed_chain_of_agreements', to='employees.employeemodel', verbose_name='Закрывающие документы')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='chain_of_agreements', to='companies.companymodel', verbose_name='Компания')),
-                ('initiator', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='initiator_chain_of_agreements', to='employees.employeemodel', verbose_name='Инициатор')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=255, verbose_name="Название")),
+                (
+                    "accountant",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="accountant_chain_of_agreements",
+                        to="employees.employeemodel",
+                        verbose_name="Бухгалтер",
+                    ),
+                ),
+                (
+                    "closed_by",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="closed_chain_of_agreements",
+                        to="employees.employeemodel",
+                        verbose_name="Закрывающие документы",
+                    ),
+                ),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="chain_of_agreements",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
+                (
+                    "initiator",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="initiator_chain_of_agreements",
+                        to="employees.employeemodel",
+                        verbose_name="Инициатор",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Цепочка согласования',
-                'verbose_name_plural': 'Цепочки согласования',
-                'db_table': 'chain_of_agreements',
+                "verbose_name": "Цепочка согласования",
+                "verbose_name_plural": "Цепочки согласования",
+                "db_table": "chain_of_agreements",
             },
         ),
         migrations.CreateModel(
-            name='ChainOfAgreementStageModel',
+            name="ChainOfAgreementStageModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('order', models.PositiveIntegerField(default=0, verbose_name='Порядок')),
-                ('amount', models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True, verbose_name='Сумма')),
-                ('agreement_by', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='agreement_chain_of_agreements', to='employees.employeemodel', verbose_name='Согласующий')),
-                ('chain_of_agreement', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='chain_of_agreement_stages', to='chain_of_agreement.chainofagreementmodel', verbose_name='Цепочка согласования')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("order", models.PositiveIntegerField(default=0, verbose_name="Порядок")),
+                (
+                    "amount",
+                    models.DecimalField(
+                        blank=True, decimal_places=2, max_digits=10, null=True, verbose_name="Сумма"
+                    ),
+                ),
+                (
+                    "agreement_by",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="agreement_chain_of_agreements",
+                        to="employees.employeemodel",
+                        verbose_name="Согласующий",
+                    ),
+                ),
+                (
+                    "chain_of_agreement",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="chain_of_agreement_stages",
+                        to="chain_of_agreement.chainofagreementmodel",
+                        verbose_name="Цепочка согласования",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Этап цепочки согласования',
-                'verbose_name_plural': 'Этап цепочки согласования',
-                'db_table': 'chain_of_agreement_stages',
+                "verbose_name": "Этап цепочки согласования",
+                "verbose_name_plural": "Этап цепочки согласования",
+                "db_table": "chain_of_agreement_stages",
             },
         ),
     ]

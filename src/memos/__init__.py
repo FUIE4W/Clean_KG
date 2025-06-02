@@ -1,1 +1,1 @@
-default_app_config = 'memos.apps.MemosConfig'
+default_app_config = "memos.apps.MemosConfig"

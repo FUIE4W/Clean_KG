@@ -9,4 +9,4 @@ class MainPageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = MainPageModel
-        fields = '__all__'
+        fields = "__all__"

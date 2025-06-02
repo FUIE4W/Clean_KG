@@ -10,7 +10,7 @@ class IsOwnerCompany(BasePermission):
         return obj.company.owner == request.user
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
+        return CompanyModel.objects.get(pk=view.kwargs["company_id"]).owner == request.user
 
 
 class IsOwnerCompanyNumbers(BasePermission):
@@ -20,7 +20,7 @@ class IsOwnerCompanyNumbers(BasePermission):
 
     def has_permission(self, request, view):
         try:
-            return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
+            return CompanyModel.objects.get(pk=view.kwargs["company_id"]).owner == request.user
         except CompanyModel.DoesNotExist:
             return False
 
@@ -36,13 +36,19 @@ class IsCompanyReservationServicePermission(BasePermission):
         return obj.reservation.company.owner == request.user
 
     def has_permission(self, request, view):
-        return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).company.owner == request.user
+        return (
+            ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
+            == request.user
+        )
 
 
 class IsCompanyReservationAddressPermission(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:
-        return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).company.owner == request.user
+        return (
+            ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
+            == request.user
+        )
 
 
 class IsOwnerCompanyOrderPermission(BasePermission):
@@ -51,7 +57,7 @@ class IsOwnerCompanyOrderPermission(BasePermission):
         return obj.reservation.company.owner == request.user
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
+        return CompanyModel.objects.get(pk=view.kwargs["company_id"]).owner == request.user
 
 
 class IsOwnerCompanyChainOfAgreementPermission(BasePermission):
@@ -60,7 +66,7 @@ class IsOwnerCompanyChainOfAgreementPermission(BasePermission):
         return obj.company.owner == request.user
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(pk=view.kwargs['company_id']).owner == request.user
+        return CompanyModel.objects.get(pk=view.kwargs["company_id"]).owner == request.user
 
 
 class IsOwnerChainOfAgreementStagePermission(BasePermission):
@@ -69,4 +75,4 @@ class IsOwnerChainOfAgreementStagePermission(BasePermission):
         return obj.chain_of_agreement.company.owner == request.user
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(owner=view.kwargs['company_id']).owner == request.user
+        return CompanyModel.objects.get(owner=view.kwargs["company_id"]).owner == request.user

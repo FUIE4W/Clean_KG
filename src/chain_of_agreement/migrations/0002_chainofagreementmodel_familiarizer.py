@@ -7,14 +7,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('chain_of_agreement', '0001_initial'),
-        ('employees', '0005_alter_employeemodel_role'),
+        ("chain_of_agreement", "0001_initial"),
+        ("employees", "0005_alter_employeemodel_role"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='chainofagreementmodel',
-            name='familiarizer',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='familiarizer_chain_of_agreements', to='employees.employeemodel', verbose_name='Ознакомитель'),
+            model_name="chainofagreementmodel",
+            name="familiarizer",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="familiarizer_chain_of_agreements",
+                to="employees.employeemodel",
+                verbose_name="Ознакомитель",
+            ),
         ),
     ]

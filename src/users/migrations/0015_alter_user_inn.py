@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0014_user_whatsapp'),
+        ("users", "0014_user_whatsapp"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='inn',
-            field=models.CharField(blank=True, max_length=14, null=True, verbose_name='ИНН'),
+            model_name="user",
+            name="inn",
+            field=models.CharField(blank=True, max_length=14, null=True, verbose_name="ИНН"),
         ),
     ]

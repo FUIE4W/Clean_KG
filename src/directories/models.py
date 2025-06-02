@@ -37,12 +37,11 @@ class TypeOfRoomModel(TimestampedModel):
 class CategoryModel(MPTTModel, TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
     icon = models.FileField(upload_to=category_icon_upload_path, validators=[validate_svg])
-    parent = TreeForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children')
+    parent = TreeForeignKey(
+        "self", on_delete=models.CASCADE, null=True, blank=True, related_name="children"
+    )
     typeof_rooms = models.ManyToManyField(
-        TypeOfRoomModel,
-        related_name="categories",
-        verbose_name=_("Тип помещения"),
-        blank=True
+        TypeOfRoomModel, related_name="categories", verbose_name=_("Тип помещения"), blank=True
     )
     additionally = models.BooleanField(default=False, verbose_name=_("Дополнительно"))
 
@@ -57,15 +56,21 @@ class CategoryModel(MPTTModel, TimestampedModel):
 
 class ServiceModel(TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
-    icon = models.FileField(upload_to=service_icon_upload_path, validators=[validate_svg], null=True, blank=True)
+    icon = models.FileField(
+        upload_to=service_icon_upload_path, validators=[validate_svg], null=True, blank=True
+    )
     category = models.ForeignKey(
         CategoryModel,
         on_delete=models.CASCADE,
         related_name="services",
-        verbose_name=_("Категория")
+        verbose_name=_("Категория"),
     )
-    unit = models.CharField(max_length=255, choices=UnitChoices.choices, default=UnitChoices.M2,
-                            verbose_name=_('Единица измерения'))
+    unit = models.CharField(
+        max_length=255,
+        choices=UnitChoices.choices,
+        default=UnitChoices.M2,
+        verbose_name=_("Единица измерения"),
+    )
 
     class Meta:
         verbose_name = _("Услуга")
@@ -77,25 +82,25 @@ class ServiceModel(TimestampedModel):
 
 
 class KeyModel(models.Model):
-    name = models.CharField(max_length=255, verbose_name=_('Наименование'))
+    name = models.CharField(max_length=255, verbose_name=_("Наименование"))
 
     class Meta:
-        verbose_name = _('Ключ')
-        verbose_name_plural = _('Ключи')
+        verbose_name = _("Ключ")
+        verbose_name_plural = _("Ключи")
 
     def __str__(self):
         return self.name
 
 
 class KeyValueModel(models.Model):
-    key = models.OneToOneField(KeyModel, on_delete=models.CASCADE, related_name='key_values')
-    name_ru = models.TextField(verbose_name=_('Название на русском'))
-    name_ky = models.TextField(verbose_name=_('Название на кыргызском'))
-    name_en = models.TextField(verbose_name=_('Название на латинице'))
+    key = models.OneToOneField(KeyModel, on_delete=models.CASCADE, related_name="key_values")
+    name_ru = models.TextField(verbose_name=_("Название на русском"))
+    name_ky = models.TextField(verbose_name=_("Название на кыргызском"))
+    name_en = models.TextField(verbose_name=_("Название на латинице"))
 
     class Meta:
-        verbose_name = _('Перевод')
-        verbose_name_plural = _('Переводы')
+        verbose_name = _("Перевод")
+        verbose_name_plural = _("Переводы")
 
     def __str__(self):
         return self.key.name
@@ -125,7 +130,7 @@ class ServicesAdditionalDetailsSelectionModel(TimestampedModel):
         ServicesAdditionalDetailsModel,
         on_delete=models.CASCADE,
         related_name="selections",
-        verbose_name=_("Услуги и дополнительные детали выбора")
+        verbose_name=_("Услуги и дополнительные детали выбора"),
     )
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
 
@@ -165,7 +170,9 @@ class OrderTypeModel(TimestampedModel):
 
 class ItemOfExpenditureModel(MPTTModel, TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
-    parent = TreeForeignKey('self', on_delete=models.CASCADE, null=True, blank=True, related_name='children')
+    parent = TreeForeignKey(
+        "self", on_delete=models.CASCADE, null=True, blank=True, related_name="children"
+    )
 
     class Meta:
         verbose_name = _("Статья расходов")

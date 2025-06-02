@@ -6,25 +6,30 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0005_keymodel_keyvaluemodel'),
+        ("directories", "0005_keymodel_keyvaluemodel"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='TypeOfRoomModel',
+            name="TypeOfRoomModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
             ],
             options={
-                'verbose_name': 'Тип помещения ',
-                'verbose_name_plural': 'Тип помещения ',
-                'db_table': 'typeof_rooms',
+                "verbose_name": "Тип помещения ",
+                "verbose_name_plural": "Тип помещения ",
+                "db_table": "typeof_rooms",
             },
         ),
     ]

@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0007_categorymodel_typeof_rooms'),
+        ("directories", "0007_categorymodel_typeof_rooms"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='categorymodel',
-            name='additionally',
-            field=models.BooleanField(default=False, verbose_name='Дополнительно'),
+            model_name="categorymodel",
+            name="additionally",
+            field=models.BooleanField(default=False, verbose_name="Дополнительно"),
         ),
     ]

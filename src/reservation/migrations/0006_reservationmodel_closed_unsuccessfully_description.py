@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('reservation', '0005_reservationmodel_email_reservationmodel_first_name_and_more'),
+        ("reservation", "0005_reservationmodel_email_reservationmodel_first_name_and_more"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reservationmodel',
-            name='closed_unsuccessfully_description',
-            field=models.TextField(blank=True, null=True, verbose_name='Причина закрытия'),
+            model_name="reservationmodel",
+            name="closed_unsuccessfully_description",
+            field=models.TextField(blank=True, null=True, verbose_name="Причина закрытия"),
         ),
     ]

@@ -9,7 +9,7 @@ class IsOwnerMemosPermission(BasePermission):
         return obj.company.is_employee(request.user) or obj.company.owner == request.user
 
     def has_permission(self, request, view) -> bool:
-        company = CompanyModel.objects.get(pk=view.kwargs['company_id'])
+        company = CompanyModel.objects.get(pk=view.kwargs["company_id"])
         return company.is_employee(request.user) or company.owner == request.user
 
 
@@ -19,5 +19,5 @@ class IsOwnerMemoFilePermission(BasePermission):
         return obj.memo.company.is_employee(request.user) or obj.memo.company.owner == request.user
 
     def has_permission(self, request, view) -> bool:
-        company = CompanyModel.objects.get(pk=view.kwargs['company_id'])
+        company = CompanyModel.objects.get(pk=view.kwargs["company_id"])
         return company.is_employee(request.user) or company.owner == request.user

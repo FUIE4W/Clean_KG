@@ -17,7 +17,9 @@ class User(AbstractUser):
     email = models.EmailField(_("email address"), blank=True, null=True)
     phone = models.CharField(verbose_name=_("phone number"), max_length=255, unique=True)
     whatsapp = models.CharField(verbose_name=_("whatsapp"), max_length=255, blank=True, null=True)
-    telegram = models.CharField(verbose_name=_("telegram"), max_length=255, blank=True, null=True, unique=True)
+    telegram = models.CharField(
+        verbose_name=_("telegram"), max_length=255, blank=True, null=True, unique=True
+    )
     chat_id = models.CharField(verbose_name=_("chat id"), max_length=500, blank=True, null=True)
     avatar = ResizedImageField(
         size=None,
@@ -30,7 +32,7 @@ class User(AbstractUser):
         max_length=255,
         choices=RoleChoices.choices,
         verbose_name=_("роль"),
-        default=RoleChoices.IS_CLIENT
+        default=RoleChoices.IS_CLIENT,
     )
     patronymic = models.CharField(verbose_name=_("Отчество"), max_length=255, blank=True, null=True)
     inn = models.CharField(max_length=14, verbose_name=_("ИНН"), blank=True, null=True)
@@ -130,7 +132,9 @@ class AddressModel(TimestampedModel):
         verbose_name=_("Город"),
     )
     address = models.CharField(max_length=255, verbose_name=_("Адрес"))
-    house_number = models.CharField(max_length=20, blank=True, null=True, verbose_name=_("Номер дома"))
+    house_number = models.CharField(
+        max_length=20, blank=True, null=True, verbose_name=_("Номер дома")
+    )
     number_of_apartments = models.PositiveIntegerField(
         blank=True, null=True, verbose_name=_("Номер квартиры")
     )
@@ -156,15 +160,24 @@ class AddressModel(TimestampedModel):
 
     @property
     def full_address(self):
-        return ", ".join(filter(None, [
-            f"Город {self.city}" if self.city else None,
-            f"Улица {self.address}" if self.address else None,
-            f"Номер дома {self.house_number}" if self.house_number else None,
-            f"Номер квартиры {self.number_of_apartments}" if self.number_of_apartments else None,
-            f"Номер подъезда {self.entrance_number}" if self.entrance_number else None,
-            f"Этаж {self.floor}" if self.floor else None,
-            f"Код домофона {self.intercom_code}" if self.intercom_code else None
-        ]))
+        return ", ".join(
+            filter(
+                None,
+                [
+                    f"Город {self.city}" if self.city else None,
+                    f"Улица {self.address}" if self.address else None,
+                    f"Номер дома {self.house_number}" if self.house_number else None,
+                    (
+                        f"Номер квартиры {self.number_of_apartments}"
+                        if self.number_of_apartments
+                        else None
+                    ),
+                    f"Номер подъезда {self.entrance_number}" if self.entrance_number else None,
+                    f"Этаж {self.floor}" if self.floor else None,
+                    f"Код домофона {self.intercom_code}" if self.intercom_code else None,
+                ],
+            )
+        )
 
 
 class AddressContactPersonModel(TimestampedModel):
@@ -190,15 +203,20 @@ class AddressContactPersonModel(TimestampedModel):
 
 class ContactPersonModel(TimestampedModel):
     user = models.ForeignKey(
-        User, on_delete=models.SET_NULL,
-        blank=True, null=True,
+        User,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
         related_name="contact_persons",
-        verbose_name=_("Пользователь")
+        verbose_name=_("Пользователь"),
     )
     address = models.ForeignKey(
-        AddressModel, on_delete=models.SET_NULL,
-        blank=True, null=True, verbose_name=_("Адрес"),
-        related_name="address_contact_persons"
+        AddressModel,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        verbose_name=_("Адрес"),
+        related_name="address_contact_persons",
     )
     first_name = models.CharField(max_length=255, verbose_name=_("Имя"))
     last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)

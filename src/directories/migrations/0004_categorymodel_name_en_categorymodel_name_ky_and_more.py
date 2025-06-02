@@ -6,38 +6,38 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0003_servicemodel'),
+        ("directories", "0003_servicemodel"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='categorymodel',
-            name='name_en',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="categorymodel",
+            name="name_en",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='categorymodel',
-            name='name_ky',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="categorymodel",
+            name="name_ky",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='categorymodel',
-            name='name_ru',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="categorymodel",
+            name="name_ru",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='servicemodel',
-            name='name_en',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="servicemodel",
+            name="name_en",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='servicemodel',
-            name='name_ky',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="servicemodel",
+            name="name_ky",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='servicemodel',
-            name='name_ru',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="servicemodel",
+            name="name_ru",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
     ]

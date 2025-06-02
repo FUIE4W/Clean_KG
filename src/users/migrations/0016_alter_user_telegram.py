@@ -6,13 +6,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0015_alter_user_inn'),
+        ("users", "0015_alter_user_inn"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='user',
-            name='telegram',
-            field=models.CharField(blank=True, max_length=255, null=True, unique=True, verbose_name='telegram'),
+            model_name="user",
+            name="telegram",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, unique=True, verbose_name="telegram"
+            ),
         ),
     ]

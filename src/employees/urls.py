@@ -1,7 +1,5 @@
+from django.urls import include, path
 from rest_framework.routers import SimpleRouter
-
-from django.urls import include
-from django.urls import path
 
 from employees.api import viewsets
 
@@ -11,5 +9,5 @@ router = SimpleRouter()
 router.register("", viewsets.EmployeeViewSet, "employees")
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path("", include(router.urls)),
 ]

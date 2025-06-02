@@ -3,8 +3,12 @@ from rest_framework import serializers
 from companies.api.serializers import EmployeeSerializer
 from companies.models import CounterPartyModel
 from directories.api.serializers import ItemOfExpenditureSerializer
-from memos.choices import MemoAgreementStageChoices, MemoAgreementDecisionChoices, MemosStatusChoices
-from memos.models import MemosModel, MemoFileModel, MemoAgreementModel
+from memos.choices import (
+    MemoAgreementDecisionChoices,
+    MemoAgreementStageChoices,
+    MemosStatusChoices,
+)
+from memos.models import MemoAgreementModel, MemoFileModel, MemosModel
 
 
 class MemosCreateSerializer(serializers.ModelSerializer):
@@ -21,15 +25,16 @@ class MemosCreateSerializer(serializers.ModelSerializer):
             "description",
             "payment_regularity",
             "order",
-            "payment_term"
+            "payment_term",
         )
 
     def validate_chain_of_agreement(self, data):
-        request = self.context.get('request')
+        request = self.context.get("request")
         employee = request.user.employees.first()
         if data.initiator != employee:
             raise serializers.ValidationError(
-                "Вы не можете создавать с цепочкой согласования, инициированной другим сотрудником.")
+                "Вы не можете создавать с цепочкой согласования, инициированной другим сотрудником."
+            )
         return data
 
 
@@ -47,15 +52,16 @@ class MemosUpdateSerializer(serializers.ModelSerializer):
             "description",
             "payment_regularity",
             "order",
-            "payment_term"
+            "payment_term",
         )
 
     def validate_chain_of_agreement(self, data):
-        request = self.context.get('request')
+        request = self.context.get("request")
         employee = request.user.employees.first()
         if data.initiator != employee:
             raise serializers.ValidationError(
-                "Вы не можете редактировать с цепочкой согласования, инициированной другим сотрудником.")
+                "Вы не можете редактировать с цепочкой согласования, инициированной другим сотрудником."
+            )
         return data
 
 
@@ -104,12 +110,12 @@ class MemoAgreementSerializer(serializers.ModelSerializer):
             "decision",
             "comment",
             "created",
-            "modified"
+            "modified",
         )
 
     def get_is_decision(self, obj):
-        request = self.context.get('request')
-        if request and hasattr(request, 'user'):
+        request = self.context.get("request")
+        if request and hasattr(request, "user"):
             return obj.employee == request.user.employees.first()
         return False
 
@@ -139,23 +145,17 @@ class MemosDetailSerializer(serializers.ModelSerializer):
             "payment_regularity",
             "payment_term",
             "files",
-            "agreements"
+            "agreements",
         )
 
 
 class MemoUploadMultipleFilesSerializer(serializers.Serializer):
-    files = serializers.ListField(
-        child=serializers.FileField(),
-        allow_empty=False
-    )
+    files = serializers.ListField(child=serializers.FileField(), allow_empty=False)
 
     def create(self, validated_data):
         memo_id = self.context["memo_id"]
         files = validated_data["files"]
-        instances = [
-            MemoFileModel.objects.create(file=file, memo_id=memo_id)
-            for file in files
-        ]
+        instances = [MemoFileModel.objects.create(file=file, memo_id=memo_id) for file in files]
         return instances
 
 
@@ -168,9 +168,11 @@ class DecisionSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         decision = attrs.get("decision")
         comment = attrs.get("comment", None)
-        request = self.context.get('request')
+        request = self.context.get("request")
         if self.instance.employee != request.user.employees.first():
-            raise serializers.ValidationError("Вы не можете принимать решение по этой служебной записке.")
+            raise serializers.ValidationError(
+                "Вы не можете принимать решение по этой служебной записке."
+            )
         if self.instance.stage == MemoAgreementStageChoices.CREATED:
             raise serializers.ValidationError("Нельзя принимать решение на этапе создания.")
         if self.instance.stage == MemoAgreementStageChoices.AGREEMENT:
@@ -181,25 +183,40 @@ class DecisionSerializer(serializers.ModelSerializer):
                 MemoAgreementDecisionChoices.REJECT,
             ]:
                 raise serializers.ValidationError(
-                    "Нельзя принимать решение, если служебная записка не на этапе согласования.")
+                    "Нельзя принимать решение, если служебная записка не на этапе согласования."
+                )
         if self.instance.stage == MemoAgreementStageChoices.FAMILIARIZATION:
             if self.instance.decision == decision:
                 raise serializers.ValidationError("Вы уже приняли это решение.")
-            if self.instance.memo.status == MemosStatusChoices.AGREEMENT and decision != MemoAgreementDecisionChoices.FAMILIARIZATION:
+            if (
+                self.instance.memo.status == MemosStatusChoices.AGREEMENT
+                and decision != MemoAgreementDecisionChoices.FAMILIARIZATION
+            ):
                 raise serializers.ValidationError(
-                    "Нельзя принимать решение, если служебная записка не на этапе ознакомления.")
+                    "Нельзя принимать решение, если служебная записка не на этапе ознакомления."
+                )
         if self.instance.stage == MemoAgreementStageChoices.PAYMENT_CONFIRMATION:
             if self.instance.decision == decision:
                 raise serializers.ValidationError("Вы уже приняли это решение.")
-            if self.instance.memo.status == MemosStatusChoices.TRANSFERRED_PAYMENT and decision != MemoAgreementDecisionChoices.CONFIRM_PAYMENT:
+            if (
+                self.instance.memo.status == MemosStatusChoices.TRANSFERRED_PAYMENT
+                and decision != MemoAgreementDecisionChoices.CONFIRM_PAYMENT
+            ):
                 raise serializers.ValidationError(
-                    "Нельзя принимать решение, если служебная записка не на этапе перевода платежа.")
+                    "Нельзя принимать решение, если служебная записка не на этапе перевода платежа."
+                )
         if self.instance.stage == MemoAgreementStageChoices.WAITING_DOCUMENTS:
             if self.instance.decision == decision:
                 raise serializers.ValidationError("Вы уже приняли это решение.")
-            if self.instance.memo.status == MemosStatusChoices.WAITING_DOCUMENTS and decision != MemoAgreementDecisionChoices.GET_DOCUMENTS:
+            if (
+                self.instance.memo.status == MemosStatusChoices.WAITING_DOCUMENTS
+                and decision != MemoAgreementDecisionChoices.GET_DOCUMENTS
+            ):
                 raise serializers.ValidationError(
-                    "Нельзя принимать решение, если служебная записка не на этапе ожидания документов.")
+                    "Нельзя принимать решение, если служебная записка не на этапе ожидания документов."
+                )
         if decision == MemoAgreementDecisionChoices.REJECT and not comment:
-            raise serializers.ValidationError("Комментарий обязателен при отклонении служебной записки.")
+            raise serializers.ValidationError(
+                "Комментарий обязателен при отклонении служебной записки."
+            )
         return attrs

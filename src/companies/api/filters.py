@@ -8,14 +8,14 @@ from reservation.models import ReservationModel
 
 
 class CompanyFilter(filters.FilterSet):
-    category_id = filters.CharFilter(method='filter_by_category_id')
+    category_id = filters.CharFilter(method="filter_by_category_id")
 
     class Meta:
         model = CompanyModel
         fields = ["category_id", "services__service_id", "city"]
 
     def filter_by_category_id(self, queryset, name, value):
-        lookup = '__'.join(['services__service__category_id', 'in'])
+        lookup = "__".join(["services__service__category_id", "in"])
         if value:
             categories = CategoryModel.objects.filter(pk=value)
             categories_ids = []
@@ -28,14 +28,14 @@ class CompanyFilter(filters.FilterSet):
 
 
 class CompanyServiceFilter(filters.FilterSet):
-    category_id = filters.CharFilter(method='filter_by_category_id')
+    category_id = filters.CharFilter(method="filter_by_category_id")
 
     class Meta:
         model = CompanyServiceModel
-        fields = ['category_id', 'typeof_rooms']
+        fields = ["category_id", "typeof_rooms"]
 
     def filter_by_category_id(self, queryset, name, value):
-        lookup = '__'.join(['service__category_id', 'in'])
+        lookup = "__".join(["service__category_id", "in"])
         if value:
             categories = CategoryModel.objects.filter(pk=value)
             categories_ids = []
@@ -50,13 +50,13 @@ class CompanyServiceFilter(filters.FilterSet):
 class CompanyCategoryFilter(filters.FilterSet):
     class Meta:
         model = CategoryModel
-        fields = ['typeof_rooms']
+        fields = ["typeof_rooms"]
 
 
 class CounterPartyFilter(filters.FilterSet):
     class Meta:
         model = CounterPartyModel
-        fields = ['type_counterparty']
+        fields = ["type_counterparty"]
 
 
 class CompanyReservationFilter(filters.FilterSet):

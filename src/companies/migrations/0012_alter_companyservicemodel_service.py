@@ -7,14 +7,19 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0011_counterpartymodel'),
-        ('directories', '0010_alter_servicesadditionaldetailsselectionmodel_additional_details'),
+        ("companies", "0011_counterpartymodel"),
+        ("directories", "0010_alter_servicesadditionaldetailsselectionmodel_additional_details"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='companyservicemodel',
-            name='service',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='company_services', to='directories.servicemodel', verbose_name='Услуга'),
+            model_name="companyservicemodel",
+            name="service",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="company_services",
+                to="directories.servicemodel",
+                verbose_name="Услуга",
+            ),
         ),
     ]

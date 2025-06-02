@@ -7,24 +7,25 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from app.api.viewsets import DefaultModelViewSet
-from users.api.permissions import IsOwner, IsContactPersonPermission
+from users.api.permissions import IsContactPersonPermission, IsOwner
 from users.api.serializers import (
     ActivationSerializer,
     AddressCreateSerializer,
+    AddressListSerializer,
     AddressSerializer,
     AddressUpdateSerializer,
+    ContactPersonSerializer,
+    CurrentUserChangePasswordSerializer,
     LoginSerializer,
+    PasswordChangeSerializer,
     ResetActivateSerializer,
+    ResetPasswordSerializer,
+    TelegramUserSerializer,
     UserPhoneSerializer,
     UserSerializer,
     UserUpdateSerializer,
-    ContactPersonSerializer,
-    TelegramUserSerializer,
-    PasswordChangeSerializer,
-    CurrentUserChangePasswordSerializer,
-    ResetPasswordSerializer, AddressListSerializer,
 )
-from users.models import AddressModel, User, ContactPersonModel
+from users.models import AddressModel, ContactPersonModel, User
 
 
 class SelfView(GenericAPIView):
@@ -153,7 +154,12 @@ class TelegramUserView(GenericAPIView):
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         return Response(
-            data={"success": True, "company_name": user.company_name, "employee_first_name": user.get_full_name()})
+            data={
+                "success": True,
+                "company_name": user.company_name,
+                "employee_first_name": user.get_full_name(),
+            }
+        )
 
 
 class PasswordChangeView(GenericAPIView):
@@ -178,5 +184,7 @@ class CurrentPasswordChangeView(GenericAPIView):
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         refresh = RefreshToken.for_user(user)
-        return Response(data={'refresh': str(refresh), 'access': str(refresh.access_token)},
-                        status=status.HTTP_200_OK)
+        return Response(
+            data={"refresh": str(refresh), "access": str(refresh.access_token)},
+            status=status.HTTP_200_OK,
+        )

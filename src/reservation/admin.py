@@ -13,16 +13,15 @@ class ReservationServiceInline(TabularInline):
 class ReservationAdmin(ModelAdmin):
     inlines = [ReservationServiceInline]
     list_display = (
-        'id',
-        'status',
-        'company__name',
-        'created',
-        'type_of_room',
-
+        "id",
+        "status",
+        "company__name",
+        "created",
+        "type_of_room",
     )
     list_filter = (
-        'status',
-        'payment_method',
+        "status",
+        "payment_method",
     )
 
 

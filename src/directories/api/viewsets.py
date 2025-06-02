@@ -1,25 +1,25 @@
-from django.db.models.aggregates import Min, Max
+from django.db.models.aggregates import Max, Min
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework import mixins
+from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.viewsets import GenericViewSet
 from taggit.models import Tag
 
 from directories.api import serializers
 from directories.api.filters import ServiceFilter
 from directories.models import (
-    CityModel,
     CategoryModel,
-    ServiceModel,
+    CityModel,
+    ItemOfExpenditureModel,
     KeyModel,
-    TypeOfRoomModel,
+    OrderTypeModel,
+    ServiceModel,
     ServicesAdditionalDetailsModel,
     TypeOfAppealModel,
-    OrderTypeModel,
-    ItemOfExpenditureModel
+    TypeOfRoomModel,
 )
 
 
@@ -88,7 +88,8 @@ class ServiceAllViewSet(mixins.ListModelMixin, GenericViewSet):
 
     def get_queryset(self):
         return ServiceModel.objects.filter(company_services__isnull=False).annotate(
-            min_price=Min('company_services__price'), max_price=Max('company_services__price'))
+            min_price=Min("company_services__price"), max_price=Max("company_services__price")
+        )
 
 
 class TagViewSet(mixins.ListModelMixin, GenericViewSet):
@@ -108,7 +109,7 @@ class TagViewSet(mixins.ListModelMixin, GenericViewSet):
 
 
 class TranslateVieSet(mixins.ListModelMixin, GenericViewSet):
-    queryset = KeyModel.objects.all().prefetch_related('key_values')
+    queryset = KeyModel.objects.all().prefetch_related("key_values")
     serializer_class = serializers.TranslateSerializer
 
     @method_decorator(cache_page(60 * 1))

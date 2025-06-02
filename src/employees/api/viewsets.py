@@ -1,9 +1,9 @@
-from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter
+from rest_framework.permissions import IsAuthenticated
 
-from employees.api import serializers
 from app.api.viewsets import DefaultModelViewSet
+from employees.api import serializers
 from employees.api.filters import EmployeeFilter
 from employees.api.permissions import IsOwnerCompanyEmployee
 from employees.models import EmployeeModel
@@ -35,4 +35,3 @@ class EmployeeViewSet(DefaultModelViewSet):
         if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsOwnerCompanyEmployee]
         return super().get_permissions()
-

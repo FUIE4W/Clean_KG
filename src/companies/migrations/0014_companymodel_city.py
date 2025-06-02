@@ -7,14 +7,21 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0013_companynumbersmodel'),
-        ('directories', '0013_alter_categorymodel_typeof_rooms'),
+        ("companies", "0013_companynumbersmodel"),
+        ("directories", "0013_alter_categorymodel_typeof_rooms"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='companymodel',
-            name='city',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='companies', to='directories.citymodel', verbose_name='Город'),
+            model_name="companymodel",
+            name="city",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="companies",
+                to="directories.citymodel",
+                verbose_name="Город",
+            ),
         ),
     ]

@@ -7,27 +7,77 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('employees', '0005_alter_employeemodel_role'),
-        ('memos', '0002_memosmodel_initiator_memosmodel_status'),
+        ("employees", "0005_alter_employeemodel_role"),
+        ("memos", "0002_memosmodel_initiator_memosmodel_status"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='MemoAgreementModel',
+            name="MemoAgreementModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('comment', models.TextField(blank=True, null=True, verbose_name='Комментарий')),
-                ('stage', models.CharField(blank=True, choices=[('created', 'Создан'), ('familiarization', 'Ознакомление'), ('agreement', 'Согласование'), ('payment_confirmation', 'Подтверждение оплаты')], max_length=50, null=True, verbose_name='Этап согласования')),
-                ('decision', models.CharField(blank=True, choices=[('familiarization', 'Ознакомление'), ('submit_payment', 'Передать на оплату'), ('confirm_payment', 'Подтвердить оплату'), ('get_documents', 'Получить документы'), ('reject', 'Отклонить')], max_length=50, null=True, verbose_name='Решение по согласованию')),
-                ('employee', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='memo_agreements', to='employees.employeemodel', verbose_name='Согласующий сотрудник')),
-                ('memo', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='agreements', to='memos.memosmodel', verbose_name='Служебная записка')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("comment", models.TextField(blank=True, null=True, verbose_name="Комментарий")),
+                (
+                    "stage",
+                    models.CharField(
+                        blank=True,
+                        choices=[
+                            ("created", "Создан"),
+                            ("familiarization", "Ознакомление"),
+                            ("agreement", "Согласование"),
+                            ("payment_confirmation", "Подтверждение оплаты"),
+                        ],
+                        max_length=50,
+                        null=True,
+                        verbose_name="Этап согласования",
+                    ),
+                ),
+                (
+                    "decision",
+                    models.CharField(
+                        blank=True,
+                        choices=[
+                            ("familiarization", "Ознакомление"),
+                            ("submit_payment", "Передать на оплату"),
+                            ("confirm_payment", "Подтвердить оплату"),
+                            ("get_documents", "Получить документы"),
+                            ("reject", "Отклонить"),
+                        ],
+                        max_length=50,
+                        null=True,
+                        verbose_name="Решение по согласованию",
+                    ),
+                ),
+                (
+                    "employee",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="memo_agreements",
+                        to="employees.employeemodel",
+                        verbose_name="Согласующий сотрудник",
+                    ),
+                ),
+                (
+                    "memo",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="agreements",
+                        to="memos.memosmodel",
+                        verbose_name="Служебная записка",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Согласование служебной записки',
-                'verbose_name_plural': 'Согласования служебных записок',
-                'db_table': 'memo_agreements',
+                "verbose_name": "Согласование служебной записки",
+                "verbose_name_plural": "Согласования служебных записок",
+                "db_table": "memo_agreements",
             },
         ),
     ]

@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from companies.models import CompanyModel
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.api.serializers import ContactPersonSerializer, AddressSerializer
+from users.api.serializers import AddressSerializer, ContactPersonSerializer
 
 
 class ReservationCompanySerializer(serializers.ModelSerializer):
@@ -48,9 +48,9 @@ class ReservationStageServiceSerializer(serializers.ModelSerializer):
         model = ReservationModel
         fields = ("id", "date_time_of_cleaning", "regularity", "type_of_room")
         extra_kwargs = {
-            'date_time_of_cleaning': {'required': True},
-            'regularity': {'required': True},
-            'type_of_room': {'required': True},
+            "date_time_of_cleaning": {"required": True},
+            "regularity": {"required": True},
+            "type_of_room": {"required": True},
         }
 
 
@@ -58,17 +58,24 @@ class ReservationStageAddressSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
         fields = ("id", "address")
-        extra_kwargs = {'address': {'required': True}}
+        extra_kwargs = {"address": {"required": True}}
 
 
 class ReservationStageAdditionallySerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
-        fields = ("id", "additional_information", "additionally", "payment_method", "acceptance", "agreement")
+        fields = (
+            "id",
+            "additional_information",
+            "additionally",
+            "payment_method",
+            "acceptance",
+            "agreement",
+        )
         extra_kwargs = {
-            'payment_method': {'required': True},
-            'acceptance': {'required': True},
-            'agreement': {'required': True},
+            "payment_method": {"required": True},
+            "acceptance": {"required": True},
+            "agreement": {"required": True},
         }
 
 

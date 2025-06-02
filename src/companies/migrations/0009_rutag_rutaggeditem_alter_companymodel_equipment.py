@@ -7,36 +7,40 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0008_alter_companyservicemodel_unique_together'),
-        ('taggit', '0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx'),
+        ("companies", "0008_alter_companyservicemodel_unique_together"),
+        ("taggit", "0006_rename_taggeditem_content_type_object_id_taggit_tagg_content_8fc721_idx"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='RuTag',
-            fields=[
-            ],
+            name="RuTag",
+            fields=[],
             options={
-                'proxy': True,
-                'indexes': [],
-                'constraints': [],
+                "proxy": True,
+                "indexes": [],
+                "constraints": [],
             },
-            bases=('taggit.tag',),
+            bases=("taggit.tag",),
         ),
         migrations.CreateModel(
-            name='RuTaggedItem',
-            fields=[
-            ],
+            name="RuTaggedItem",
+            fields=[],
             options={
-                'proxy': True,
-                'indexes': [],
-                'constraints': [],
+                "proxy": True,
+                "indexes": [],
+                "constraints": [],
             },
-            bases=('taggit.taggeditem',),
+            bases=("taggit.taggeditem",),
         ),
         migrations.AlterField(
-            model_name='companymodel',
-            name='equipment',
-            field=taggit.managers.TaggableManager(blank=True, help_text='A comma-separated list of tags.', through='companies.RuTaggedItem', to='taggit.Tag', verbose_name='Оборудование'),
+            model_name="companymodel",
+            name="equipment",
+            field=taggit.managers.TaggableManager(
+                blank=True,
+                help_text="A comma-separated list of tags.",
+                through="companies.RuTaggedItem",
+                to="taggit.Tag",
+                verbose_name="Оборудование",
+            ),
         ),
     ]

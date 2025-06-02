@@ -6,13 +6,17 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0006_typeofroommodel'),
+        ("directories", "0006_typeofroommodel"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='categorymodel',
-            name='typeof_rooms',
-            field=models.ManyToManyField(related_name='categories', to='directories.typeofroommodel', verbose_name='Тип помещения'),
+            model_name="categorymodel",
+            name="typeof_rooms",
+            field=models.ManyToManyField(
+                related_name="categories",
+                to="directories.typeofroommodel",
+                verbose_name="Тип помещения",
+            ),
         ),
     ]

@@ -6,5 +6,3 @@ class EmployeeRoleChoices(models.TextChoices):
     EMPLOYEE = "employee", _("Сотрудник")
     EXECUTOR = "executor", _("Исполнитель")
     ACCOUNTANT = "accountant", _("Бухгалтер")
-
-

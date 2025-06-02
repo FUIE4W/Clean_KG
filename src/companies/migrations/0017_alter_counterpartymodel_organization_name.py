@@ -6,13 +6,15 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0016_counterpartymodel_unique_inn_per_company_counter_partie'),
+        ("companies", "0016_counterpartymodel_unique_inn_per_company_counter_partie"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='counterpartymodel',
-            name='organization_name',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Название организаций'),
+            model_name="counterpartymodel",
+            name="organization_name",
+            field=models.CharField(
+                blank=True, max_length=255, null=True, verbose_name="Название организаций"
+            ),
         ),
     ]

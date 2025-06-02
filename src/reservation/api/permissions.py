@@ -15,4 +15,4 @@ class IsReservationServicePermission(BasePermission):
         return obj.reservation.user == request.user
 
     def has_permission(self, request, view):
-        return ReservationModel.objects.get(pk=view.kwargs['reservation_id']).user == request.user
+        return ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).user == request.user

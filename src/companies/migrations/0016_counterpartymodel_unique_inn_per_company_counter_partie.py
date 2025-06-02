@@ -6,12 +6,14 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0015_counterpartymodel_category_and_more'),
+        ("companies", "0015_counterpartymodel_category_and_more"),
     ]
 
     operations = [
         migrations.AddConstraint(
-            model_name='counterpartymodel',
-            constraint=models.UniqueConstraint(fields=('company', 'inn'), name='unique_inn_per_company_counter_partie'),
+            model_name="counterpartymodel",
+            constraint=models.UniqueConstraint(
+                fields=("company", "inn"), name="unique_inn_per_company_counter_partie"
+            ),
         ),
     ]

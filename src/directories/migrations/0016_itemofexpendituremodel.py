@@ -8,30 +8,44 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0015_alter_servicemodel_unit'),
+        ("directories", "0015_alter_servicemodel_unit"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ItemOfExpenditureModel',
+            name="ItemOfExpenditureModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('lft', models.PositiveIntegerField(editable=False)),
-                ('rght', models.PositiveIntegerField(editable=False)),
-                ('tree_id', models.PositiveIntegerField(db_index=True, editable=False)),
-                ('level', models.PositiveIntegerField(editable=False)),
-                ('parent', mptt.fields.TreeForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='children', to='directories.itemofexpendituremodel')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("lft", models.PositiveIntegerField(editable=False)),
+                ("rght", models.PositiveIntegerField(editable=False)),
+                ("tree_id", models.PositiveIntegerField(db_index=True, editable=False)),
+                ("level", models.PositiveIntegerField(editable=False)),
+                (
+                    "parent",
+                    mptt.fields.TreeForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="children",
+                        to="directories.itemofexpendituremodel",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Статья расходов',
-                'verbose_name_plural': 'Статьи расходов',
-                'db_table': 'items_of_expenditure',
+                "verbose_name": "Статья расходов",
+                "verbose_name_plural": "Статьи расходов",
+                "db_table": "items_of_expenditure",
             },
         ),
     ]

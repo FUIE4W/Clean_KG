@@ -6,23 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0012_user_chat_id'),
+        ("users", "0012_user_chat_id"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='user',
-            name='date_of_birth',
-            field=models.DateField(blank=True, null=True, verbose_name='Дата рождения'),
+            model_name="user",
+            name="date_of_birth",
+            field=models.DateField(blank=True, null=True, verbose_name="Дата рождения"),
         ),
         migrations.AddField(
-            model_name='user',
-            name='inn',
-            field=models.CharField(blank=True, max_length=12, null=True, verbose_name='ИНН'),
+            model_name="user",
+            name="inn",
+            field=models.CharField(blank=True, max_length=12, null=True, verbose_name="ИНН"),
         ),
         migrations.AddField(
-            model_name='user',
-            name='patronymic',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Отчество'),
+            model_name="user",
+            name="patronymic",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Отчество"),
         ),
     ]

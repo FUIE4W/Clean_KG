@@ -12,12 +12,14 @@ class EmployeeModel(TimestampedModel):
         to="users.User",
         on_delete=models.CASCADE,
         verbose_name=_("Пользователь"),
-        related_name="employees")
+        related_name="employees",
+    )
     company = models.ForeignKey(
         to="companies.CompanyModel",
         on_delete=models.CASCADE,
         verbose_name=_("Компания"),
-        related_name="employees")
+        related_name="employees",
+    )
     first_name = models.CharField(max_length=255, verbose_name=_("Имя"))
     last_name = models.CharField(max_length=255, verbose_name=_("Фамилия"), blank=True, null=True)
     patronymic = models.CharField(max_length=255, verbose_name=_("Отчество"), blank=True, null=True)
@@ -26,8 +28,12 @@ class EmployeeModel(TimestampedModel):
     phone = models.CharField(max_length=20, verbose_name=_("Телефон"))
     address = models.TextField(verbose_name=_("Адрес проживания"))
     position = models.CharField(max_length=255, verbose_name=_("Должность"))
-    telegram = models.CharField(max_length=255, verbose_name=_("Telegram"), blank=True, null=True, unique=True)
-    role = models.CharField(max_length=50, choices=EmployeeRoleChoices.choices, verbose_name=_("Роль"))
+    telegram = models.CharField(
+        max_length=255, verbose_name=_("Telegram"), blank=True, null=True, unique=True
+    )
+    role = models.CharField(
+        max_length=50, choices=EmployeeRoleChoices.choices, verbose_name=_("Роль")
+    )
     work_experience = models.PositiveIntegerField(verbose_name=_("Опыт работы"), default=0)
     start_of_work = models.DateField(verbose_name=_("Дата начала работы"))
     avatar = ResizedImageField(
@@ -39,7 +45,9 @@ class EmployeeModel(TimestampedModel):
     )
     is_blacklist = models.BooleanField(default=False, verbose_name=_("В черном списке"))
     is_active = models.BooleanField(default=True, verbose_name=_("Активный"))
-    blacklist_reason = models.TextField(blank=True, null=True, verbose_name=_("Причина почему в черном списке"))
+    blacklist_reason = models.TextField(
+        blank=True, null=True, verbose_name=_("Причина почему в черном списке")
+    )
     is_top = models.BooleanField(default=False, verbose_name=_("Топ сотрудник"))
 
     class Meta:
@@ -48,7 +56,7 @@ class EmployeeModel(TimestampedModel):
         db_table = "employees"
         unique_together = ("user", "company")
         constraints = [
-            models.UniqueConstraint(fields=['company', 'inn'], name='unique_inn_per_company')
+            models.UniqueConstraint(fields=["company", "inn"], name="unique_inn_per_company")
         ]
 
     def __str__(self):

@@ -6,38 +6,38 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0017_alter_counterpartymodel_organization_name'),
+        ("companies", "0017_alter_counterpartymodel_organization_name"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='faqmodel',
-            name='answer_en',
-            field=models.TextField(null=True, verbose_name='Ответ'),
+            model_name="faqmodel",
+            name="answer_en",
+            field=models.TextField(null=True, verbose_name="Ответ"),
         ),
         migrations.AddField(
-            model_name='faqmodel',
-            name='answer_ky',
-            field=models.TextField(null=True, verbose_name='Ответ'),
+            model_name="faqmodel",
+            name="answer_ky",
+            field=models.TextField(null=True, verbose_name="Ответ"),
         ),
         migrations.AddField(
-            model_name='faqmodel',
-            name='answer_ru',
-            field=models.TextField(null=True, verbose_name='Ответ'),
+            model_name="faqmodel",
+            name="answer_ru",
+            field=models.TextField(null=True, verbose_name="Ответ"),
         ),
         migrations.AddField(
-            model_name='faqmodel',
-            name='question_en',
-            field=models.CharField(max_length=255, null=True, verbose_name='Вопрос'),
+            model_name="faqmodel",
+            name="question_en",
+            field=models.CharField(max_length=255, null=True, verbose_name="Вопрос"),
         ),
         migrations.AddField(
-            model_name='faqmodel',
-            name='question_ky',
-            field=models.CharField(max_length=255, null=True, verbose_name='Вопрос'),
+            model_name="faqmodel",
+            name="question_ky",
+            field=models.CharField(max_length=255, null=True, verbose_name="Вопрос"),
         ),
         migrations.AddField(
-            model_name='faqmodel',
-            name='question_ru',
-            field=models.CharField(max_length=255, null=True, verbose_name='Вопрос'),
+            model_name="faqmodel",
+            name="question_ru",
+            field=models.CharField(max_length=255, null=True, verbose_name="Вопрос"),
         ),
     ]

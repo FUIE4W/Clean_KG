@@ -8,60 +8,78 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('employees', '0002_employeemodel_blacklist_reason_and_more'),
-        ('reservation', '0004_reservationmodel_acceptance_and_more'),
+        ("employees", "0002_employeemodel_blacklist_reason_and_more"),
+        ("reservation", "0004_reservationmodel_acceptance_and_more"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reservationmodel',
-            name='email',
-            field=models.EmailField(blank=True, max_length=254, null=True, verbose_name='email address'),
+            model_name="reservationmodel",
+            name="email",
+            field=models.EmailField(
+                blank=True, max_length=254, null=True, verbose_name="email address"
+            ),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='first_name',
-            field=models.CharField(blank=True, max_length=150, verbose_name='first name'),
+            model_name="reservationmodel",
+            name="first_name",
+            field=models.CharField(blank=True, max_length=150, verbose_name="first name"),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='last_name',
-            field=models.CharField(blank=True, max_length=150, verbose_name='last name'),
+            model_name="reservationmodel",
+            name="last_name",
+            field=models.CharField(blank=True, max_length=150, verbose_name="last name"),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='manager',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='manager_reservations', to='employees.employeemodel', verbose_name='Менеджер'),
+            model_name="reservationmodel",
+            name="manager",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="manager_reservations",
+                to="employees.employeemodel",
+                verbose_name="Менеджер",
+            ),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='patronymic',
-            field=models.CharField(blank=True, max_length=255, null=True, verbose_name='Отчество'),
+            model_name="reservationmodel",
+            name="patronymic",
+            field=models.CharField(blank=True, max_length=255, null=True, verbose_name="Отчество"),
         ),
         migrations.AddField(
-            model_name='reservationmodel',
-            name='phones',
-            field=models.JSONField(default=list, help_text='List of phone numbers', verbose_name='phone numbers'),
+            model_name="reservationmodel",
+            name="phones",
+            field=models.JSONField(
+                default=list, help_text="List of phone numbers", verbose_name="phone numbers"
+            ),
         ),
         migrations.AddField(
-            model_name='reservationservicemodel',
-            name='complexity_factor',
-            field=models.FloatField(blank=True, null=True, verbose_name='коэффициент сложности'),
+            model_name="reservationservicemodel",
+            name="complexity_factor",
+            field=models.FloatField(blank=True, null=True, verbose_name="коэффициент сложности"),
         ),
         migrations.AddField(
-            model_name='reservationservicemodel',
-            name='discount_currency',
-            field=models.PositiveIntegerField(default=0, verbose_name='Скидка в валюте'),
+            model_name="reservationservicemodel",
+            name="discount_currency",
+            field=models.PositiveIntegerField(default=0, verbose_name="Скидка в валюте"),
         ),
         migrations.AddField(
-            model_name='reservationservicemodel',
-            name='discount_percentage',
-            field=models.PositiveIntegerField(default=0, verbose_name='Скидка в проценте'),
+            model_name="reservationservicemodel",
+            name="discount_percentage",
+            field=models.PositiveIntegerField(default=0, verbose_name="Скидка в проценте"),
         ),
         migrations.AlterField(
-            model_name='reservationmodel',
-            name='user',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='reservations', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь'),
+            model_name="reservationmodel",
+            name="user",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="reservations",
+                to=settings.AUTH_USER_MODEL,
+                verbose_name="Пользователь",
+            ),
         ),
     ]

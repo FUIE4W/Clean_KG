@@ -2,7 +2,13 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.utils.translation import gettext_lazy as _
 
-from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
+from users.models import (
+    ActivationCode,
+    AddressContactPersonModel,
+    AddressModel,
+    ContactPersonModel,
+    User,
+)
 
 
 class CustomUserAdmin(UserAdmin):
@@ -12,8 +18,21 @@ class CustomUserAdmin(UserAdmin):
     list_filter = ("is_active", "role", "groups")
     fieldsets = (
         (None, {"fields": ["password"]}),
-        (_("Personal info"),
-         {"fields": ("phone", "first_name", "last_name", "email", "avatar", "telegram", "chat_id", "role")}),
+        (
+            _("Personal info"),
+            {
+                "fields": (
+                    "phone",
+                    "first_name",
+                    "last_name",
+                    "email",
+                    "avatar",
+                    "telegram",
+                    "chat_id",
+                    "role",
+                )
+            },
+        ),
         (
             _("Permissions"),
             {

@@ -6,14 +6,19 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0018_faqmodel_answer_en_faqmodel_answer_ky_and_more'),
-        ('directories', '0014_servicemodel_unit'),
+        ("companies", "0018_faqmodel_answer_en_faqmodel_answer_ky_and_more"),
+        ("directories", "0014_servicemodel_unit"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='companyservicemodel',
-            name='typeof_rooms',
-            field=models.ManyToManyField(blank=True, related_name='company_services', to='directories.typeofroommodel', verbose_name='Тип помещения'),
+            model_name="companyservicemodel",
+            name="typeof_rooms",
+            field=models.ManyToManyField(
+                blank=True,
+                related_name="company_services",
+                to="directories.typeofroommodel",
+                verbose_name="Тип помещения",
+            ),
         ),
     ]

@@ -4,17 +4,17 @@ from mptt.admin import DraggableMPTTAdmin
 
 from app.admin import ModelAdmin
 from directories.models import (
-    CityModel,
     CategoryModel,
-    ServiceModel,
+    CityModel,
+    ItemOfExpenditureModel,
     KeyModel,
     KeyValueModel,
-    TypeOfRoomModel,
+    OrderTypeModel,
+    ServiceModel,
     ServicesAdditionalDetailsModel,
     ServicesAdditionalDetailsSelectionModel,
     TypeOfAppealModel,
-    OrderTypeModel,
-    ItemOfExpenditureModel
+    TypeOfRoomModel,
 )
 
 
@@ -32,45 +32,51 @@ class CategoryAdmin(DraggableMPTTAdmin, TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
 class ServiceAdmin(TranslationAdmin):
-    list_display = ("name", "category",)
+    list_display = (
+        "name",
+        "category",
+    )
     search_fields = ("name",)
-    list_filter = ("category", "company_services__reservation_services__reservation__status",
-                   "company_services__company__name")
+    list_filter = (
+        "category",
+        "company_services__reservation_services__reservation__status",
+        "company_services__company__name",
+    )
     ordering = ("name",)
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
 class KeyAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = ("name",)
 
     def has_delete_permission(self, request, obj=None):
         return False
 
 
 class KeyValueAdmin(admin.ModelAdmin):
-    list_display = ('key', 'name_ru', 'name_ky', 'name_en')
-    list_editable = ('name_ru', 'name_ky', 'name_en')
-    readonly_fields = ['key']
-    search_fields = ['key__name', 'name_ru', 'name_ky', 'name_en']
+    list_display = ("key", "name_ru", "name_ky", "name_en")
+    list_editable = ("name_ru", "name_ky", "name_en")
+    readonly_fields = ["key"]
+    search_fields = ["key__name", "name_ru", "name_ky", "name_en"]
 
     def has_add_permission(self, request, obj=None):
         return False
@@ -84,12 +90,12 @@ class TypeOfRoomAdmin(TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
@@ -104,12 +110,12 @@ class ServicesAdditionalDetailsAdmin(TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
@@ -118,12 +124,12 @@ class TypeOfAppealModelAdmin(TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
@@ -132,12 +138,12 @@ class OrderTypeModelAdmin(TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
@@ -148,12 +154,12 @@ class ItemOfExpenditureAdmin(DraggableMPTTAdmin, TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 

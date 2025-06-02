@@ -6,13 +6,13 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0007_alter_workinghoursmodel_unique_together'),
-        ('directories', '0005_keymodel_keyvaluemodel'),
+        ("companies", "0007_alter_workinghoursmodel_unique_together"),
+        ("directories", "0005_keymodel_keyvaluemodel"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='companyservicemodel',
-            unique_together={('company', 'service')},
+            name="companyservicemodel",
+            unique_together={("company", "service")},
         ),
     ]

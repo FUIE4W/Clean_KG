@@ -5,7 +5,13 @@ from rest_framework.generics import get_object_or_404
 
 from companies.models import CompanyModel
 from directories.api.serializers import CitySerializer
-from users.models import ActivationCode, AddressContactPersonModel, AddressModel, User, ContactPersonModel
+from users.models import (
+    ActivationCode,
+    AddressContactPersonModel,
+    AddressModel,
+    ContactPersonModel,
+    User,
+)
 from users.tasks import send_phone_activation_code_task
 
 
@@ -16,7 +22,7 @@ class UserCompanySerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
-    company = UserCompanySerializer(source='companies.first', read_only=True)
+    company = UserCompanySerializer(source="companies.first", read_only=True)
 
     class Meta:
         model = User
@@ -36,14 +42,23 @@ class UserSerializer(serializers.ModelSerializer):
             "patronymic",
             "inn",
             "date_of_birth",
-            "whatsapp"
+            "whatsapp",
         )
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("first_name", "last_name", "telegram", "avatar", "patronymic", "inn", "date_of_birth", "whatsapp")
+        fields = (
+            "first_name",
+            "last_name",
+            "telegram",
+            "avatar",
+            "patronymic",
+            "inn",
+            "date_of_birth",
+            "whatsapp",
+        )
 
 
 class UserPhoneSerializer(serializers.ModelSerializer):
@@ -210,7 +225,7 @@ class AddressListSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
-            "address_contact_persons"
+            "address_contact_persons",
         )
 
 
@@ -231,7 +246,7 @@ class AddressSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
-            "address_contact_persons"
+            "address_contact_persons",
         )
 
 
@@ -251,7 +266,7 @@ class AddressCreateSerializer(serializers.ModelSerializer):
             "intercom_code",
             "is_default",
             "additional_information",
-            "address_contact_persons"
+            "address_contact_persons",
         )
 
     def create(self, validated_data):
@@ -261,14 +276,14 @@ class AddressCreateSerializer(serializers.ModelSerializer):
             for contact_person in address_contact_persons:
                 ContactPersonModel.objects.create(address=address, **contact_person)
         else:
-            user = self.context['request'].user
+            user = self.context["request"].user
             ContactPersonModel.objects.create(
                 address=address,
                 first_name=user.first_name,
                 last_name=user.last_name,
                 middle_name=user.patronymic,
                 contact_person="Я сам",
-                phone=user.phone
+                phone=user.phone,
             )
         return address
 
@@ -324,8 +339,8 @@ class PasswordChangeSerializer(serializers.Serializer):
     new_password2 = serializers.CharField(max_length=128, write_only=True, required=True)
 
     def validate(self, data):
-        if data['new_password1'] != data['new_password2']:
-            raise serializers.ValidationError({'new_password2': _("Пароли не совпадают.")})
+        if data["new_password1"] != data["new_password2"]:
+            raise serializers.ValidationError({"new_password2": _("Пароли не совпадают.")})
         try:
             code_obj = ActivationCode.objects.get(code=data["code"], verified=False)
         except ActivationCode.DoesNotExist:
@@ -343,7 +358,7 @@ class PasswordChangeSerializer(serializers.Serializer):
 
     def create(self, validated_data):
         user = validated_data.get("user")
-        user.set_password(validated_data['new_password1'])
+        user.set_password(validated_data["new_password1"])
         user.is_active = True
         user.save()
         return user
@@ -355,19 +370,19 @@ class CurrentUserChangePasswordSerializer(serializers.Serializer):
     new_password2 = serializers.CharField(required=True)
 
     def validate_old_password(self, value):
-        user = self.context['request'].user
+        user = self.context["request"].user
         if not user.check_password(value):
             raise serializers.ValidationError("Текущий пароль указан неверно.")
         return value
 
     def validate(self, data):
-        if data['new_password1'] != data['new_password2']:
+        if data["new_password1"] != data["new_password2"]:
             raise serializers.ValidationError("Новые пароли не совпадают.")
-        password_validation.validate_password(data['new_password1'], self.context['request'].user)
+        password_validation.validate_password(data["new_password1"], self.context["request"].user)
         return data
 
     def save(self, **kwargs):
-        user = self.context['request'].user
-        user.set_password(self.validated_data['new_password1'])
+        user = self.context["request"].user
+        user.set_password(self.validated_data["new_password1"])
         user.save()
         return user

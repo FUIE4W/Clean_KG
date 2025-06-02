@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0006_workinghoursmodel'),
+        ("companies", "0006_workinghoursmodel"),
     ]
 
     operations = [
         migrations.AlterUniqueTogether(
-            name='workinghoursmodel',
-            unique_together={('company', 'day')},
+            name="workinghoursmodel",
+            unique_together={("company", "day")},
         ),
     ]

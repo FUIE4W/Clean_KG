@@ -6,9 +6,8 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0004_alter_servicemodel_icon'),
-        ('directories', '0010_alter_servicesadditionaldetailsselectionmodel_additional_details'),
+        ("directories", "0004_alter_servicemodel_icon"),
+        ("directories", "0010_alter_servicesadditionaldetailsselectionmodel_additional_details"),
     ]
 
-    operations = [
-    ]
+    operations = []

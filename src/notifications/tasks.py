@@ -1,6 +1,7 @@
 import logging
 
 from celery import Task
+
 from app.celery import app as celery_app
 from notifications.choices import NotificationStatusChoices
 from notifications.models import NotificationModel
@@ -22,8 +23,7 @@ class NotificationTask(Task):
 
             service = SendNotificationService()
             result = service.send(
-                chat_id=int(notification.user.chat_id),
-                message=notification.content
+                chat_id=int(notification.user.chat_id), message=notification.content
             )
 
             if result.get("ok"):

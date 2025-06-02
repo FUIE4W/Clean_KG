@@ -1,6 +1,7 @@
 import random
 import string
 from typing import Any
+
 import requests
 from django.conf import settings
 from django.template.loader import render_to_string

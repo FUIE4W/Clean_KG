@@ -1,6 +1,8 @@
 import logging
 from typing import Any
+
 import requests
+
 from app import settings
 
 logger = logging.getLogger(__name__)

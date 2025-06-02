@@ -7,31 +7,47 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0020_alter_companyservicemodel_unit'),
+        ("companies", "0020_alter_companyservicemodel_unit"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='CompanySettingModel',
+            name="CompanySettingModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('is_leads', models.BooleanField(default=False, verbose_name='Лиды')),
-                ('is_orders', models.BooleanField(default=False, verbose_name='Заказы')),
-                ('is_employees', models.BooleanField(default=False, verbose_name='Сотрудники')),
-                ('is_company', models.BooleanField(default=False, verbose_name='Компания')),
-                ('is_widgets', models.BooleanField(default=False, verbose_name='Виджеты')),
-                ('is_counterparties', models.BooleanField(default=False, verbose_name='Контрагенты')),
-                ('is_memos', models.BooleanField(default=False, verbose_name='Служебные записки')),
-                ('is_tasks', models.BooleanField(default=False, verbose_name='Задачи')),
-                ('is_settings', models.BooleanField(default=False, verbose_name='Настройки')),
-                ('company', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='settings', to='companies.companymodel', verbose_name='Настройки компании')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("is_leads", models.BooleanField(default=False, verbose_name="Лиды")),
+                ("is_orders", models.BooleanField(default=False, verbose_name="Заказы")),
+                ("is_employees", models.BooleanField(default=False, verbose_name="Сотрудники")),
+                ("is_company", models.BooleanField(default=False, verbose_name="Компания")),
+                ("is_widgets", models.BooleanField(default=False, verbose_name="Виджеты")),
+                (
+                    "is_counterparties",
+                    models.BooleanField(default=False, verbose_name="Контрагенты"),
+                ),
+                ("is_memos", models.BooleanField(default=False, verbose_name="Служебные записки")),
+                ("is_tasks", models.BooleanField(default=False, verbose_name="Задачи")),
+                ("is_settings", models.BooleanField(default=False, verbose_name="Настройки")),
+                (
+                    "company",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="settings",
+                        to="companies.companymodel",
+                        verbose_name="Настройки компании",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Настройки компании',
-                'verbose_name_plural': 'Настройки компании',
-                'db_table': 'company_settings',
+                "verbose_name": "Настройки компании",
+                "verbose_name_plural": "Настройки компании",
+                "db_table": "company_settings",
             },
         ),
     ]

@@ -2,9 +2,10 @@
 
 import django.db.models.deletion
 import django_resized.forms
-import employees.media_path
 from django.conf import settings
 from django.db import migrations, models
+
+import employees.media_path
 
 
 class Migration(migrations.Migration):
@@ -12,40 +13,106 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('companies', '0006_workinghoursmodel'),
+        ("companies", "0006_workinghoursmodel"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='EmployeeModel',
+            name="EmployeeModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('first_name', models.CharField(max_length=255, verbose_name='Имя')),
-                ('last_name', models.CharField(blank=True, max_length=255, null=True, verbose_name='Фамилия')),
-                ('patronymic', models.CharField(blank=True, max_length=255, null=True, verbose_name='Отчество')),
-                ('inn', models.CharField(max_length=12, verbose_name='ИНН')),
-                ('email', models.EmailField(blank=True, max_length=254, null=True, unique=True, verbose_name='Email')),
-                ('phone', models.CharField(max_length=20, verbose_name='Телефон')),
-                ('address', models.TextField(verbose_name='Адрес проживания')),
-                ('position', models.CharField(max_length=255, verbose_name='Должность')),
-                ('telegram', models.CharField(blank=True, max_length=255, null=True, verbose_name='Telegram')),
-                ('role', models.CharField(choices=[('employee', 'Сотрудник'), ('executor', 'Исполнитель')], max_length=50, verbose_name='Роль')),
-                ('work_experience', models.PositiveIntegerField(default=0, verbose_name='Опыт работы')),
-                ('start_of_work', models.DateField(verbose_name='Дата начала работы')),
-                ('avatar', django_resized.forms.ResizedImageField(blank=True, crop=None, force_format='WEBP', keep_meta=True, null=True, quality=75, scale=None, size=None, upload_to=employees.media_path.employee_avatar_upload_path, verbose_name='Аватарка')),
-                ('is_blacklist', models.BooleanField(default=False, verbose_name='В черном списке')),
-                ('is_active', models.BooleanField(default=True, verbose_name='Активный')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='employees', to='companies.companymodel', verbose_name='Компания')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='employees', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("first_name", models.CharField(max_length=255, verbose_name="Имя")),
+                (
+                    "last_name",
+                    models.CharField(blank=True, max_length=255, null=True, verbose_name="Фамилия"),
+                ),
+                (
+                    "patronymic",
+                    models.CharField(
+                        blank=True, max_length=255, null=True, verbose_name="Отчество"
+                    ),
+                ),
+                ("inn", models.CharField(max_length=12, verbose_name="ИНН")),
+                (
+                    "email",
+                    models.EmailField(
+                        blank=True, max_length=254, null=True, unique=True, verbose_name="Email"
+                    ),
+                ),
+                ("phone", models.CharField(max_length=20, verbose_name="Телефон")),
+                ("address", models.TextField(verbose_name="Адрес проживания")),
+                ("position", models.CharField(max_length=255, verbose_name="Должность")),
+                (
+                    "telegram",
+                    models.CharField(
+                        blank=True, max_length=255, null=True, verbose_name="Telegram"
+                    ),
+                ),
+                (
+                    "role",
+                    models.CharField(
+                        choices=[("employee", "Сотрудник"), ("executor", "Исполнитель")],
+                        max_length=50,
+                        verbose_name="Роль",
+                    ),
+                ),
+                (
+                    "work_experience",
+                    models.PositiveIntegerField(default=0, verbose_name="Опыт работы"),
+                ),
+                ("start_of_work", models.DateField(verbose_name="Дата начала работы")),
+                (
+                    "avatar",
+                    django_resized.forms.ResizedImageField(
+                        blank=True,
+                        crop=None,
+                        force_format="WEBP",
+                        keep_meta=True,
+                        null=True,
+                        quality=75,
+                        scale=None,
+                        size=None,
+                        upload_to=employees.media_path.employee_avatar_upload_path,
+                        verbose_name="Аватарка",
+                    ),
+                ),
+                (
+                    "is_blacklist",
+                    models.BooleanField(default=False, verbose_name="В черном списке"),
+                ),
+                ("is_active", models.BooleanField(default=True, verbose_name="Активный")),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="employees",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="employees",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Пользователь",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Сотрудник',
-                'verbose_name_plural': 'Сотрудники',
-                'db_table': 'employees',
-                'unique_together': {('user', 'company')},
+                "verbose_name": "Сотрудник",
+                "verbose_name_plural": "Сотрудники",
+                "db_table": "employees",
+                "unique_together": {("user", "company")},
             },
         ),
     ]

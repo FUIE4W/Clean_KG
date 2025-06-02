@@ -2,17 +2,23 @@ from django.contrib import admin
 from modeltranslation.admin import TranslationAdmin
 
 from app.admin import ModelAdmin
-from companies.forms import CompanyForm, CompanyServiceForm, WorkingHoursForm, FaqForm, CounterPartyForm
+from companies.forms import (
+    CompanyForm,
+    CompanyServiceForm,
+    CounterPartyForm,
+    FaqForm,
+    WorkingHoursForm,
+)
 from companies.models import (
     CompanyModel,
-    FaqModel,
-    SocialNetworkModel,
-    GalleryModel,
-    CompanyServiceModel,
-    WorkingHoursModel,
-    CounterPartyModel,
     CompanyNumbersModel,
-    CompanySettingModel
+    CompanyServiceModel,
+    CompanySettingModel,
+    CounterPartyModel,
+    FaqModel,
+    GalleryModel,
+    SocialNetworkModel,
+    WorkingHoursModel,
 )
 
 
@@ -31,7 +37,7 @@ class CompanyAdmin(ModelAdmin):
     form = CompanyForm
     list_display = ("name",)
     search_fields = ("name",)
-    prepopulated_fields = {'slug': ('name',)}
+    prepopulated_fields = {"slug": ("name",)}
 
 
 class FaqAdmin(TranslationAdmin):
@@ -42,12 +48,12 @@ class FaqAdmin(TranslationAdmin):
 
     class Media:
         js = (
-            'https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js',
-            'https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js',
-            'modeltranslation/js/tabbed_translation_fields.js',
+            "https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js",
+            "https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.2/jquery-ui.min.js",
+            "modeltranslation/js/tabbed_translation_fields.js",
         )
         css = {
-            'screen': ('modeltranslation/css/tabbed_translation_fields.css',),
+            "screen": ("modeltranslation/css/tabbed_translation_fields.css",),
         }
 
 
@@ -64,7 +70,14 @@ class GalleryAdmin(ModelAdmin):
 
 class CompanyServiceAdmin(ModelAdmin):
     form = CompanyServiceForm
-    list_display = ("id", "service__name", "service__category__name", "company__name", "price", "unit")
+    list_display = (
+        "id",
+        "service__name",
+        "service__category__name",
+        "company__name",
+        "price",
+        "unit",
+    )
     list_filter = ("company", "service__category__name")
     search_fields = ("company__name", "typeof_rooms__name")
 
@@ -76,12 +89,7 @@ class WorkingHoursAdmin(ModelAdmin):
 
 
 class CounterPartAdmin(ModelAdmin):
-    list_display = (
-        "id",
-        "inn",
-        "phone",
-        "is_blacklisted"
-    )
+    list_display = ("id", "inn", "phone", "is_blacklisted")
     search_fields = ("inn", "phone", "company__name")
     form = CounterPartyForm
 

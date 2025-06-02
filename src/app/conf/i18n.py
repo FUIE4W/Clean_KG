@@ -8,10 +8,10 @@ USE_i18N = True
 
 gettext = lambda s: s
 LANGUAGES = (
-    ('ru', gettext('Russian')),
-    ('ky', gettext('Kyrgyz')),
-    ('en', gettext('English')),
+    ("ru", gettext("Russian")),
+    ("ky", gettext("Kyrgyz")),
+    ("en", gettext("English")),
 )
 
-MODELTRANSLATION_DEFAULT_LANGUAGE = 'ru'
-MODELTRANSLATION_FALLBACK_LANGUAGES = ('ru', 'ky', 'en')
+MODELTRANSLATION_DEFAULT_LANGUAGE = "ru"
+MODELTRANSLATION_FALLBACK_LANGUAGES = ("ru", "ky", "en")

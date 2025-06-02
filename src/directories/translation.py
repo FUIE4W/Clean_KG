@@ -1,52 +1,52 @@
-from modeltranslation.translator import register, TranslationOptions
+from modeltranslation.translator import TranslationOptions, register
 
 from directories.models import (
     CategoryModel,
+    ItemOfExpenditureModel,
+    OrderTypeModel,
     ServiceModel,
-    TypeOfRoomModel,
     ServicesAdditionalDetailsModel,
     ServicesAdditionalDetailsSelectionModel,
     TypeOfAppealModel,
-    OrderTypeModel,
-    ItemOfExpenditureModel
+    TypeOfRoomModel,
 )
 
 
 @register(CategoryModel)
 class CategoryTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(ServiceModel)
 class ServiceTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(TypeOfRoomModel)
 class TypeOfRoomTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(ServicesAdditionalDetailsModel)
 class ServicesAdditionalDetailsTranslationOptions(TranslationOptions):
-    fields = ('name', 'description')
+    fields = ("name", "description")
 
 
 @register(ServicesAdditionalDetailsSelectionModel)
 class ServicesAdditionalDetailsSelectionTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(TypeOfAppealModel)
 class TypeOfAppealTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(OrderTypeModel)
 class OrderTypeTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)
 
 
 @register(ItemOfExpenditureModel)
 class ItemOfExpenditureTranslationOptions(TranslationOptions):
-    fields = ('name',)
+    fields = ("name",)

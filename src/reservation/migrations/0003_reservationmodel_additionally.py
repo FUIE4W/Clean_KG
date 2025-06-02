@@ -6,14 +6,19 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0012_ordertypemodel_typeofappealmodel'),
-        ('reservation', '0002_reservationmodel_type_of_room'),
+        ("directories", "0012_ordertypemodel_typeofappealmodel"),
+        ("reservation", "0002_reservationmodel_type_of_room"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='reservationmodel',
-            name='additionally',
-            field=models.ManyToManyField(blank=True, related_name='reservations', to='directories.servicesadditionaldetailsselectionmodel', verbose_name='Дополнительно'),
+            model_name="reservationmodel",
+            name="additionally",
+            field=models.ManyToManyField(
+                blank=True,
+                related_name="reservations",
+                to="directories.servicesadditionaldetailsselectionmodel",
+                verbose_name="Дополнительно",
+            ),
         ),
     ]

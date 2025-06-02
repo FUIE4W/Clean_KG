@@ -7,13 +7,18 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0009_servicesadditionaldetailsmodel_and_more'),
+        ("directories", "0009_servicesadditionaldetailsmodel_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='servicesadditionaldetailsselectionmodel',
-            name='additional_details',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='selections', to='directories.servicesadditionaldetailsmodel', verbose_name='Услуги и дополнительные детали выбора'),
+            model_name="servicesadditionaldetailsselectionmodel",
+            name="additional_details",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="selections",
+                to="directories.servicesadditionaldetailsmodel",
+                verbose_name="Услуги и дополнительные детали выбора",
+            ),
         ),
     ]

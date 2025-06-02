@@ -6,43 +6,53 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0011_merge_20241201_0208'),
+        ("directories", "0011_merge_20241201_0208"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='OrderTypeModel',
+            name="OrderTypeModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
             ],
             options={
-                'verbose_name': 'Тип заказа',
-                'verbose_name_plural': 'Типы заказа',
-                'db_table': 'order_types',
+                "verbose_name": "Тип заказа",
+                "verbose_name_plural": "Типы заказа",
+                "db_table": "order_types",
             },
         ),
         migrations.CreateModel(
-            name='TypeOfAppealModel',
+            name="TypeOfAppealModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('name', models.CharField(max_length=1024, verbose_name='Название')),
-                ('name_ru', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_ky', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('name_en', models.CharField(max_length=1024, null=True, verbose_name='Название')),
-                ('by_default', models.BooleanField(default=False, verbose_name='По умолчанию')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("name", models.CharField(max_length=1024, verbose_name="Название")),
+                ("name_ru", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_ky", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("name_en", models.CharField(max_length=1024, null=True, verbose_name="Название")),
+                ("by_default", models.BooleanField(default=False, verbose_name="По умолчанию")),
             ],
             options={
-                'verbose_name': 'Тип обращения',
-                'verbose_name_plural': 'Типы обращения',
-                'db_table': 'types_of_appeal',
+                "verbose_name": "Тип обращения",
+                "verbose_name_plural": "Типы обращения",
+                "db_table": "types_of_appeal",
             },
         ),
     ]

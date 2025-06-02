@@ -1,6 +1,6 @@
 from django.db import IntegrityError
-from rest_framework import serializers
 from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
 
 from companies.models import CompanyModel
 from employees.models import EmployeeModel
@@ -33,9 +33,9 @@ class EmployeeListSerializer(serializers.ModelSerializer):
         )
 
     def validate(self, data):
-        request = self.context.get('request')
+        request = self.context.get("request")
         company = self.instance.company if self.instance else None
-        inn = data.get('inn')
+        inn = data.get("inn")
 
         # Если объект создаётся, нужно определить компанию (например, через request.user)
         if not company and request:
@@ -50,9 +50,9 @@ class EmployeeListSerializer(serializers.ModelSerializer):
                 qs = qs.exclude(pk=self.instance.pk)
 
             if qs.exists():
-                raise serializers.ValidationError({
-                    'inn': "Сотрудник с таким ИНН уже существует в этой компании."
-                })
+                raise serializers.ValidationError(
+                    {"inn": "Сотрудник с таким ИНН уже существует в этой компании."}
+                )
 
         return data
 
@@ -74,7 +74,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
             "role",
             "work_experience",
             "start_of_work",
-            "is_top"
+            "is_top",
         )
         extra_kwargs = {"telegram": {"required": True}}
 
@@ -87,12 +87,13 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
                 first_name=validated_data["first_name"],
                 last_name=validated_data["last_name"],
                 patronymic=validated_data.get("patronymic"),
-                inn=validated_data["inn"]
+                inn=validated_data["inn"],
             )
         try:
             instance = EmployeeModel.objects.create(user=user, **validated_data)
             send_phone_activation_code_task.delay(user.id)
         except IntegrityError:
             raise serializers.ValidationError(
-                _("Сотрудник с такими значениями полей Пользователь и Компания уже существует."))
+                _("Сотрудник с такими значениями полей Пользователь и Компания уже существует.")
+            )
         return instance

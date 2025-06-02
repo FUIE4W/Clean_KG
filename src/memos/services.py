@@ -1,5 +1,8 @@
-
-from memos.choices import MemosStatusChoices, MemoAgreementStageChoices, MemoAgreementDecisionChoices
+from memos.choices import (
+    MemoAgreementDecisionChoices,
+    MemoAgreementStageChoices,
+    MemosStatusChoices,
+)
 from memos.models import MemoAgreementModel, MemosModel
 from memos.utils import escape_telegram_markdown
 from notifications.models import NotificationModel
@@ -28,40 +31,41 @@ class MemoStateMachine:
     def _create_agreement_stages(self):
         if self.memo.initiator:
             exists = MemoAgreementModel.objects.filter(
-                memo=self.memo,
-                stage=MemoAgreementStageChoices.CREATED
+                memo=self.memo, stage=MemoAgreementStageChoices.CREATED
             ).exists()
             if not exists:
                 MemoAgreementModel.objects.create(
                     memo=self.memo,
                     employee=self.memo.initiator,
-                    stage=MemoAgreementStageChoices.CREATED
+                    stage=MemoAgreementStageChoices.CREATED,
                 )
         familiarizer = self.memo.chain_of_agreement.familiarizer
         if familiarizer:
             exists = MemoAgreementModel.objects.filter(
-                memo=self.memo,
-                stage=MemoAgreementStageChoices.FAMILIARIZATION
+                memo=self.memo, stage=MemoAgreementStageChoices.FAMILIARIZATION
             ).exists()
             if not exists:
                 MemoAgreementModel.objects.create(
                     memo=self.memo,
                     employee=familiarizer,
-                    stage=MemoAgreementStageChoices.FAMILIARIZATION
+                    stage=MemoAgreementStageChoices.FAMILIARIZATION,
                 )
         exists = MemoAgreementModel.objects.filter(
             stage=MemoAgreementStageChoices.AGREEMENT,
             memo=self.memo,
-            decision=MemoAgreementDecisionChoices.REJECT).exists()
+            decision=MemoAgreementDecisionChoices.REJECT,
+        ).exists()
         if exists:
-            MemoAgreementModel.objects.filter(stage=MemoAgreementStageChoices.AGREEMENT, memo=self.memo).delete()
+            MemoAgreementModel.objects.filter(
+                stage=MemoAgreementStageChoices.AGREEMENT, memo=self.memo
+            ).delete()
         stages = self.memo.chain_of_agreement.chain_of_agreement_stages.order_by("order")
         first_stage = stages.first()
         if first_stage:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=first_stage.agreement_by,
-                stage=MemoAgreementStageChoices.AGREEMENT
+                stage=MemoAgreementStageChoices.AGREEMENT,
             )
 
     def _create_accountant_agreement(self):
@@ -70,7 +74,7 @@ class MemoStateMachine:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=accountant,
-                stage=MemoAgreementStageChoices.PAYMENT_CONFIRMATION
+                stage=MemoAgreementStageChoices.PAYMENT_CONFIRMATION,
             )
 
     def _create_closed_by_agreement(self):
@@ -79,14 +83,16 @@ class MemoStateMachine:
             MemoAgreementModel.objects.create(
                 memo=self.memo,
                 employee=closed_by,
-                stage=MemoAgreementStageChoices.WAITING_DOCUMENTS
+                stage=MemoAgreementStageChoices.WAITING_DOCUMENTS,
             )
 
     def _notify(self, user, title, memo: MemosModel):
         title = escape_telegram_markdown(title)
         number = escape_telegram_markdown(str(memo.id))
         amount = escape_telegram_markdown(str(memo.amount))
-        due_date = escape_telegram_markdown(memo.payment_term.strftime("%d.%m.%Y") if memo.payment_term else "")
+        due_date = escape_telegram_markdown(
+            memo.payment_term.strftime("%d.%m.%Y") if memo.payment_term else ""
+        )
         description = escape_telegram_markdown(memo.description or "")
         full_url = escape_telegram_markdown(f"https://example.com/{number}")
 
@@ -109,7 +115,9 @@ class MemoStateMachine:
             self._notify(familiarizer.user, "ОЗНАКОМЬТЕСЬ с Заявкой", self.memo)
 
     def _notify_first_approver(self):
-        first_stage = self.memo.chain_of_agreement.chain_of_agreement_stages.order_by("order").first()
+        first_stage = self.memo.chain_of_agreement.chain_of_agreement_stages.order_by(
+            "order"
+        ).first()
         if first_stage:
             self._notify(first_stage.agreement_by.user, "СОГЛАСУЙТЕ Заявку", self.memo)
 

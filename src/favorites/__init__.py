@@ -1,1 +1,1 @@
-default_app_config = 'favorites.apps.FavoritesConfig'
+default_app_config = "favorites.apps.FavoritesConfig"

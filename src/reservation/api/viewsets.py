@@ -5,10 +5,14 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
 
+from app.api.viewsets import (
+    DefaultCreateModelMixin,
+    DefaultUpdateModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+)
 from directories.models import TypeOfAppealModel
 from reservation.api import serializers
-from app.api.viewsets import DefaultCreateModelMixin, ResponseWithRetrieveSerializerMixin, DefaultUpdateModelMixin
-from reservation.api.permissions import IsReservationServicePermission, IsReservationPermission
+from reservation.api.permissions import IsReservationPermission, IsReservationServicePermission
 from reservation.choices import ReservationStateChoices, ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 
@@ -18,7 +22,8 @@ class ReservationViewSet(
     mixins.RetrieveModelMixin,
     mixins.ListModelMixin,
     ResponseWithRetrieveSerializerMixin,  # Response with retrieve or default serializer
-    GenericViewSet, ):
+    GenericViewSet,
+):
     queryset = ReservationModel.objects.all()
     serializer_class = serializers.ReservationSerializer
     serializer_action_classes = {
@@ -103,7 +108,8 @@ class ReservationServiceViewSet(
     ResponseWithRetrieveSerializerMixin,
     DefaultUpdateModelMixin,
     mixins.DestroyModelMixin,
-    GenericViewSet):
+    GenericViewSet,
+):
     queryset = ReservationServiceModel.objects.all()
     serializer_class = serializers.ReservationServiceSerializer
     serializer_action_classes = {
@@ -113,7 +119,9 @@ class ReservationServiceViewSet(
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return ReservationServiceModel.objects.filter(reservation_id=self.kwargs.get("reservation_id"))
+        return ReservationServiceModel.objects.filter(
+            reservation_id=self.kwargs.get("reservation_id")
+        )
 
     def perform_create(self, serializer):
         return serializer.save(reservation_id=self.kwargs.get("reservation_id"))

@@ -1,5 +1,5 @@
-from taggit.models import Tag, TaggedItem
 from slugify import slugify
+from taggit.models import Tag, TaggedItem
 
 
 class RuTag(Tag):

@@ -1,50 +1,53 @@
-from django.db.models import Case, When, Value, IntegerField
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db.models import Case, IntegerField, Value, When
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
-from rest_framework.mixins import UpdateModelMixin, CreateModelMixin
+from rest_framework.exceptions import ValidationError as DRFValidationError
+from rest_framework.filters import SearchFilter
+from rest_framework.mixins import CreateModelMixin, UpdateModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.viewsets import GenericViewSet
-from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.exceptions import ValidationError as DRFValidationError
-from django.core.exceptions import ValidationError as DjangoValidationError
-from rest_framework.filters import SearchFilter
 
-from chain_of_agreement.models import ChainOfAgreementModel, ChainOfAgreementStageModel
-from companies.api import serializers
 from app.api.viewsets import (
-    ResponseWithRetrieveSerializerMixin,
+    DefaultCreateModelMixin,
     DefaultModelViewSet,
     DefaultUpdateModelMixin,
-    DefaultCreateModelMixin
+    ResponseWithRetrieveSerializerMixin,
 )
+from chain_of_agreement.models import ChainOfAgreementModel, ChainOfAgreementStageModel
+from companies.api import serializers
 from companies.api.filters import (
-    CompanyFilter,
-    CompanyServiceFilter,
     CompanyCategoryFilter,
-    CounterPartyFilter,
+    CompanyChainOfAgreementFilter,
+    CompanyFilter,
+    CompanyOrderModelFilter,
     CompanyReservationFilter,
-    CompanyOrderModelFilter, CompanyChainOfAgreementFilter
+    CompanyServiceFilter,
+    CounterPartyFilter,
 )
 from companies.api.permissions import (
-    IsOwnerCompany,
-    IsOwnerCompanyNumbers,
-    IsOwner,
-    IsCompanyReservationServicePermission,
     IsCompanyReservationAddressPermission,
-    IsOwnerCompanyOrderPermission, IsOwnerCompanyChainOfAgreementPermission, IsOwnerChainOfAgreementStagePermission
+    IsCompanyReservationServicePermission,
+    IsOwner,
+    IsOwnerChainOfAgreementStagePermission,
+    IsOwnerCompany,
+    IsOwnerCompanyChainOfAgreementPermission,
+    IsOwnerCompanyNumbers,
+    IsOwnerCompanyOrderPermission,
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
     CompanyModel,
-    FaqModel,
-    SocialNetworkModel,
-    GalleryModel,
-    CompanyServiceModel,
-    WorkingHoursModel,
-    CounterPartyModel,
     CompanyNumbersModel,
+    CompanyServiceModel,
+    CounterPartyModel,
+    FaqModel,
+    GalleryModel,
+    SocialNetworkModel,
+    WorkingHoursModel,
 )
 from directories.models import CategoryModel
 from employees.models import EmployeeModel
@@ -87,13 +90,13 @@ class FaqViewSet(DefaultModelViewSet):
     serializer_class = serializers.FaqSerializer
 
     def get_queryset(self):
-        return FaqModel.objects.filter(company_id=self.kwargs['company_id'])
+        return FaqModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
         try:
-            return serializer.save(company_id=self.kwargs['company_id'])
+            return serializer.save(company_id=self.kwargs["company_id"])
         except DjangoValidationError as e:
-            raise DRFValidationError(e.message_dict if hasattr(e, 'message_dict') else e.messages)
+            raise DRFValidationError(e.message_dict if hasattr(e, "message_dict") else e.messages)
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -106,10 +109,10 @@ class SocialNetworkViewSet(DefaultModelViewSet):
     serializer_class = serializers.SocialNetworkSerializer
 
     def get_queryset(self):
-        return SocialNetworkModel.objects.filter(company_id=self.kwargs['company_id'])
+        return SocialNetworkModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -122,10 +125,10 @@ class GalleryViewSet(DefaultModelViewSet):
     serializer_class = serializers.GallerySerializer
 
     def get_queryset(self):
-        return GalleryModel.objects.filter(company_id=self.kwargs['company_id'])
+        return GalleryModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -146,10 +149,10 @@ class CompanyServiceViewSet(DefaultModelViewSet):
     filterset_class = CompanyServiceFilter
 
     def get_queryset(self):
-        return CompanyServiceModel.objects.filter(company_id=self.kwargs['company_id'])
+        return CompanyServiceModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -170,24 +173,26 @@ class WorkingHoursViewSet(DefaultModelViewSet):
 
     def get_queryset(self):
         """
-           Returns a queryset of WorkingHoursModel filtered by company_id and ordered by days of the week.
+        Returns a queryset of WorkingHoursModel filtered by company_id and ordered by days of the week.
 
-           The days of the week are ordered from Monday (1) to Sunday (7).
-           """
+        The days of the week are ordered from Monday (1) to Sunday (7).
+        """
         days_order = Case(
-            When(day='monday', then=Value(1)),
-            When(day='tuesday', then=Value(2)),
-            When(day='wednesday', then=Value(3)),
-            When(day='thursday', then=Value(4)),
-            When(day='friday', then=Value(5)),
-            When(day='saturday', then=Value(6)),
-            When(day='sunday', then=Value(7)),
+            When(day="monday", then=Value(1)),
+            When(day="tuesday", then=Value(2)),
+            When(day="wednesday", then=Value(3)),
+            When(day="thursday", then=Value(4)),
+            When(day="friday", then=Value(5)),
+            When(day="saturday", then=Value(6)),
+            When(day="sunday", then=Value(7)),
             output_field=IntegerField(),
         )
-        return WorkingHoursModel.objects.filter(company_id=self.kwargs['company_id']).order_by(days_order)
+        return WorkingHoursModel.objects.filter(company_id=self.kwargs["company_id"]).order_by(
+            days_order
+        )
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -200,7 +205,7 @@ class EmployeeViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = serializers.EmployeeSerializer
 
     def get_queryset(self):
-        return EmployeeModel.objects.filter(company_id=self.kwargs['company_id'], is_top=True)
+        return EmployeeModel.objects.filter(company_id=self.kwargs["company_id"], is_top=True)
 
 
 class CounterPartyViewSet(DefaultModelViewSet):
@@ -218,10 +223,10 @@ class CounterPartyViewSet(DefaultModelViewSet):
     filterset_class = CounterPartyFilter
 
     def get_queryset(self):
-        return CounterPartyModel.objects.filter(company_id=self.kwargs['company_id'])
+        return CounterPartyModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "list", "retrieve"):
@@ -236,8 +241,8 @@ class CompanyCategoryViewSet(mixins.ListModelMixin, GenericViewSet):
 
     def get_queryset(self):
         categories_ids = CategoryModel.objects.filter(
-            services__company_services__company_id=self.kwargs['company_id']
-        ).values_list('parent_id', flat=True)
+            services__company_services__company_id=self.kwargs["company_id"]
+        ).values_list("parent_id", flat=True)
         return CategoryModel.objects.filter(id__in=categories_ids)
 
 
@@ -246,12 +251,13 @@ class CompanyNumbersViewSet(
     mixins.UpdateModelMixin,
     mixins.DestroyModelMixin,
     ResponseWithRetrieveSerializerMixin,
-    GenericViewSet):
+    GenericViewSet,
+):
     queryset = CompanyNumbersModel.objects.all()
     serializer_class = serializers.CompanyNumbersSerializer
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -264,13 +270,16 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
     serializer_class = serializers.CompanySerializer
 
     def get_queryset(self):
-        company_id = self.kwargs['company_id']
-        return CompanyModel.objects.filter(
-            services__service_id__in=CompanyServiceModel.objects.filter(
-                company_id=company_id,
-                company__certified_company=False
-            ).values_list('service_id', flat=True)
-        ).exclude(id=company_id).distinct()
+        company_id = self.kwargs["company_id"]
+        return (
+            CompanyModel.objects.filter(
+                services__service_id__in=CompanyServiceModel.objects.filter(
+                    company_id=company_id, company__certified_company=False
+                ).values_list("service_id", flat=True)
+            )
+            .exclude(id=company_id)
+            .distinct()
+        )
 
 
 class CompanyReservationViewSet(
@@ -278,7 +287,8 @@ class CompanyReservationViewSet(
     DefaultUpdateModelMixin,  # Update response is overriden
     mixins.ListModelMixin,
     ResponseWithRetrieveSerializerMixin,  # Response with retrieve or default serializer
-    GenericViewSet, ):
+    GenericViewSet,
+):
     queryset = ReservationModel.objects.all()
     serializer_class = serializers.CompanyReservationRetrieveSerializer
     permission_classes = [IsAuthenticated]
@@ -295,17 +305,18 @@ class CompanyReservationViewSet(
     }
 
     def get_queryset(self):
-        return ReservationModel.objects.filter(company_id=self.kwargs['company_id']).exclude(
-            status=ReservationStatusChoices.DRAFT)
+        return ReservationModel.objects.filter(company_id=self.kwargs["company_id"]).exclude(
+            status=ReservationStatusChoices.DRAFT
+        )
 
     def get_permissions(self):
         if self.action in (
-                "create",
-                "update",
-                "partial_update",
-                "route_movement",
-                "closed_unsuccessfully",
-                "change_manager"
+            "create",
+            "update",
+            "partial_update",
+            "route_movement",
+            "closed_unsuccessfully",
+            "change_manager",
         ):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
@@ -343,7 +354,8 @@ class CompanyReservationServiceViewSet(
     ResponseWithRetrieveSerializerMixin,
     DefaultUpdateModelMixin,
     mixins.DestroyModelMixin,
-    GenericViewSet):
+    GenericViewSet,
+):
     queryset = ReservationServiceModel.objects.all()
     serializer_class = serializers.CompanyReservationServiceSerializer
     serializer_action_classes = {
@@ -353,7 +365,9 @@ class CompanyReservationServiceViewSet(
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return ReservationServiceModel.objects.filter(reservation_id=self.kwargs.get("reservation_id"))
+        return ReservationServiceModel.objects.filter(
+            reservation_id=self.kwargs.get("reservation_id")
+        )
 
     def perform_create(self, serializer):
         return serializer.save(reservation_id=self.kwargs.get("reservation_id"))
@@ -394,14 +408,16 @@ class CompanyOrderViewSet(
     filterset_class = CompanyOrderModelFilter
 
     def get_queryset(self):
-        return OrderModel.objects.filter(reservation__company_id=self.kwargs['company_id'])
+        return OrderModel.objects.filter(reservation__company_id=self.kwargs["company_id"])
 
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
     def route_movement(self, request, *args, **kwargs):
         instance = self.get_object()
         if instance.status == OrderStatusChoices.IN_PROCESSING:
             if len(instance.performers.all()) == 0 and instance.foreman is None:
-                raise ValidationError("A foreman and at least one performer are required to proceed with the order.")
+                raise ValidationError(
+                    "A foreman and at least one performer are required to proceed with the order."
+                )
             instance.status = OrderStatusChoices.TRANSFERRED_BRIGADE
         elif instance.status == OrderStatusChoices.TRANSFERRED_BRIGADE:
             instance.status = OrderStatusChoices.EXECUTION
@@ -422,10 +438,10 @@ class CompanyOrderViewSet(
 
     def get_permissions(self):
         if self.action in (
-                "update",
-                "partial_update",
-                "route_movement",
-                "closed_unsuccessfully",
+            "update",
+            "partial_update",
+            "route_movement",
+            "closed_unsuccessfully",
         ):
             self.permission_classes = [IsOwnerCompanyOrderPermission]
         return super().get_permissions()
@@ -444,10 +460,10 @@ class CompanyChainOfAgreementViewSet(DefaultModelViewSet):
     filterset_class = CompanyChainOfAgreementFilter
 
     def get_queryset(self):
-        return ChainOfAgreementModel.objects.filter(company_id=self.kwargs['company_id'])
+        return ChainOfAgreementModel.objects.filter(company_id=self.kwargs["company_id"])
 
     def perform_create(self, serializer):
-        return serializer.save(company_id=self.kwargs['company_id'])
+        return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "retrieve"):
@@ -456,21 +472,19 @@ class CompanyChainOfAgreementViewSet(DefaultModelViewSet):
 
 
 class ChainOfAgreementStageViewSet(
-    CreateModelMixin,
-    UpdateModelMixin,
-    mixins.DestroyModelMixin,
-    GenericViewSet):
+    CreateModelMixin, UpdateModelMixin, mixins.DestroyModelMixin, GenericViewSet
+):
     queryset = ChainOfAgreementStageModel.objects.all()
     serializer_class = serializers.ChainOfAgreementStageCreateUpdateSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return ChainOfAgreementStageModel.objects.filter(
-            chain_of_agreement_id=self.kwargs['chain_of_agreement_id']
+            chain_of_agreement_id=self.kwargs["chain_of_agreement_id"]
         )
 
     def perform_create(self, serializer):
-        return serializer.save(chain_of_agreement_id=self.kwargs['chain_of_agreement_id'])
+        return serializer.save(chain_of_agreement_id=self.kwargs["chain_of_agreement_id"])
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):

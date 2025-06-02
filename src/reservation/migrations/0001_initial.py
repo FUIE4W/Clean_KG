@@ -11,51 +11,185 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('companies', '0012_alter_companyservicemodel_service'),
-        ('directories', '0012_ordertypemodel_typeofappealmodel'),
-        ('users', '0006_contactpersonmodel'),
+        ("companies", "0012_alter_companyservicemodel_service"),
+        ("directories", "0012_ordertypemodel_typeofappealmodel"),
+        ("users", "0006_contactpersonmodel"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='ReservationModel',
+            name="ReservationModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('state', django_fsm.FSMField(choices=[('service', 'Service'), ('contact', 'Contact'), ('address', 'Address'), ('payment', 'Payment'), ('additionally', 'Additionally')], default='service', max_length=50, verbose_name='Состояние')),
-                ('status', models.CharField(choices=[('draft', 'Черновик'), ('new_appeal', 'Новое обращение'), ('in_processing', 'В обработке'), ('transferred_to_order', 'Переданы в заказ'), ('closed_unsuccessfully', 'Закрыт неуспешно')], default='draft', max_length=50, verbose_name='Статус')),
-                ('date_time_of_cleaning', models.DateTimeField(blank=True, null=True, verbose_name='Дата и время уборки')),
-                ('regularity', models.CharField(blank=True, choices=[('one_time_cleaning', 'Одноразовая уборка'), ('weekly_cleaning', 'Еженедельная уборка'), ('every_two_weeks', 'Каждые 2 недели'), ('every_three_weeks', 'Каждые 3 недели'), ('every_four_weeks', 'Каждые 4 недели'), ('every_six_weeks', 'Каждые 6 недели'), ('every_eight_weeks', 'Каждые 8 недели')], max_length=50, null=True, verbose_name='Регулярность')),
-                ('payment_method', models.CharField(blank=True, choices=[('in_cash', 'Наличными'), ('bank_card', 'Банковской картой')], max_length=50, null=True, verbose_name='Способ оплаты')),
-                ('additional_information', models.TextField(blank=True, null=True, verbose_name='Дополнительная информация')),
-                ('address', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='reservations', to='users.addressmodel', verbose_name='Адрес')),
-                ('company', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reservations', to='companies.companymodel', verbose_name='Компания')),
-                ('contact_person', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='reservations', to='users.contactpersonmodel', verbose_name='Контактное лицо')),
-                ('type_of_appeal', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='reservations', to='directories.typeofappealmodel', verbose_name='Тип обращения')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reservations', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "state",
+                    django_fsm.FSMField(
+                        choices=[
+                            ("service", "Service"),
+                            ("contact", "Contact"),
+                            ("address", "Address"),
+                            ("payment", "Payment"),
+                            ("additionally", "Additionally"),
+                        ],
+                        default="service",
+                        max_length=50,
+                        verbose_name="Состояние",
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("draft", "Черновик"),
+                            ("new_appeal", "Новое обращение"),
+                            ("in_processing", "В обработке"),
+                            ("transferred_to_order", "Переданы в заказ"),
+                            ("closed_unsuccessfully", "Закрыт неуспешно"),
+                        ],
+                        default="draft",
+                        max_length=50,
+                        verbose_name="Статус",
+                    ),
+                ),
+                (
+                    "date_time_of_cleaning",
+                    models.DateTimeField(blank=True, null=True, verbose_name="Дата и время уборки"),
+                ),
+                (
+                    "regularity",
+                    models.CharField(
+                        blank=True,
+                        choices=[
+                            ("one_time_cleaning", "Одноразовая уборка"),
+                            ("weekly_cleaning", "Еженедельная уборка"),
+                            ("every_two_weeks", "Каждые 2 недели"),
+                            ("every_three_weeks", "Каждые 3 недели"),
+                            ("every_four_weeks", "Каждые 4 недели"),
+                            ("every_six_weeks", "Каждые 6 недели"),
+                            ("every_eight_weeks", "Каждые 8 недели"),
+                        ],
+                        max_length=50,
+                        null=True,
+                        verbose_name="Регулярность",
+                    ),
+                ),
+                (
+                    "payment_method",
+                    models.CharField(
+                        blank=True,
+                        choices=[("in_cash", "Наличными"), ("bank_card", "Банковской картой")],
+                        max_length=50,
+                        null=True,
+                        verbose_name="Способ оплаты",
+                    ),
+                ),
+                (
+                    "additional_information",
+                    models.TextField(
+                        blank=True, null=True, verbose_name="Дополнительная информация"
+                    ),
+                ),
+                (
+                    "address",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="reservations",
+                        to="users.addressmodel",
+                        verbose_name="Адрес",
+                    ),
+                ),
+                (
+                    "company",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="reservations",
+                        to="companies.companymodel",
+                        verbose_name="Компания",
+                    ),
+                ),
+                (
+                    "contact_person",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="reservations",
+                        to="users.contactpersonmodel",
+                        verbose_name="Контактное лицо",
+                    ),
+                ),
+                (
+                    "type_of_appeal",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="reservations",
+                        to="directories.typeofappealmodel",
+                        verbose_name="Тип обращения",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="reservations",
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name="Пользователь",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Бронирование',
-                'verbose_name_plural': 'Бронирования',
-                'db_table': 'reservation',
+                "verbose_name": "Бронирование",
+                "verbose_name_plural": "Бронирования",
+                "db_table": "reservation",
             },
         ),
         migrations.CreateModel(
-            name='ReservationServiceModel',
+            name="ReservationServiceModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('cleaning_area', models.IntegerField(default=0, verbose_name='площадь уборки')),
-                ('reservation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reservation_services', to='reservation.reservationmodel', verbose_name='Бронирование')),
-                ('service', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reservation_services', to='companies.companyservicemodel', verbose_name='Услуга компании')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                ("cleaning_area", models.IntegerField(default=0, verbose_name="площадь уборки")),
+                (
+                    "reservation",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="reservation_services",
+                        to="reservation.reservationmodel",
+                        verbose_name="Бронирование",
+                    ),
+                ),
+                (
+                    "service",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="reservation_services",
+                        to="companies.companyservicemodel",
+                        verbose_name="Услуга компании",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Услуга бронирование',
-                'verbose_name_plural': 'Услуги бронирования',
-                'db_table': 'reservation_services',
+                "verbose_name": "Услуга бронирование",
+                "verbose_name_plural": "Услуги бронирования",
+                "db_table": "reservation_services",
             },
         ),
     ]

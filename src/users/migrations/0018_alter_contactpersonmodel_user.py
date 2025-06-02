@@ -8,13 +8,20 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('users', '0017_contactpersonmodel_address'),
+        ("users", "0017_contactpersonmodel_address"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='contactpersonmodel',
-            name='user',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='contact_persons', to=settings.AUTH_USER_MODEL, verbose_name='Пользователь'),
+            model_name="contactpersonmodel",
+            name="user",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="contact_persons",
+                to=settings.AUTH_USER_MODEL,
+                verbose_name="Пользователь",
+            ),
         ),
     ]
