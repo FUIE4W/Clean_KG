@@ -1,3 +1,4 @@
+from django.core.validators import RegexValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_resized import ResizedImageField
@@ -206,7 +207,13 @@ class CounterPartyModel(TimestampedModel):
         verbose_name=_("Тип контрагента"),
         default=CounterPartyChoices.INDIVIDUAL
     )
-    inn = models.IntegerField(verbose_name=_("ИНН"), help_text="Введите 14 чисел")
+    inn = models.CharField(verbose_name=_("ИНН"), max_length=14, help_text="Введите 14 чисел",
+                           validators=[
+                               RegexValidator(
+                                   regex=r'^\d{14}$',
+                                   message=_("ИНН должен содержать ровно 14 цифр")
+                               )
+                           ])
     organization_name = models.CharField(max_length=255, verbose_name=_('Название организаций'), blank=True, null=True)
     phone = models.CharField(max_length=255, blank=True, null=True, verbose_name=_('Телефон'))
     field_activity = models.CharField(max_length=255, verbose_name=_("Основная сфера деятельности"))
