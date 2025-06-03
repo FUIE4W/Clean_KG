@@ -80,13 +80,13 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         try:
-            user = User.objects.get(phone=validated_data["phone"], is_active=False)
+            user = User.objects.get(phone=validated_data["phone"])
         except User.DoesNotExist:
             user = User.objects.create_user(
                 phone=validated_data["phone"],
-                first_name=validated_data["first_name"],
-                last_name=validated_data["last_name"],
-                patronymic=validated_data.get("patronymic"),
+                first_name=validated_data.get("first_name", ""),
+                last_name=validated_data.get("last_name", ""),
+                patronymic=validated_data.get("patronymic", ""),
                 inn=validated_data["inn"],
             )
         try:
