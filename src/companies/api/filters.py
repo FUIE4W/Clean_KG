@@ -29,6 +29,7 @@ class CompanyFilter(filters.FilterSet):
 
 class CompanyServiceFilter(filters.FilterSet):
     category_id = filters.CharFilter(method="filter_by_category_id")
+    typeof_rooms = filters.CharFilter(field_name="service__typeof_rooms", lookup_expr="exact")
 
     class Meta:
         model = CompanyServiceModel

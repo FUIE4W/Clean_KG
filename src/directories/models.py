@@ -71,6 +71,11 @@ class ServiceModel(TimestampedModel):
         default=UnitChoices.M2,
         verbose_name=_("Единица измерения"),
     )
+    typeof_rooms = models.ManyToManyField(
+        TypeOfRoomModel,
+        related_name="services",
+        verbose_name=_("Тип помещения"), blank=True
+    )
 
     class Meta:
         verbose_name = _("Услуга")
