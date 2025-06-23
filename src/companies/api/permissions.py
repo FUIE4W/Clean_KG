@@ -75,4 +75,4 @@ class IsOwnerChainOfAgreementStagePermission(BasePermission):
         return obj.chain_of_agreement.company.owner == request.user
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(owner=view.kwargs["company_id"]).owner == request.user
+        return CompanyModel.objects.get(id=view.kwargs["company_id"]).owner == request.user
