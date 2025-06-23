@@ -14,6 +14,7 @@ from reservation.choices import (
     ReservationStateChoices,
     ReservationStatusChoices,
 )
+from reservation.utils import escape_markdown
 
 
 class ReservationModel(TimestampedModel):
@@ -237,7 +238,7 @@ class ReservationModel(TimestampedModel):
                 """
 
         NotificationModel.objects.create(
-            user=self.company.owner, content=message, status=NotificationStatusChoices.PENDING
+            user=self.company.owner, content=escape_markdown(message), status=NotificationStatusChoices.PENDING
         )
 
 
