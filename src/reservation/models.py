@@ -45,6 +45,14 @@ class ReservationModel(TimestampedModel):
         related_name="reservations",
         verbose_name=_("Тип обращения"),
     )
+    order_type = models.ForeignKey(
+        to="directories.OrderTypeModel",
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name="reservations",
+        verbose_name=_("Тип заказа"),
+    )
     status = models.CharField(
         max_length=50,
         choices=ReservationStatusChoices.choices,

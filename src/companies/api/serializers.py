@@ -382,6 +382,7 @@ class CompanyReservationRetrieveSerializer(serializers.ModelSerializer):
             "manager",
             "payment_method",
             "type_of_appeal",
+            "order_type",
             "status",
             "regularity",
             "additional_information",
@@ -400,6 +401,7 @@ class CompanyReservationUpdateSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "type_of_appeal",
+            "order_type",
             "date_time_of_cleaning",
             "regularity",
             "payment_method",
