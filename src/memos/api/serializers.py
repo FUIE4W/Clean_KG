@@ -81,19 +81,32 @@ class MemosCounterPartySerializer(serializers.ModelSerializer):
         )
 
 
-class MemosListSerializer(serializers.ModelSerializer):
-    initiator = EmployeeSerializer()
-    counter_party = MemosCounterPartySerializer()
 
-    class Meta:
-        model = MemosModel
-        fields = ("id", "initiator", "counter_party", "amount", "status", "description")
 
 
 class MemoFileSerializer(serializers.ModelSerializer):
     class Meta:
         model = MemoFileModel
         fields = ("id", "file")
+
+
+class MemosListSerializer(serializers.ModelSerializer):
+    initiator = EmployeeSerializer()
+    counter_party = MemosCounterPartySerializer()
+    files = MemoFileSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = MemosModel
+        fields = (
+            "id",
+            "initiator",
+            "counter_party",
+            "amount",
+            "currency",
+            "status",
+            "description",
+            "files",
+        )
 
 
 class MemoAgreementSerializer(serializers.ModelSerializer):
