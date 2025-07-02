@@ -87,8 +87,12 @@ class ServiceAllViewSet(mixins.ListModelMixin, GenericViewSet):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        return ServiceModel.objects.filter(company_services__isnull=False).annotate(
-            min_price=Min("company_services__price"), max_price=Max("company_services__price")
+        return (
+            ServiceModel.objects.select_related("category")
+            .filter(company_services__isnull=False)
+            .annotate(
+                min_price=Min("company_services__price"), max_price=Max("company_services__price")
+            )
         )
 
 

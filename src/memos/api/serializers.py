@@ -81,9 +81,6 @@ class MemosCounterPartySerializer(serializers.ModelSerializer):
         )
 
 
-
-
-
 class MemoFileSerializer(serializers.ModelSerializer):
     class Meta:
         model = MemoFileModel
