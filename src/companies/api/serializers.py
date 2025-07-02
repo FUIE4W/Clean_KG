@@ -351,6 +351,11 @@ class CompanyReservationListSerializer(serializers.ModelSerializer):
 
 
 class CompanyReservationServiceRetrieveSerializer(serializers.ModelSerializer):
+    service_name = serializers.ReadOnlyField()
+    unit = serializers.ReadOnlyField()
+    price = serializers.ReadOnlyField()
+    category_id = serializers.ReadOnlyField()
+
     class Meta:
         model = ReservationServiceModel
         fields = "__all__"
