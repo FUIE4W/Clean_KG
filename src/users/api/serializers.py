@@ -31,6 +31,7 @@ class UserSerializer(serializers.ModelSerializer):
             "company",
             "company_id",
             "employee_id",
+            "employee_company_id",
             "username",
             "first_name",
             "last_name",
