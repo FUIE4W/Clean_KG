@@ -246,7 +246,9 @@ class ReservationModel(TimestampedModel):
                 """
 
         NotificationModel.objects.create(
-            user=self.company.owner, content=escape_markdown(message), status=NotificationStatusChoices.PENDING
+            user=self.company.owner,
+            content=escape_markdown(message),
+            status=NotificationStatusChoices.PENDING,
         )
 
 

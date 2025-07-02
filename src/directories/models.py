@@ -72,9 +72,7 @@ class ServiceModel(TimestampedModel):
         verbose_name=_("Единица измерения"),
     )
     typeof_rooms = models.ManyToManyField(
-        TypeOfRoomModel,
-        related_name="services",
-        verbose_name=_("Тип помещения"), blank=True
+        TypeOfRoomModel, related_name="services", verbose_name=_("Тип помещения"), blank=True
     )
 
     class Meta:

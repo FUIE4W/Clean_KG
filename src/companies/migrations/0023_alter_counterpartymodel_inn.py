@@ -7,13 +7,22 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0022_alter_counterpartymodel_inn'),
+        ("companies", "0022_alter_counterpartymodel_inn"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='counterpartymodel',
-            name='inn',
-            field=models.CharField(help_text='Введите 14 чисел', max_length=14, validators=[django.core.validators.RegexValidator(message='ИНН должен содержать ровно 14 цифр', regex='^\\d{14}$')], verbose_name='ИНН'),
+            model_name="counterpartymodel",
+            name="inn",
+            field=models.CharField(
+                help_text="Введите 14 чисел",
+                max_length=14,
+                validators=[
+                    django.core.validators.RegexValidator(
+                        message="ИНН должен содержать ровно 14 цифр", regex="^\\d{14}$"
+                    )
+                ],
+                verbose_name="ИНН",
+            ),
         ),
     ]
