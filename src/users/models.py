@@ -53,6 +53,11 @@ class User(AbstractUser):
         return employee.id if employee else None
 
     @property
+    def employee_company_id(self):
+        employee = self.employees.first()
+        return employee.company_id if employee and hasattr(employee, 'company_id') else None
+
+    @property
     def company_name(self):
         company = self.companies.first()
         return company.name if company else "У вас нет компании"
