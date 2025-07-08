@@ -52,7 +52,7 @@ class UserSerializer(serializers.ModelSerializer):
             return UserCompanySerializer(company).data
         if obj.employee_id:
             employee = obj.employees.first()
-            if employee and hasattr(employee, 'company'):
+            if employee and hasattr(employee, "company"):
                 return UserCompanySerializer(employee.company).data
         return None
 
