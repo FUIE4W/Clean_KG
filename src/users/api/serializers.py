@@ -22,7 +22,7 @@ class UserCompanySerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(serializers.ModelSerializer):
-    company = UserCompanySerializer(source="companies.first", read_only=True)
+    company = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -45,6 +45,16 @@ class UserSerializer(serializers.ModelSerializer):
             "date_of_birth",
             "whatsapp",
         )
+
+    def get_company(self, obj):
+        if obj.company_id:
+            company = obj.companies.first()
+            return UserCompanySerializer(company).data
+        if obj.employee_id:
+            employee = obj.employees.first()
+            if employee and hasattr(employee, 'company'):
+                return UserCompanySerializer(employee.company).data
+        return None
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
