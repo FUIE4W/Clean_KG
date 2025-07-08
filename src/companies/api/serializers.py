@@ -73,7 +73,9 @@ class CompanyUpdateSerializer(TaggitSerializer, serializers.ModelSerializer):
     class Meta:
         model = CompanyModel
         fields = (
-            "description",
+            "description_ru",
+            "description_ky",
+            "description_en",
             "website",
             "phone",
             "address",
