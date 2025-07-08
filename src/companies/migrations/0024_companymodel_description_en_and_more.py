@@ -6,23 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0023_alter_counterpartymodel_inn'),
+        ("companies", "0023_alter_counterpartymodel_inn"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='companymodel',
-            name='description_en',
-            field=models.TextField(blank=True, null=True, verbose_name='Описание'),
+            model_name="companymodel",
+            name="description_en",
+            field=models.TextField(blank=True, null=True, verbose_name="Описание"),
         ),
         migrations.AddField(
-            model_name='companymodel',
-            name='description_ky',
-            field=models.TextField(blank=True, null=True, verbose_name='Описание'),
+            model_name="companymodel",
+            name="description_ky",
+            field=models.TextField(blank=True, null=True, verbose_name="Описание"),
         ),
         migrations.AddField(
-            model_name='companymodel',
-            name='description_ru',
-            field=models.TextField(blank=True, null=True, verbose_name='Описание'),
+            model_name="companymodel",
+            name="description_ru",
+            field=models.TextField(blank=True, null=True, verbose_name="Описание"),
         ),
     ]

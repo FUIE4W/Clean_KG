@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from companies.models import FaqModel, CompanyModel
+from companies.models import CompanyModel, FaqModel
 
 
 @register(FaqModel)

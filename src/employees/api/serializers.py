@@ -89,7 +89,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
                 last_name=validated_data.get("last_name", ""),
                 patronymic=validated_data.get("patronymic", ""),
                 inn=validated_data["inn"],
-                role=RoleChoices.IS_EMPLOYEE
+                role=RoleChoices.IS_EMPLOYEE,
             )
         try:
             instance = EmployeeModel.objects.create(user=user, **validated_data)
