@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from companies.models import CompanyModel
 from employees.models import EmployeeModel
+from users.choices import RoleChoices
 from users.models import User
 from users.tasks import send_phone_activation_code_task
 
@@ -88,6 +89,7 @@ class EmployeeCreateSerializer(serializers.ModelSerializer):
                 last_name=validated_data.get("last_name", ""),
                 patronymic=validated_data.get("patronymic", ""),
                 inn=validated_data["inn"],
+                role=RoleChoices.IS_EMPLOYEE
             )
         try:
             instance = EmployeeModel.objects.create(user=user, **validated_data)
