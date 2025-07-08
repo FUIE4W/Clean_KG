@@ -1,5 +1,7 @@
 import re
 
+from companies.models import CompanyModel
+
 BAD_WORDS = {
     "ахуеть",
     "ахуевать",
@@ -416,3 +418,10 @@ if contains_bad_words(user_text):
     print("Текст содержит запрещённые слова!")
 else:
     print("Текст прошёл проверку.")
+
+
+def description_company_name():
+    odp = CompanyModel.objects.all()
+    for company in odp:
+        company_description_ru = company.description
+        company.save()
