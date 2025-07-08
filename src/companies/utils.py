@@ -423,5 +423,5 @@ else:
 def description_company_name():
     odp = CompanyModel.objects.all()
     for company in odp:
-        company_description_ru = company.description
+        company.description_ru = company.description
         company.save()
