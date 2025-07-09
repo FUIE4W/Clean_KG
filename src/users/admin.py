@@ -72,4 +72,3 @@ class ContactPersonAdmin(admin.ModelAdmin):
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(ActivationCode, ActivationCodeAdmin)
 admin.site.register(AddressModel, AddressAdmin)
-admin.site.register(ContactPersonModel, ContactPersonAdmin)

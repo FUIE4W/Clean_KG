@@ -190,6 +190,15 @@ class ReservationModel(TimestampedModel):
         return total_sum
 
     def notification_create(self):
+        contact_person = self.address.contact_persons.first()
+        if self.address and self.address.contact_persons.exists():
+            contact_person = self.address.contact_persons.first()
+
+        cleaning_datetime = (
+            self.date_time_of_cleaning.strftime("%d.%m.%Y %H:%M")
+            if self.date_time_of_cleaning
+            else "Не указано"
+        )
         message = f"""
                 Обращение №{self.id}
 
@@ -202,9 +211,12 @@ class ReservationModel(TimestampedModel):
                 *Адрес*
                 - _{self.address.full_address}_
 
-                *Контактное лицо: {self.contact_person}*   
-                - Имя: _{self.contact_person.first_name if self.contact_person else ''}_
-                - Телефон: _{self.contact_person.phone if self.contact_person else ''}_
+                *Контактное лицо*   
+                - Имя: _{contact_person.contact_person if contact_person else 'Не указано'}_
+                - Телефон: _{contact_person.phone if contact_person else 'Не указано'}_
+
+                *Дата и время уборки*
+                - _{cleaning_datetime}_
 
                 *Объект уборки* 
                 - {self.type_of_room.name}
