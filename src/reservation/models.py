@@ -8,6 +8,7 @@ from app.models import TimestampedModel
 from companies.choices import UnitChoices
 from notifications.choices import NotificationStatusChoices
 from notifications.models import NotificationModel
+from orders.models import OrderModel
 from reservation.choices import (
     ReservationPaymentMethodChoices,
     ReservationRegularityChoices,
@@ -167,6 +168,15 @@ class ReservationModel(TimestampedModel):
     def additionally_send(self, **kwargs):
         self.status = ReservationStatusChoices.NEW_APPEAL
         self.notification_create()
+
+    @transition(
+        field=status,
+        source="*",
+        target=ReservationStatusChoices.TRANSFERRED_TO_ORDER
+    )
+    def transferred_to_order(self):
+        self.status = ReservationStatusChoices.TRANSFERRED_TO_ORDER
+        OrderModel.objects.create(reservation=self)
 
     @property
     def price(self):
