@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db.models import Case, IntegerField, Value, When
+from django.db.models import Case, IntegerField, Q, Value, When
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, status
 from rest_framework.decorators import action
@@ -240,10 +240,14 @@ class CompanyCategoryViewSet(mixins.ListModelMixin, GenericViewSet):
     filterset_class = CompanyCategoryFilter
 
     def get_queryset(self):
-        categories_ids = CategoryModel.objects.filter(
-            services__company_services__company_id=self.kwargs["company_id"]
-        ).values_list("parent_id", flat=True)
-        return CategoryModel.objects.filter(id__in=categories_ids)
+        return (
+            CategoryModel.objects.filter(
+                Q(services__company_services__company_id=self.kwargs["company_id"])
+                | Q(children__services__company_services__company_id=self.kwargs["company_id"])
+            )
+            .filter(parent__isnull=True)
+            .distinct()
+        )
 
 
 class CompanyNumbersViewSet(
