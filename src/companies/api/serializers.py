@@ -423,6 +423,12 @@ class CompanyReservationUpdateSerializer(serializers.ModelSerializer):
         )
 
 
+class CompanyReservationCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReservationModel
+        fields = ()
+
+
 class CompanyReservationRouteMovementSerializer:
     pass
 

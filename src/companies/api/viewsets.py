@@ -283,6 +283,7 @@ class CompanyCompetitorsViewSet(mixins.ListModelMixin, GenericViewSet):
 
 
 class CompanyReservationViewSet(
+    DefaultCreateModelMixin,
     mixins.RetrieveModelMixin,
     DefaultUpdateModelMixin,  # Update response is overriden
     mixins.ListModelMixin,
@@ -295,6 +296,7 @@ class CompanyReservationViewSet(
     filterset_class = CompanyReservationFilter
 
     serializer_action_classes = {
+        "create": serializers.CompanyReservationCreateSerializer,
         "list": serializers.CompanyReservationListSerializer,
         "retrieve": serializers.CompanyReservationRetrieveSerializer,
         "update": serializers.CompanyReservationUpdateSerializer,
@@ -307,6 +309,13 @@ class CompanyReservationViewSet(
     def get_queryset(self):
         return ReservationModel.objects.filter(company_id=self.kwargs["company_id"]).exclude(
             status=ReservationStatusChoices.DRAFT
+        )
+
+    def perform_create(self, serializer):
+        return serializer.save(
+            company_id=self.kwargs["company_id"],
+            manager=self.request.user.employees.first(),
+            status=ReservationStatusChoices.NEW_APPEAL,
         )
 
     def get_permissions(self):
