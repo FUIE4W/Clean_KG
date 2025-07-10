@@ -139,17 +139,18 @@ class ReservationModel(TimestampedModel):
         is_new = self._state.adding
         super().save(*args, **kwargs)
         if is_new:
-            self.first_name = self.user.first_name
-            self.last_name = self.user.last_name
-            self.patronymic = self.user.patronymic
-            self.email = self.user.email
-            self.phones = [
-                {
-                    "phone": self.user.phone,
-                    "is_whatsapp": self.user.is_whatsapp,
-                }
-            ]
-            self.save()
+            if self.user:
+                self.first_name = self.user.first_name
+                self.last_name = self.user.last_name
+                self.patronymic = self.user.patronymic
+                self.email = self.user.email
+                self.phones = [
+                    {
+                        "phone": self.user.phone,
+                        "is_whatsapp": self.user.is_whatsapp,
+                    }
+                ]
+                self.save()
 
     @transition(
         field=state,
