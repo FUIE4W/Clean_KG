@@ -316,7 +316,6 @@ class CompanyReservationViewSet(
             company_id=self.kwargs["company_id"],
             manager=self.request.user.employees.first(),
             status=ReservationStatusChoices.NEW_APPEAL,
-            user=self.request.user,
         )
 
     def get_permissions(self):

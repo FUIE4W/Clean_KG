@@ -426,7 +426,7 @@ class CompanyReservationUpdateSerializer(serializers.ModelSerializer):
 class CompanyReservationCreateSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
-        fields = ()
+        fields = ("user", )
 
 
 class CompanyReservationRouteMovementSerializer:
