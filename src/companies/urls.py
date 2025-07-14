@@ -61,12 +61,6 @@ router.register(
     viewsets.ChainOfAgreementStageViewSet,
     "chain_of_agreement_stages",
 )
-router.register(
-    "(?P<company_id>[^/.]+)/settings",
-    viewsets.CompanySettingsViewSet,
-    "company_settings",
-)
-
 urlpatterns = [
     path("", include(router.urls)),
 ]
