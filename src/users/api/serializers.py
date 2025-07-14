@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 from rest_framework.generics import get_object_or_404
 
-from companies.models import CompanyModel
+from companies.models import CompanyModel, CompanySettingModel
 from directories.api.serializers import CitySerializer
 from users.models import (
     ActivationCode,
@@ -23,6 +23,7 @@ class UserCompanySerializer(serializers.ModelSerializer):
 
 class UserSerializer(serializers.ModelSerializer):
     company = serializers.SerializerMethodField()
+    company_settings = serializers.SerializerMethodField()
 
     class Meta:
         model = User
@@ -44,6 +45,7 @@ class UserSerializer(serializers.ModelSerializer):
             "inn",
             "date_of_birth",
             "whatsapp",
+            "company_settings",
         )
 
     def get_company(self, obj):
@@ -54,6 +56,28 @@ class UserSerializer(serializers.ModelSerializer):
             employee = obj.employees.first()
             if employee and hasattr(employee, "company"):
                 return UserCompanySerializer(employee.company).data
+        return None
+
+    def get_company_settings(self, obj):
+        from companies.api.serializers import CompanySettingSerializer
+
+        company = None
+
+        if obj.company_id:
+            company = obj.companies.first()
+        elif obj.employee_id:
+            employee = obj.employees.first()
+            if employee and hasattr(employee, "company"):
+                company = employee.company
+
+        if company:
+            try:
+                settings = company.settings
+            except CompanySettingModel.DoesNotExist:
+                settings = CompanySettingModel.objects.create(company=company)
+
+            return CompanySettingSerializer(settings).data
+
         return None
 
 

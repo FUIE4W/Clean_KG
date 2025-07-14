@@ -8,6 +8,7 @@ from companies.models import (
     CompanyModel,
     CompanyNumbersModel,
     CompanyServiceModel,
+    CompanySettingModel,
     CounterPartyModel,
     FaqModel,
     GalleryModel,
@@ -715,3 +716,19 @@ class ChainOfAgreementStageCreateUpdateSerializer(serializers.ModelSerializer):
                 {"amount": _("Необходимо указать сумму для второго этапа согласования.")}
             )
         return super().validate(attrs)
+
+
+class CompanySettingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanySettingModel
+        fields = (
+            "is_leads",
+            "is_orders",
+            "is_employees",
+            "is_company",
+            "is_widgets",
+            "is_counterparties",
+            "is_memos",
+            "is_tasks",
+            "is_settings",
+        )

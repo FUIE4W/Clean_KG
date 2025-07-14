@@ -43,6 +43,7 @@ from companies.models import (
     CompanyModel,
     CompanyNumbersModel,
     CompanyServiceModel,
+    CompanySettingModel,
     CounterPartyModel,
     FaqModel,
     GalleryModel,
@@ -503,4 +504,30 @@ class ChainOfAgreementStageViewSet(
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsOwnerChainOfAgreementStagePermission]
+        return super().get_permissions()
+
+
+class CompanySettingsViewSet(
+    mixins.RetrieveModelMixin,
+    DefaultUpdateModelMixin,
+    GenericViewSet,
+):
+    queryset = CompanySettingModel.objects.all()
+    serializer_class = serializers.CompanySettingSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+
+        company_id = self.kwargs.get("company_id")
+        try:
+            return CompanySettingModel.objects.get(company_id=company_id)
+        except CompanySettingModel.DoesNotExist:
+            from companies.models import CompanyModel
+
+            company = CompanyModel.objects.get(id=company_id)
+            return CompanySettingModel.objects.create(company=company)
+
+    def get_permissions(self):
+        if self.action in ("update", "partial_update"):
+            self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
