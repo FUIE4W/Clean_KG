@@ -61,7 +61,6 @@ router.register(
     viewsets.ChainOfAgreementStageViewSet,
     "chain_of_agreement_stages",
 )
-
 urlpatterns = [
     path("", include(router.urls)),
 ]

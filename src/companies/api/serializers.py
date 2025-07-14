@@ -8,6 +8,7 @@ from companies.models import (
     CompanyModel,
     CompanyNumbersModel,
     CompanyServiceModel,
+    CompanySettingModel,
     CounterPartyModel,
     FaqModel,
     GalleryModel,
@@ -39,12 +40,29 @@ class CompanyNumbersSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(_("Номер компании уже существует."))
 
 
+class CompanySettingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CompanySettingModel
+        fields = (
+            "is_leads",
+            "is_orders",
+            "is_employees",
+            "is_company",
+            "is_widgets",
+            "is_counterparties",
+            "is_memos",
+            "is_tasks",
+            "is_settings",
+        )
+
+
 class CompanySerializer(serializers.ModelSerializer):
     equipment = TagListSerializerField()
     services = serializers.SerializerMethodField()
     is_favorite = serializers.SerializerMethodField()
     company_numbers = serializers.SerializerMethodField()
     city = CitySerializer()
+    settings = CompanySettingSerializer()
 
     class Meta:
         model = CompanyModel
