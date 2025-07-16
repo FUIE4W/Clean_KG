@@ -1,9 +1,11 @@
+import os
 from decimal import Decimal
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django_fsm import FSMField, transition
 
+from app import settings
 from app.models import TimestampedModel
 from companies.choices import UnitChoices
 from notifications.choices import NotificationStatusChoices
@@ -197,72 +199,95 @@ class ReservationModel(TimestampedModel):
         return total_sum
 
     def notification_create(self):
-        contact_person = self.address.contact_persons.first()
+        template_path = os.path.join(
+            settings.BASE_DIR, "reservation", "templates", "reservation", "notification_template.md"
+        )
+
+        with open(template_path, "r", encoding="utf-8") as file:
+            template = file.read()
+
+        address_contact_person = self.address.contact_persons.first()
         if self.address and self.address.contact_persons.exists():
-            contact_person = self.address.contact_persons.first()
+            address_contact_person = self.address.contact_persons.first()
 
         cleaning_datetime = (
             self.date_time_of_cleaning.strftime("%d.%m.%Y %H:%M")
             if self.date_time_of_cleaning
             else "Не указано"
         )
-        message = f"""
-                Обращение №{self.id}
 
-                Название компаний: {self.company.name}
+        client_full_name = f"{self.first_name} {self.last_name}".strip()
+        if not client_full_name and self.user:
+            client_full_name = self.user.get_full_name()
 
-                *Клиент*
-                - Имя: _{self.user.get_full_name()}_
-                - Телефон: _+{self.user.phone}_
+        client_phone = ""
+        if self.phones and len(self.phones) > 0:
+            client_phone = f"{self.phones[0].get('phone', '')}"
+        elif self.user and self.user.phone:
+            client_phone = f"{self.user.phone}"
 
-                *Адрес*
-                - _{self.address.full_address}_
-
-                *Контактное лицо*   
-                - Имя: _{contact_person.contact_person if contact_person else 'Не указано'}_
-                - Телефон: _{contact_person.phone if contact_person else 'Не указано'}_
-
-                *Дата и время уборки*
-                - _{cleaning_datetime}_
-
-                *Объект уборки* 
-                - {self.type_of_room.name}
-
-                *Услуги*
-                """
+        services_list = ""
         total_sum = 0
         if self.reservation_services.exists():
+            emoji_numbers = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
+
             for index, reservation_service in enumerate(self.reservation_services.all(), start=1):
                 total_price = reservation_service.price * reservation_service.cleaning_area
                 total_sum += total_price
 
-                message += f"""
-                {index}. Услуга-{index}
-                - Услуга: _{reservation_service.service_name}_, {reservation_service.price} сом/{dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}
-                - Кол-во: _{reservation_service.cleaning_area} {dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}_
-                - Всего: _{total_price}_ сом
-                """
+                emoji = emoji_numbers[index - 1] if index <= len(emoji_numbers) else f"{index}️⃣"
 
+                services_list += f"""{emoji} *Услуга-{index}*  
+        - Услуга: {reservation_service.service_name}, {reservation_service.price:.2f} сом/{dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}  
+        - Кол-во: {reservation_service.cleaning_area} {dict(UnitChoices.choices).get(reservation_service.unit, reservation_service.unit)}  
+        - Всего: {total_price:.2f} сом  
+        """
+
+        additional_info = ""
         if self.additionally.exists() or self.additional_information:
-            message += f"""
-                    _Дополнительно_
-                    """
-
             if self.additionally.exists():
                 for additional in self.additionally.all():
                     additional_name = additional.name.strip()
-                    message += f"""
-                    - {additional_name}
-                    """
+                    additional_info += f"- {additional_name}  \n"
 
             if self.additional_information:
-                message += f"""
-                    - {self.additional_information}
-                    """
+                additional_info += f"- {self.additional_information}  \n"
 
-        message += f"""
-            - ВСЕГО: К оплате {total_sum} сом
-                """
+        message = template.format(
+            reservation_id=self.id,
+            company_name=self.company.name,
+            cleaning_datetime=cleaning_datetime,
+            client_name=client_full_name,
+            client_phone=client_phone,
+            address_city=(
+                getattr(self.address.city, "name", "") if self.address and self.address.city else ""
+            ),
+            address_street=getattr(self.address, "address", "") if self.address else "",
+            address_house=getattr(self.address, "house_number", "") if self.address else "",
+            address_apartment=(
+                getattr(self.address, "number_of_apartments", "") if self.address else ""
+            ),
+            address_entrance=getattr(self.address, "entrance_number", "") if self.address else "",
+            address_floor=getattr(self.address, "floor", "") if self.address else "",
+            address_intercom_code=(
+                getattr(self.address, "intercom_code", "") if self.address else ""
+            ),
+            contact_person_name=(
+                address_contact_person.contact_person if address_contact_person else "Не указано"
+            ),
+            contact_person_phone=(
+                address_contact_person.phone
+                if address_contact_person and address_contact_person.phone
+                else "Не указано"
+            ),
+            contact_person_status=(
+                self.contact_person.contact_person if self.contact_person else "Не указано"
+            ),
+            room_type=self.type_of_room.name if self.type_of_room else "Не указано",
+            services_list=services_list,
+            additional_info=additional_info,
+            total_amount=f"{total_sum:.2f}",
+        )
 
         NotificationModel.objects.create(
             user=self.company.owner,
