@@ -4,7 +4,6 @@ from django.utils.translation import gettext_lazy as _
 
 from users.models import (
     ActivationCode,
-    AddressContactPersonModel,
     AddressModel,
     ContactPersonModel,
     User,
@@ -53,15 +52,15 @@ class ActivationCodeAdmin(admin.ModelAdmin):
     list_display = ("phone", "code")
 
 
-class AddressContactPersonInline(admin.TabularInline):
-    model = AddressContactPersonModel
+class ContactPersonInline(admin.TabularInline):
+    model = ContactPersonModel
     extra = 1
 
 
 class AddressAdmin(admin.ModelAdmin):
     list_display = ("id", "city", "address", "user")
     list_filter = ("user__contact_persons__first_name", "user__phone")
-    inlines = [AddressContactPersonInline]
+    inlines = [ContactPersonInline]
 
 
 class ContactPersonAdmin(admin.ModelAdmin):
@@ -72,4 +71,3 @@ class ContactPersonAdmin(admin.ModelAdmin):
 admin.site.register(User, CustomUserAdmin)
 admin.site.register(ActivationCode, ActivationCodeAdmin)
 admin.site.register(AddressModel, AddressAdmin)
-admin.site.register(ContactPersonModel, ContactPersonAdmin)

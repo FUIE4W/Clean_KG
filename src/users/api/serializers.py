@@ -7,7 +7,6 @@ from companies.models import CompanyModel, CompanySettingModel
 from directories.api.serializers import CitySerializer
 from users.models import (
     ActivationCode,
-    AddressContactPersonModel,
     AddressModel,
     ContactPersonModel,
     User,

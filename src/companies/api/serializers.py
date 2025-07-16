@@ -383,7 +383,6 @@ class CompanyReservationServiceRetrieveSerializer(serializers.ModelSerializer):
 
 class CompanyReservationRetrieveSerializer(serializers.ModelSerializer):
     company = ReservationCompanySerializer()
-    contact_person = ContactPersonSerializer()
     address = AddressSerializer()
     reservation_services = CompanyReservationServiceRetrieveSerializer(many=True)
     manager = EmployeeSerializer()
@@ -396,7 +395,6 @@ class CompanyReservationRetrieveSerializer(serializers.ModelSerializer):
             "created",
             "modified",
             "company",
-            "contact_person",
             "address",
             "reservation_services",
             "date_time_of_cleaning",
