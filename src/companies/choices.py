@@ -17,6 +17,8 @@ class UnitChoices(models.TextChoices):
     KIT = "kit", _("Комплект")
     LANDING_PLACE = "landing_place", _("Посадочное место")
     PLACE = "place", _("Место")
+    HOUR = "hour", _("Час")
+    HALF_HOUR = "half_hour", _("Полчаса")
 
 
 class WorkingHoursDayChoices(models.TextChoices):
