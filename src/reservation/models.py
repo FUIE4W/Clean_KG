@@ -200,7 +200,7 @@ class ReservationModel(TimestampedModel):
 
     def notification_create(self):
         template_path = os.path.join(
-            settings.BASE_DIR, "reservation", "templates", "reservation", "notification_template.md"
+            settings.BASE_DIR, "templates", "reservation", "notification_template.md"
         )
 
         with open(template_path, "r", encoding="utf-8") as file:
