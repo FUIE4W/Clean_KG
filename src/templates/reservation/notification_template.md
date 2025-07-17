@@ -1,4 +1,3 @@
-```
 💙 **Обращение №{reservation_id}**
 компания: {company_name}
 
@@ -32,4 +31,3 @@
 {additional_info}
 
 💵 **ВСЕГО К ОПЛАТЕ: {total_amount} сом**
-```
