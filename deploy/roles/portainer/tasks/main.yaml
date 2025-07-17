@@ -14,8 +14,8 @@
 # Nginx config for portainer
 - name: Copy nginx configuration file
   ansible.builtin.template:
-    src: portainer.clean.kg.conf.j2
-    dest: /etc/nginx/conf.d/portainer.clean.kg.conf
+    src: portainer.dev.clean.kg.conf.j2
+    dest: /etc/nginx/conf.d/portainer.dev.clean.kg.conf
     owner: root
     group: root
     mode: '0644'

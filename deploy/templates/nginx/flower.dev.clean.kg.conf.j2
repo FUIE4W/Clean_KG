@@ -1,26 +1,19 @@
 server {
     listen 80;
-    server_name api.clean.kg;
+    server_name flower.dev.clean.kg;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name api.clean.kg;
+    server_name flower.dev.clean.kg;
 
     ssl_protocols       TLSv1.1 TLSv1.2;
     ssl_ciphers         HIGH:!aNULL:!MD5;
     ssl_session_cache   shared:SSL:10m;
     ssl_session_timeout 10m;
-    ssl_certificate /etc/letsencrypt/live/api.clean.kg/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/api.clean.kg/privkey.pem; # managed by Certbot
-
-    proxy_read_timeout 300;
-    proxy_connect_timeout 300;
-    proxy_send_timeout 300;
-    send_timeout 300;
-    client_body_timeout 300;
-    client_max_body_size 20M;
+    ssl_certificate /etc/letsencrypt/live/flower.dev.clean.kg/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/flower.dev.clean.kg/privkey.pem; # managed by Certbot
 
     location / {
         proxy_set_header X-Forwarded-Proto $scheme;
@@ -32,14 +25,6 @@ server {
         # proxy_set_header Upgrade $http_upgrade;
         # proxy_set_header Connection "upgrade";
 
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://127.0.0.1:5555;
     }
-
-    location /static {
-        alias /data/static;
-    }
-
-    # location /media {
-    #     alias /data/media;
-    # }
 }

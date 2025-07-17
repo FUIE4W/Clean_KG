@@ -8,8 +8,8 @@
     # Nginx config for flower
     - name: Copy nginx configuration file
       ansible.builtin.template:
-        src: nginx/flower.clean.kg.conf.j2
-        dest: /etc/nginx/conf.d/flower.clean.kg.conf
+        src: nginx/flower.dev.clean.kg.conf.j2
+        dest: /etc/nginx/conf.d/flower.dev.clean.kg.conf
         owner: root
         group: root
         mode: '0644'
@@ -17,8 +17,8 @@
     # Nginx config for API
     - name: Copy nginx configuration file
       ansible.builtin.template:
-        src: nginx/api.clean.kg.conf.j2
-        dest: /etc/nginx/conf.d/api.clean.kg.conf
+        src: nginx/api.v1.clean.kg.conf.j2
+        dest: /etc/nginx/conf.d/api.v1.clean.kg.conf
         owner: root
         group: root
         mode: '0644'
