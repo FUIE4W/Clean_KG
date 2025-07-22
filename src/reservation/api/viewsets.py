@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -15,6 +16,7 @@ from reservation.api import serializers
 from reservation.api.permissions import IsReservationPermission, IsReservationServicePermission
 from reservation.choices import ReservationStateChoices, ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
+from reservation.utils import get_diff
 
 
 class ReservationViewSet(
@@ -45,10 +47,56 @@ class ReservationViewSet(
             type_of_appeal = None
         return serializer.save(user_id=self.request.user.id, type_of_appeal=type_of_appeal)
 
-    def get_permissions(self):
-        if self.action in ("state_service", "route_movement", "state_contact", "state_address"):
-            self.permission_classes = [IsReservationPermission]
-        return super().get_permissions()
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        log_fields = [
+            "state",
+            "status",
+            "date_time_of_cleaning",
+            "regularity",
+            "contact_person_id",
+            "address_id",
+            "payment_method",
+            "additional_information",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "email",
+            "phones",
+        ]
+
+        def serialize_value(value):
+            if value is None:
+                return None
+            elif hasattr(value, 'isoformat'):  # datetime objects
+                return value.isoformat()
+            elif hasattr(value, 'all'):  # QuerySet or Manager
+                return list(value.all().values())
+            elif hasattr(value, '__dict__') and hasattr(value, 'id'):  # Model instances
+                return value.id
+            else:
+                return value
+
+        old_data = {f: serialize_value(getattr(instance, f)) for f in log_fields}
+        updated = serializer.save()
+        new_data = {f: serialize_value(getattr(updated, f)) for f in log_fields}
+
+        diff = {}
+        for f in log_fields:
+            if old_data[f] != new_data[f]:
+                diff[f] = {
+                    "old": old_data[f],
+                    "new": new_data[f],
+                }
+
+        if diff:
+            entry = {"timestamp": timezone.now().isoformat(), **diff}
+            history = updated.changes if updated.changes else []
+            history.append(entry)
+            updated.changes = history
+            updated.save(update_fields=["changes"])
+
+        return updated
 
     @action(methods=["PATCH"], detail=True, url_path="state-service")
     def state_service(self, request, *args, **kwargs):
@@ -57,7 +105,7 @@ class ReservationViewSet(
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        self.perform_update(serializer)
         return self.response(instance, status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
@@ -81,7 +129,7 @@ class ReservationViewSet(
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        self.perform_update(serializer)
         return self.response(instance, status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="state-additionally")
@@ -91,16 +139,16 @@ class ReservationViewSet(
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        self.perform_update(serializer)
         return self.response(instance, status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="state-changes")
     def state_changes(self, request, *args, **kwargs):
         instance = self.get_object()
-        serializer = self.get_serializer(instance, data=request.data)
+        serializer = self.get_serializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return self.response(instance, status.HTTP_200_OK)
+        updated = self.perform_update(serializer)
+        return self.response(updated, status.HTTP_200_OK)
 
 
 class ReservationServiceViewSet(

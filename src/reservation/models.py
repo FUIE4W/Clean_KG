@@ -132,6 +132,11 @@ class ReservationModel(TimestampedModel):
     closed_unsuccessfully_description = models.TextField(
         blank=True, null=True, verbose_name=_("Причина закрытия")
     )
+    changes = models.JSONField(
+        default=list,
+        blank=True,
+        verbose_name=_("История изменений"),
+    )
 
     class Meta:
         verbose_name = _("Бронирование")

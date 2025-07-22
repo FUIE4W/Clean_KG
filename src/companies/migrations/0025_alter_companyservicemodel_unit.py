@@ -6,13 +6,27 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('companies', '0024_companymodel_description_en_and_more'),
+        ("companies", "0024_companymodel_description_en_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='companyservicemodel',
-            name='unit',
-            field=models.CharField(choices=[('unit', 'Единица'), ('piece', 'Штука'), ('m2', 'Квадратный метр'), ('kit', 'Комплект'), ('landing_place', 'Посадочное место'), ('place', 'Место'), ('hour', 'Час'), ('half_hour', 'Полчаса')], default='unit', max_length=255, verbose_name='Единица измерения'),
+            model_name="companyservicemodel",
+            name="unit",
+            field=models.CharField(
+                choices=[
+                    ("unit", "Единица"),
+                    ("piece", "Штука"),
+                    ("m2", "Квадратный метр"),
+                    ("kit", "Комплект"),
+                    ("landing_place", "Посадочное место"),
+                    ("place", "Место"),
+                    ("hour", "Час"),
+                    ("half_hour", "Полчаса"),
+                ],
+                default="unit",
+                max_length=255,
+                verbose_name="Единица измерения",
+            ),
         ),
     ]
