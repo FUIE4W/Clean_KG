@@ -36,7 +36,7 @@ from companies.api.permissions import (
     IsOwnerCompany,
     IsOwnerCompanyChainOfAgreementPermission,
     IsOwnerCompanyNumbers,
-    IsOwnerCompanyOrderPermission,
+    IsOwnerCompanyOrderPermission, IsCounterPartyPermission,
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
@@ -230,8 +230,10 @@ class CounterPartyViewSet(DefaultModelViewSet):
         return serializer.save(company_id=self.kwargs["company_id"])
 
     def get_permissions(self):
-        if self.action in ("create", "update", "partial_update", "destroy", "list", "retrieve"):
+        if self.action in ("create", "update", "partial_update", "destroy"):
             self.permission_classes = [IsOwnerCompany]
+        if self.action in ("list", "retrieve"):
+            self.permission_classes = [IsCounterPartyPermission]
         return super().get_permissions()
 
 
