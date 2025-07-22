@@ -37,8 +37,8 @@ class IsCompanyReservationServicePermission(BasePermission):
 
     def has_permission(self, request, view):
         return (
-            ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
-            == request.user
+                ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
+                == request.user
         )
 
 
@@ -46,8 +46,8 @@ class IsCompanyReservationAddressPermission(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:
         return (
-            ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
-            == request.user
+                ReservationModel.objects.get(pk=view.kwargs["reservation_id"]).company.owner
+                == request.user
         )
 
 
@@ -76,3 +76,13 @@ class IsOwnerChainOfAgreementStagePermission(BasePermission):
 
     def has_permission(self, request, view):
         return CompanyModel.objects.get(id=view.kwargs["company_id"]).owner == request.user
+
+
+class IsCounterPartyPermission(BasePermission):
+
+    def has_object_permission(self, request, view, obj) -> bool:
+        return obj.company.is_employee(request.user) or obj.company.owner == request.user
+
+    def has_permission(self, request, view) -> bool:
+        company = CompanyModel.objects.get(pk=view.kwargs["company_id"])
+        return company.is_employee(request.user) or company.owner == request.user
