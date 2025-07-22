@@ -7,10 +7,19 @@ from reservation.models import ReservationModel
 class IsOwnerCompany(BasePermission):
 
     def has_object_permission(self, request, view, obj) -> bool:
-        return obj.company.owner == request.user
+        return self.has_company_permission(request, obj.company)
 
     def has_permission(self, request, view):
-        return CompanyModel.objects.get(pk=view.kwargs["company_id"]).owner == request.user
+        company = CompanyModel.objects.get(pk=view.kwargs["company_id"])
+        return self.has_company_permission(request, company)
+
+    def has_company_permission(self, request, company):
+        if company.owner == request.user:
+            return True
+
+        if request.method == "GET":
+            return company.employees.filter(user=request.user).exists()
+        return False
 
 
 class IsOwnerCompanyNumbers(BasePermission):

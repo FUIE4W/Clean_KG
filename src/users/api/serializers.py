@@ -5,12 +5,7 @@ from rest_framework.generics import get_object_or_404
 
 from companies.models import CompanyModel, CompanySettingModel
 from directories.api.serializers import CitySerializer
-from users.models import (
-    ActivationCode,
-    AddressModel,
-    ContactPersonModel,
-    User,
-)
+from users.models import ActivationCode, AddressModel, ContactPersonModel, User
 from users.tasks import send_phone_activation_code_task
 
 
