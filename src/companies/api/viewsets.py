@@ -31,12 +31,13 @@ from companies.api.filters import (
 from companies.api.permissions import (
     IsCompanyReservationAddressPermission,
     IsCompanyReservationServicePermission,
+    IsCounterPartyPermission,
     IsOwner,
     IsOwnerChainOfAgreementStagePermission,
     IsOwnerCompany,
     IsOwnerCompanyChainOfAgreementPermission,
     IsOwnerCompanyNumbers,
-    IsOwnerCompanyOrderPermission, IsCounterPartyPermission,
+    IsOwnerCompanyOrderPermission,
 )
 from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (

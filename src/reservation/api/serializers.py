@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from companies.models import CompanyModel
+from employees.models import EmployeeModel
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.api.serializers import AddressSerializer, ContactPersonSerializer
 
@@ -41,6 +42,68 @@ class ReservationSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationModel
         fields = "__all__"
+
+
+class ReservationServiceRetrieveSerializer(serializers.ModelSerializer):
+    service_name = serializers.ReadOnlyField()
+    unit = serializers.ReadOnlyField()
+    price = serializers.ReadOnlyField()
+    category_id = serializers.ReadOnlyField()
+
+    class Meta:
+        model = ReservationServiceModel
+        fields = "__all__"
+
+
+class ReservationEmployeeSerializer(serializers.ModelSerializer):
+    is_favorite = serializers.SerializerMethodField()
+
+    class Meta:
+        model = EmployeeModel
+        fields = ("id", "first_name", "last_name", "avatar", "is_favorite")
+
+    def get_is_favorite(self, obj):
+        request = self.context.get("request")
+        if request and request.user.is_authenticated:
+            return obj.favorited_by.filter(user=request.user).exists()
+        return False
+
+
+class ReservationRetrieveSerializer(serializers.ModelSerializer):
+    company = ReservationCompanySerializer()
+    address = AddressSerializer()
+    reservation_services = ReservationServiceRetrieveSerializer(many=True)
+    manager = ReservationEmployeeSerializer()
+    payment_method = serializers.CharField(source="get_payment_method_display")
+
+    class Meta:
+        model = ReservationModel
+        fields = (
+            "id",
+            "created",
+            "modified",
+            "company",
+            "address",
+            "reservation_services",
+            "date_time_of_cleaning",
+            "first_name",
+            "last_name",
+            "patronymic",
+            "phones",
+            "manager",
+            "payment_method",
+            "type_of_appeal",
+            "order_type",
+            "status",
+            "regularity",
+            "additional_information",
+            "type_of_room",
+            "type_of_room",
+            "additionally",
+            "acceptance",
+            "agreement",
+            "price",
+        )
 
 
 class ReservationStageServiceSerializer(serializers.ModelSerializer):
