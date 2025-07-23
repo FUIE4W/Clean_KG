@@ -33,6 +33,7 @@ class ReservationViewSet(
         "state_address": serializers.ReservationStageAddressSerializer,
         "state_additionally": serializers.ReservationStageAdditionallySerializer,
         "state_changes": serializers.ReservationStateChange,
+        "retrieve": serializers.ReservationRetrieveSerializer,
     }
     permission_classes = [IsAuthenticated]
 
