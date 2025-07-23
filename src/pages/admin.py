@@ -2,7 +2,7 @@ from django.contrib import admin
 from modeltranslation.admin import TranslationAdmin
 
 from app.admin import ModelAdmin
-from pages.models import MainPageModel, SoglasieModel, PrivacyPolicyModel
+from pages.models import MainPageModel, PrivacyPolicyModel, SoglasieModel
 
 
 class MainPageAdmin(ModelAdmin):

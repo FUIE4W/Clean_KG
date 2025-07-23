@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from pages.models import SoglasieModel, PrivacyPolicyModel
+from pages.models import PrivacyPolicyModel, SoglasieModel
 
 
 @register(SoglasieModel)

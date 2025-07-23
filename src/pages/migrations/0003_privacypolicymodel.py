@@ -7,25 +7,57 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('pages', '0002_soglasiemodel'),
+        ("pages", "0002_soglasiemodel"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='PrivacyPolicyModel',
+            name="PrivacyPolicyModel",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('created', models.DateTimeField(auto_now_add=True, db_index=True)),
-                ('modified', models.DateTimeField(blank=True, db_index=True, null=True)),
-                ('text', ckeditor_uploader.fields.RichTextUploadingField(help_text='Текст политики конфиденциальности, который будет отображаться на странице', verbose_name='Текст')),
-                ('text_ru', ckeditor_uploader.fields.RichTextUploadingField(help_text='Текст политики конфиденциальности, который будет отображаться на странице', null=True, verbose_name='Текст')),
-                ('text_ky', ckeditor_uploader.fields.RichTextUploadingField(help_text='Текст политики конфиденциальности, который будет отображаться на странице', null=True, verbose_name='Текст')),
-                ('text_en', ckeditor_uploader.fields.RichTextUploadingField(help_text='Текст политики конфиденциальности, который будет отображаться на странице', null=True, verbose_name='Текст')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True, db_index=True)),
+                ("modified", models.DateTimeField(blank=True, db_index=True, null=True)),
+                (
+                    "text",
+                    ckeditor_uploader.fields.RichTextUploadingField(
+                        help_text="Текст политики конфиденциальности, который будет отображаться на странице",
+                        verbose_name="Текст",
+                    ),
+                ),
+                (
+                    "text_ru",
+                    ckeditor_uploader.fields.RichTextUploadingField(
+                        help_text="Текст политики конфиденциальности, который будет отображаться на странице",
+                        null=True,
+                        verbose_name="Текст",
+                    ),
+                ),
+                (
+                    "text_ky",
+                    ckeditor_uploader.fields.RichTextUploadingField(
+                        help_text="Текст политики конфиденциальности, который будет отображаться на странице",
+                        null=True,
+                        verbose_name="Текст",
+                    ),
+                ),
+                (
+                    "text_en",
+                    ckeditor_uploader.fields.RichTextUploadingField(
+                        help_text="Текст политики конфиденциальности, который будет отображаться на странице",
+                        null=True,
+                        verbose_name="Текст",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Политика конфиденциальности',
-                'verbose_name_plural': 'Политика конфиденциальности',
-                'db_table': 'privacy_policy',
+                "verbose_name": "Политика конфиденциальности",
+                "verbose_name_plural": "Политика конфиденциальности",
+                "db_table": "privacy_policy",
             },
         ),
     ]

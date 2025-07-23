@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from companies.api.serializers import CompanySerializer
-from pages.models import MainPageModel, SoglasieModel, PrivacyPolicyModel
+from pages.models import MainPageModel, PrivacyPolicyModel, SoglasieModel
 
 
 class MainPageSerializer(serializers.ModelSerializer):

@@ -2,7 +2,7 @@ from rest_framework import mixins
 from rest_framework.viewsets import GenericViewSet
 
 from pages.api import serializers
-from pages.models import MainPageModel, SoglasieModel, PrivacyPolicyModel
+from pages.models import MainPageModel, PrivacyPolicyModel, SoglasieModel
 
 
 class MainPageViewSet(mixins.ListModelMixin, GenericViewSet):
