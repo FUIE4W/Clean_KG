@@ -206,9 +206,9 @@ class ReservationModel(TimestampedModel):
         with open(template_path, "r", encoding="utf-8") as file:
             template = file.read()
 
-        address_contact_person = self.address.contact_persons.first()
-        if self.address and self.address.contact_persons.exists():
-            address_contact_person = self.address.contact_persons.first()
+        address_contact_person = self.address.address_contact_persons.first()
+        if self.address and self.address.address_contact_persons.exists():
+            address_contact_person = self.address.address_contact_persons.first()
 
         cleaning_datetime = (
             self.date_time_of_cleaning.strftime("%d.%m.%Y %H:%M")
