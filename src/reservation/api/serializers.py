@@ -44,17 +44,6 @@ class ReservationSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class ReservationServiceRetrieveSerializer(serializers.ModelSerializer):
-    service_name = serializers.ReadOnlyField()
-    unit = serializers.ReadOnlyField()
-    price = serializers.ReadOnlyField()
-    category_id = serializers.ReadOnlyField()
-
-    class Meta:
-        model = ReservationServiceModel
-        fields = "__all__"
-
-
 class ReservationEmployeeSerializer(serializers.ModelSerializer):
     is_favorite = serializers.SerializerMethodField()
 
@@ -72,7 +61,7 @@ class ReservationEmployeeSerializer(serializers.ModelSerializer):
 class ReservationRetrieveSerializer(serializers.ModelSerializer):
     company = ReservationCompanySerializer()
     address = AddressSerializer()
-    reservation_services = ReservationServiceRetrieveSerializer(many=True)
+    reservation_services = ReservationServiceSerializer(many=True)
     manager = ReservationEmployeeSerializer()
     payment_method = serializers.CharField(source="get_payment_method_display")
 

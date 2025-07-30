@@ -211,9 +211,9 @@ class ReservationModel(TimestampedModel):
         with open(template_path, "r", encoding="utf-8") as file:
             template = file.read()
 
-        address_contact_person = self.address.contact_persons.first()
-        if self.address and self.address.contact_persons.exists():
-            address_contact_person = self.address.contact_persons.first()
+        address_contact_person = self.address.address_contact_persons.first()
+        if self.address and self.address.address_contact_persons.exists():
+            address_contact_person = self.address.address_contact_persons.first()
 
         cleaning_datetime = (
             self.date_time_of_cleaning.strftime("%d.%m.%Y %H:%M")
@@ -278,7 +278,7 @@ class ReservationModel(TimestampedModel):
                 getattr(self.address, "intercom_code", "") if self.address else ""
             ),
             contact_person_name=(
-                address_contact_person.contact_person if address_contact_person else "Не указано"
+                address_contact_person.get_full_name() if address_contact_person else "Не указано"
             ),
             contact_person_phone=(
                 address_contact_person.phone
@@ -286,7 +286,7 @@ class ReservationModel(TimestampedModel):
                 else "Не указано"
             ),
             contact_person_status=(
-                self.contact_person.contact_person if self.contact_person else "Не указано"
+                address_contact_person.contact_person if address_contact_person else "Не указано"
             ),
             room_type=self.type_of_room.name if self.type_of_room else "Не указано",
             services_list=services_list,

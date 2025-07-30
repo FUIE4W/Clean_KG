@@ -33,6 +33,7 @@ include(
     "conf/timezone.py",
     "conf/sms.py",
     "conf/caches.py",
+    "conf/ckeditor.py",
 )
 DJANGORESIZED_DEFAULT_FORCE_FORMAT = "WEBP"
 DJANGORESIZED_DEFAULT_QUALITY = 75

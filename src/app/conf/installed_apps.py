@@ -22,6 +22,8 @@ INSTALLED_APPS = [
     "jet",
     "modeltranslation",
     "django_select2",
+    "ckeditor",
+    "ckeditor_uploader",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

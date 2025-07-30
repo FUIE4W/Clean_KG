@@ -238,3 +238,6 @@ class ContactPersonModel(TimestampedModel):
 
     def __str__(self):
         return self.contact_person
+
+    def get_full_name(self):
+        return f"{self.first_name} {self.last_name or ''} {self.middle_name or ''}".strip() if self.first_name else None

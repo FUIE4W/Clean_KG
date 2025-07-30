@@ -11,6 +11,7 @@ urlpatterns = [
     path("jet/", include("jet.urls", "jet")),
     path("select2/", include("django_select2.urls")),
     path("admin/", admin.site.urls),
+    path("ckeditor/", include("ckeditor_uploader.urls")),
     path("api/", include(api)),
 ]
 if settings.DEBUG:
