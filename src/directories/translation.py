@@ -8,7 +8,7 @@ from directories.models import (
     ServicesAdditionalDetailsModel,
     ServicesAdditionalDetailsSelectionModel,
     TypeOfAppealModel,
-    TypeOfRoomModel,
+    TypeOfRoomModel, CityModel,
 )
 
 
@@ -49,4 +49,9 @@ class OrderTypeTranslationOptions(TranslationOptions):
 
 @register(ItemOfExpenditureModel)
 class ItemOfExpenditureTranslationOptions(TranslationOptions):
+    fields = ("name",)
+
+
+@register(CityModel)
+class CityTranslationOptions(TranslationOptions):
     fields = ("name",)
