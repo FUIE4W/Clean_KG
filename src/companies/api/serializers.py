@@ -24,7 +24,7 @@ from orders.models import OrderModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
 from users.api.serializers import AddressSerializer
-from users.models import AddressModel
+from users.models import AddressModel, ContactPersonModel
 
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
@@ -494,6 +494,12 @@ class CompanyReservationAddressUpdateSerializer(serializers.ModelSerializer):
             "intercom_code",
             "additional_information",
         )
+
+
+class CompanyReservationContactPersonUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactPersonModel
+        fields = ("id", "first_name", "last_name", "middle_name", "contact_person", "phone")
 
 
 class CompanyReservationClosedUnsuccessfullySerializer(serializers.ModelSerializer):
