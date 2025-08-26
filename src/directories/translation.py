@@ -2,13 +2,14 @@ from modeltranslation.translator import TranslationOptions, register
 
 from directories.models import (
     CategoryModel,
+    CityModel,
     ItemOfExpenditureModel,
     OrderTypeModel,
     ServiceModel,
     ServicesAdditionalDetailsModel,
     ServicesAdditionalDetailsSelectionModel,
     TypeOfAppealModel,
-    TypeOfRoomModel, CityModel,
+    TypeOfRoomModel,
 )
 
 
