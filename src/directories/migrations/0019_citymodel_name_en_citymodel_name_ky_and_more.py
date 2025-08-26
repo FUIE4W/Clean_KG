@@ -6,23 +6,23 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0018_alter_servicemodel_unit'),
+        ("directories", "0018_alter_servicemodel_unit"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='citymodel',
-            name='name_en',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="citymodel",
+            name="name_en",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='citymodel',
-            name='name_ky',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="citymodel",
+            name="name_ky",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
         migrations.AddField(
-            model_name='citymodel',
-            name='name_ru',
-            field=models.CharField(max_length=1024, null=True, verbose_name='Название'),
+            model_name="citymodel",
+            name="name_ru",
+            field=models.CharField(max_length=1024, null=True, verbose_name="Название"),
         ),
     ]

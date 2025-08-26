@@ -21,10 +21,9 @@ from employees.choices import EmployeeRoleChoices
 from employees.models import EmployeeModel
 from orders.choices import OrderStatusChoices
 from orders.models import OrderModel
-from reservation.api.serializers import ReservationCompanySerializer
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.api.serializers import AddressSerializer, ContactPersonSerializer
+from users.api.serializers import AddressSerializer
 from users.models import AddressModel
 
 
@@ -379,6 +378,24 @@ class CompanyReservationServiceRetrieveSerializer(serializers.ModelSerializer):
     class Meta:
         model = ReservationServiceModel
         fields = "__all__"
+
+
+class ReservationCompanySerializer(serializers.ModelSerializer):
+    company_numbers = CompanyNumbersSerializer(many=True, read_only=True)
+    working_hours = WorkingHoursSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = CompanyModel
+        fields = (
+            "id",
+            "name",
+            "slug",
+            "logo",
+            "phone",
+            "company_numbers",
+            "address",
+            "working_hours",
+        )
 
 
 class CompanyReservationRetrieveSerializer(serializers.ModelSerializer):
