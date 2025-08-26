@@ -11,6 +11,7 @@ urlpatterns = [
     path("pages/", include("pages.urls")),
     path("favorites/", include("favorites.urls")),
     path("reservation/", include("reservation.urls")),
+    path("orders/", include("orders.urls")),
     path("memos", include("memos.urls")),
     path("schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
