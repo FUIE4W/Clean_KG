@@ -50,6 +50,11 @@ router.register(
     viewsets.CompanyReservationAddressViewSet,
     "company_reservation_address",
 )
+router.register(
+    "(?P<company_id>[^/.]+)/reservations/(?P<reservation_id>[^/.]+)/address/(?P<address_id>[^/.]+)/contact-person",
+    viewsets.CompanyReservationContactPersonViewSet,
+    "company_reservation_address_contact_person",
+)
 router.register("(?P<company_id>[^/.]+)/orders", viewsets.CompanyOrderViewSet, "company_order")
 router.register(
     "(?P<company_id>[^/.]+)/chain-of-agreements",

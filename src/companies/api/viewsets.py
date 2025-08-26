@@ -39,7 +39,6 @@ from companies.api.permissions import (
     IsOwnerCompanyNumbers,
     IsOwnerCompanyOrderPermission,
 )
-from companies.api.serializers import CompanyReservationAddressUpdateSerializer
 from companies.models import (
     CompanyModel,
     CompanyNumbersModel,
@@ -56,7 +55,7 @@ from orders.choices import OrderStatusChoices
 from orders.models import OrderModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from users.models import AddressModel
+from users.models import AddressModel, ContactPersonModel
 
 
 class CompanyViewSet(
@@ -327,12 +326,12 @@ class CompanyReservationViewSet(
 
     def get_permissions(self):
         if self.action in (
-            "create",
-            "update",
-            "partial_update",
-            "route_movement",
-            "closed_unsuccessfully",
-            "change_manager",
+                "create",
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
+                "change_manager",
         ):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
@@ -397,13 +396,27 @@ class CompanyReservationServiceViewSet(
 
 class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
     queryset = AddressModel.objects.all()
-    serializer_class = CompanyReservationAddressUpdateSerializer
+    serializer_class = serializers.CompanyReservationAddressUpdateSerializer
     permission_classes = [IsAuthenticated]
 
     def get_permissions(self):
         if self.action in ("update", "partial_update"):
             self.permission_classes = [IsCompanyReservationAddressPermission]
         return super().get_permissions()
+
+
+class CompanyReservationContactPersonViewSet(DefaultCreateModelMixin, UpdateModelMixin, GenericViewSet):
+    queryset = ContactPersonModel.objects.all()
+    serializer_class = serializers.CompanyReservationContactPersonUpdateSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_permissions(self):
+        if self.action in ("update", "partial_update"):
+            self.permission_classes = [IsCompanyReservationAddressPermission]
+        return super().get_permissions()
+
+    def perform_create(self, serializer):
+        return serializer.save(address_id=self.kwargs.get("address_id"))
 
 
 class CompanyOrderViewSet(
@@ -455,10 +468,10 @@ class CompanyOrderViewSet(
 
     def get_permissions(self):
         if self.action in (
-            "update",
-            "partial_update",
-            "route_movement",
-            "closed_unsuccessfully",
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
         ):
             self.permission_classes = [IsOwnerCompanyOrderPermission]
         return super().get_permissions()
