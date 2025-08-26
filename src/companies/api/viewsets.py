@@ -44,7 +44,6 @@ from companies.models import (
     CompanyModel,
     CompanyNumbersModel,
     CompanyServiceModel,
-    CompanySettingModel,
     CounterPartyModel,
     FaqModel,
     GalleryModel,

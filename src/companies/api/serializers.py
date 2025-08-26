@@ -395,7 +395,7 @@ class ReservationCompanySerializer(serializers.ModelSerializer):
             "company_numbers",
             "address",
             "working_hours",
-            "description"
+            "description",
         )
 
 
