@@ -448,19 +448,30 @@ class CompanyOrderViewSet(
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
     def route_movement(self, request, *args, **kwargs):
         instance = self.get_object()
-        if instance.status == OrderStatusChoices.IN_PROCESSING:
-            if len(instance.performers.all()) == 0 and instance.foreman is None:
+        transitions = {
+            OrderStatusChoices.IN_PROCESSING: OrderStatusChoices.TRANSFERRED_BRIGADE,
+            OrderStatusChoices.TRANSFERRED_BRIGADE: OrderStatusChoices.EXECUTION,
+            OrderStatusChoices.EXECUTION: OrderStatusChoices.COMPLETED,
+            OrderStatusChoices.COMPLETED: OrderStatusChoices.SUCCESSFULLY_COMPLETED,
+        }
+
+        current = instance.status
+        if current == OrderStatusChoices.IN_PROCESSING:
+            # Avoid loading all performers; use an existence check.
+            if (not instance.performers.exists()) and instance.foreman is None:
                 raise ValidationError(
                     "A foreman and at least one performer are required to proceed with the order."
                 )
-            instance.status = OrderStatusChoices.TRANSFERRED_BRIGADE
-        elif instance.status == OrderStatusChoices.TRANSFERRED_BRIGADE:
-            instance.status = OrderStatusChoices.EXECUTION
-        elif instance.status == OrderStatusChoices.EXECUTION:
-            instance.status = OrderStatusChoices.COMPLETED
-        elif instance.status == OrderStatusChoices.COMPLETED:
-            instance.status = OrderStatusChoices.SUCCESSFULLY_COMPLETED
-        instance.save()
+
+        next_status = transitions.get(current)
+        if next_status:
+            instance.status = next_status
+            instance.save(update_fields=["status"])
+        else:
+            # Keep current behavior (no-op) but still respond consistently.
+            # No save() needed if nothing changed.
+            pass
+
         return Response(data={"status": instance.status}, status=status.HTTP_200_OK)
 
     @action(methods=["PATCH"], detail=True, url_path="closed-unsuccessfully")
