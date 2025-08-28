@@ -326,12 +326,12 @@ class CompanyReservationViewSet(
 
     def get_permissions(self):
         if self.action in (
-                "create",
-                "update",
-                "partial_update",
-                "route_movement",
-                "closed_unsuccessfully",
-                "change_manager",
+            "create",
+            "update",
+            "partial_update",
+            "route_movement",
+            "closed_unsuccessfully",
+            "change_manager",
         ):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
@@ -405,7 +405,12 @@ class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
         return super().get_permissions()
 
 
-class CompanyReservationContactPersonViewSet(DefaultCreateModelMixin, UpdateModelMixin, GenericViewSet):
+class CompanyReservationContactPersonViewSet(
+    DefaultCreateModelMixin,
+    UpdateModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    GenericViewSet,
+):
     queryset = ContactPersonModel.objects.all()
     serializer_class = serializers.CompanyReservationContactPersonUpdateSerializer
     permission_classes = [IsAuthenticated]
@@ -468,10 +473,10 @@ class CompanyOrderViewSet(
 
     def get_permissions(self):
         if self.action in (
-                "update",
-                "partial_update",
-                "route_movement",
-                "closed_unsuccessfully",
+            "update",
+            "partial_update",
+            "route_movement",
+            "closed_unsuccessfully",
         ):
             self.permission_classes = [IsOwnerCompanyOrderPermission]
         return super().get_permissions()
