@@ -40,7 +40,7 @@ class CategoryAdmin(DraggableMPTTAdmin, TranslationAdmin):
     list_display = ("tree_actions", "name_ru", "name_ky", "name_en")
     search_fields = ("name_ru", "name_ky", "name_en")
     list_display_links = ("name_ru",)
-    prepopulated_fields = {"slug": ("name",)}
+    prepopulated_fields = {"slug": ("name_ru",)}
 
     class Media:
         js = (
@@ -65,6 +65,7 @@ class ServiceAdmin(TranslationAdmin):
         "company_services__company__name",
     )
     ordering = ("name",)
+    prepopulated_fields = {"slug": ("name_ru",)}
 
     class Media:
         js = (
