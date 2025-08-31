@@ -20,7 +20,7 @@ from directories.models import (
 class CitySerializer(serializers.ModelSerializer):
     class Meta:
         model = CityModel
-        fields = ("id", "name", "name_ru", "name_ky", "name_en")
+        fields = ("id", "name", "name_ru", "name_ky", "name_en", "slug")
 
 
 class CategorySerializer(serializers.ModelSerializer):
