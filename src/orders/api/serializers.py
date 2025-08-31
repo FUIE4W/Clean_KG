@@ -84,6 +84,7 @@ class UserReservationServiceRetrieveSerializer(serializers.ModelSerializer):
     unit = serializers.ReadOnlyField()
     price = serializers.ReadOnlyField()
     category_id = serializers.ReadOnlyField()
+    service_slug = serializers.ReadOnlyField()
 
     class Meta:
         model = ReservationServiceModel
