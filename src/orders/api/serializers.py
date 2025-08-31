@@ -6,7 +6,9 @@ from companies.models import CompanyModel, CompanyNumbersModel, WorkingHoursMode
 from employees.models import EmployeeModel
 from orders.models import OrderModel
 from reservation.models import ReservationModel, ReservationServiceModel
+from reviews.models import ReviewModel
 from users.api.serializers import AddressSerializer
+from users.models import User
 
 
 class UserReservationListServiceSerializer(serializers.ModelSerializer):
@@ -142,11 +144,40 @@ class UserReservationRetrieveSerializer(serializers.ModelSerializer):
         )
 
 
+class UserOrderReviewUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+            "telegram",
+            "avatar",
+            "role",
+            "patronymic",
+            "inn",
+            "date_of_birth",
+            "whatsapp",
+        )
+
+
+class UserOrderReviewSerializer(serializers.ModelSerializer):
+    user = UserOrderReviewUserSerializer()
+
+    class Meta:
+        model = ReviewModel
+        fields = ("id", "user", "rating", "comment")
+
+
 class UserOrderRetrieveSerializer(serializers.ModelSerializer):
     reservation = UserReservationRetrieveSerializer()
     foreman = UserEmployeeSerializer()
     performers = UserEmployeeSerializer(many=True)
+    review = UserOrderReviewSerializer()
 
     class Meta:
         model = OrderModel
-        fields = ("id", "reservation", "status", "foreman", "performers")
+        fields = ("id", "reservation", "status", "foreman", "performers", "review")

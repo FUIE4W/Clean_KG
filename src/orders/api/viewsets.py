@@ -20,4 +20,8 @@ class OrderUserViewSet(
     }
 
     def get_queryset(self):
-        return OrderModel.objects.filter(reservation__user_id=self.request.user.id)
+        return (
+            OrderModel.objects.select_related("reservation", "foreman")
+            .prefetch_related("performers")
+            .filter(reservation__user_id=self.request.user.id)
+        )
