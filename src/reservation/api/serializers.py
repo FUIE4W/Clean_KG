@@ -42,6 +42,7 @@ class ReservationServiceSerializer(serializers.ModelSerializer):
             "name_ru": obj.service.service.name_ru,
             "name_ky": obj.service.service.name_ky,
             "name_en": obj.service.service.name_en,
+            "slug": obj.service.service.slug,
         }
 
 
