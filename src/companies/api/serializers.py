@@ -309,7 +309,7 @@ class CompanyCategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CategoryModel
-        fields = ("id", "typeof_rooms", "name_ru", "name_ky", "name_en", "icon")
+        fields = ("id", "typeof_rooms", "name_ru", "name_ky", "name_en", "icon", "slug")
 
 
 class FaqSerializer(serializers.ModelSerializer):
