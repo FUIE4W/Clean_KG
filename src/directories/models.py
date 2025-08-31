@@ -45,6 +45,7 @@ class CategoryModel(MPTTModel, TimestampedModel):
         TypeOfRoomModel, related_name="categories", verbose_name=_("Тип помещения"), blank=True
     )
     additionally = models.BooleanField(default=False, verbose_name=_("Дополнительно"))
+    slug = models.SlugField(max_length=255, verbose_name=_("Слаг"), unique=True)
 
     class Meta:
         verbose_name = _("Категория")
