@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0026_auto_20250901_0134'),
+        ("directories", "0026_auto_20250901_0134"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='servicemodel',
-            name='slug',
-            field=models.SlugField(max_length=255, unique=True, verbose_name='Слаг'),
+            model_name="servicemodel",
+            name="slug",
+            field=models.SlugField(max_length=255, unique=True, verbose_name="Слаг"),
         ),
     ]

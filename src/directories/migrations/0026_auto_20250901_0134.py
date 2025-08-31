@@ -20,7 +20,7 @@ def populate_slugs(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('directories', '0025_servicemodel_slug'),
+        ("directories", "0025_servicemodel_slug"),
     ]
 
     operations = [
