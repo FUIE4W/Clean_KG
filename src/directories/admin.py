@@ -22,7 +22,8 @@ class CityAdmin(TranslationAdmin):
     list_display = ("name_ru", "name_ky", "name_en")
     search_fields = ("name_ru", "name_ky", "name_en")
     ordering = ("name",)
-    fieldsets = ((None, {"fields": ("name",)}),)
+    fieldsets = ((None, {"fields": ("name", "slug")}),)
+    prepopulated_fields = {"slug": ("name",)}
 
     class Media:
         js = (

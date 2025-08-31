@@ -12,6 +12,7 @@ from directories.validate import validate_svg
 
 class CityModel(TimestampedModel):
     name = models.CharField(verbose_name=_("Название"), max_length=1024)
+    slug = models.SlugField(max_length=255, verbose_name=_("Слаг"), unique=True)
 
     class Meta:
         verbose_name = _("Город")
