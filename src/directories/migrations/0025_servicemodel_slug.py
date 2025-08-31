@@ -6,14 +6,14 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('directories', '0024_alter_categorymodel_slug'),
+        ("directories", "0024_alter_categorymodel_slug"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='servicemodel',
-            name='slug',
-            field=models.SlugField(default='', max_length=255, verbose_name='Слаг'),
+            model_name="servicemodel",
+            name="slug",
+            field=models.SlugField(default="", max_length=255, verbose_name="Слаг"),
             preserve_default=False,
         ),
     ]
