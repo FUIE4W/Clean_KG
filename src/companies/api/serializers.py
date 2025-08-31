@@ -23,8 +23,9 @@ from orders.choices import OrderStatusChoices
 from orders.models import OrderModel
 from reservation.choices import ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
+from reviews.models import ReviewModel
 from users.api.serializers import AddressSerializer
-from users.models import AddressModel, ContactPersonModel
+from users.models import AddressModel, ContactPersonModel, User
 
 
 class CompanyNumbersSerializer(serializers.ModelSerializer):
@@ -62,6 +63,9 @@ class CompanySerializer(serializers.ModelSerializer):
     company_numbers = serializers.SerializerMethodField()
     city = CitySerializer()
     settings = CompanySettingSerializer()
+    avg_rating = serializers.FloatField(read_only=True)
+    reviews_count = serializers.IntegerField(read_only=True)
+    orders_count = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = CompanyModel
@@ -548,14 +552,43 @@ class CompanyOrderListSerializer(serializers.ModelSerializer):
         fields = ("id", "reservation", "status")
 
 
+class CompanyOrderReviewUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "phone",
+            "telegram",
+            "avatar",
+            "role",
+            "patronymic",
+            "inn",
+            "date_of_birth",
+            "whatsapp",
+        )
+
+
+class CompanyOrderReviewSerializer(serializers.ModelSerializer):
+    user = CompanyOrderReviewUserSerializer()
+
+    class Meta:
+        model = ReviewModel
+        fields = ("id", "user", "rating", "comment")
+
+
 class CompanyOrderRetrieveSerializer(serializers.ModelSerializer):
     reservation = CompanyReservationRetrieveSerializer()
     foreman = EmployeeSerializer()
     performers = EmployeeSerializer(many=True)
+    review = CompanyOrderReviewSerializer()
 
     class Meta:
         model = OrderModel
-        fields = ("id", "reservation", "status", "foreman", "performers")
+        fields = ("id", "reservation", "status", "foreman", "performers", "review")
 
 
 class CompanyOrderUpdateSerializer(serializers.ModelSerializer):

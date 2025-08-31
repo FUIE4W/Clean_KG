@@ -1,11 +1,11 @@
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.db.models import Case, IntegerField, Q, Value, When
+from django.db.models import Avg, Case, Count, IntegerField, Q, Value, When
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, status
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.exceptions import ValidationError as DRFValidationError
-from rest_framework.filters import SearchFilter
+from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.mixins import CreateModelMixin, UpdateModelMixin
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -67,8 +67,9 @@ class CompanyViewSet(
 ):
     queryset = CompanyModel.objects.all()
     serializer_class = serializers.CompanySerializer
-    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     search_fields = ["name"]
+    ordering_fields = ["avg_rating", "reviews_count", "certified_company"]
     filterset_class = CompanyFilter
     lookup_field = "slug"
 
@@ -83,6 +84,36 @@ class CompanyViewSet(
         if self.action in ("update", "partial_update"):
             self.permission_classes = [IsOwner]
         return super().get_permissions()
+
+    def get_queryset(self):
+        """
+        Returns a queryset of companies with optimized statistics annotations.
+
+        Annotations:
+        - avg_rating: Average rating from order reviews
+        - reviews_count: Total number of unique reviews
+        - orders_count: Total number of unique orders
+        """
+        return (
+            CompanyModel.objects.select_related("city", "settings")  # Optimize related field access
+            .prefetch_related("equipment")  # Optimize M2M field access
+            .annotate(
+                avg_rating=Avg(
+                    "reservations__orders__review__rating",
+                    filter=Q(reservations__orders__review__isnull=False),
+                ),
+                reviews_count=Count(
+                    "reservations__orders__review",
+                    distinct=True,
+                    filter=Q(reservations__orders__review__isnull=False),
+                ),
+                orders_count=Count(
+                    "reservations__orders",
+                    distinct=True,
+                    filter=Q(reservations__orders__isnull=False),
+                ),
+            )
+        )
 
 
 class FaqViewSet(DefaultModelViewSet):
@@ -443,7 +474,11 @@ class CompanyOrderViewSet(
     filterset_class = CompanyOrderModelFilter
 
     def get_queryset(self):
-        return OrderModel.objects.filter(reservation__company_id=self.kwargs["company_id"])
+        return (
+            OrderModel.objects.select_related("reservation", "foreman", "review")
+            .prefetch_related("performers")
+            .filter(reservation__company_id=self.kwargs["company_id"])
+        )
 
     @action(methods=["PATCH"], detail=True, url_path="route-movement")
     def route_movement(self, request, *args, **kwargs):
