@@ -181,3 +181,27 @@ class UserOrderRetrieveSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderModel
         fields = ("id", "reservation", "status", "foreman", "performers", "review")
+
+
+class ReviewOrderUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ReviewModel
+        fields = ("id", "rating", "comment")
+
+    def validate(self, attrs):
+        request = self.context.get("request")
+        order_id = self.context.get("order_id")
+
+        belong = OrderModel.objects.filter(
+            id=order_id, reservation__user_id=request.user.id
+        ).exists()
+        if not belong:
+            raise serializers.ValidationError("You do not have permission to create this order.")
+
+        return attrs
+
+    def create(self, validated_data):
+        try:
+            return ReviewModel.objects.create(**validated_data)
+        except IntegrityError:
+            raise serializers.ValidationError(_("Отзыв с таким Заказ уже существует."))
