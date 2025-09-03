@@ -18,6 +18,7 @@ from reservation.choices import (
     ReservationStatusChoices,
 )
 from reservation.utils import escape_markdown
+from users.models import User
 
 
 class ReservationModel(TimestampedModel):
@@ -154,6 +155,14 @@ class ReservationModel(TimestampedModel):
                     }
                 ]
                 self.save()
+        if not is_new:
+            if self.phones and self.user is not None:
+                User.objects.create_user(
+                    phone=self.phones[0]["phone"],
+                    email=self.email,
+                    first_name=self.first_name,
+                    last_name=self.last_name,
+                )
 
     @transition(
         field=state,
