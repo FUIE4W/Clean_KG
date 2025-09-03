@@ -425,7 +425,12 @@ class CompanyReservationServiceViewSet(
         return super().get_permissions()
 
 
-class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
+class CompanyReservationAddressViewSet(
+    DefaultCreateModelMixin,
+    UpdateModelMixin,
+    ResponseWithRetrieveSerializerMixin,
+    GenericViewSet,
+):
     queryset = AddressModel.objects.all()
     serializer_class = serializers.CompanyReservationAddressUpdateSerializer
     permission_classes = [IsAuthenticated]
@@ -434,6 +439,10 @@ class CompanyReservationAddressViewSet(UpdateModelMixin, GenericViewSet):
         if self.action in ("update", "partial_update"):
             self.permission_classes = [IsCompanyReservationAddressPermission]
         return super().get_permissions()
+
+    def perform_create(self, serializer):
+        user = ReservationModel.objects.get(id=self.kwargs.get("reservation_id"))
+        return serializer.save(user_id=user.user.id)
 
 
 class CompanyReservationContactPersonViewSet(
