@@ -46,6 +46,7 @@ class CategoryModel(MPTTModel, TimestampedModel):
     )
     additionally = models.BooleanField(default=False, verbose_name=_("Дополнительно"))
     slug = models.SlugField(max_length=255, verbose_name=_("Слаг"), unique=True)
+    description = models.TextField(null=True, blank=True, verbose_name=_("Описание"))
 
     class Meta:
         verbose_name = _("Категория")

@@ -15,7 +15,7 @@ from directories.models import (
 
 @register(CategoryModel)
 class CategoryTranslationOptions(TranslationOptions):
-    fields = ("name",)
+    fields = ("name", "description")
 
 
 @register(ServiceModel)
