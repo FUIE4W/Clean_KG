@@ -78,6 +78,7 @@ class ServiceModel(TimestampedModel):
         TypeOfRoomModel, related_name="services", verbose_name=_("Тип помещения"), blank=True
     )
     slug = models.SlugField(max_length=255, verbose_name=_("Слаг"), unique=True)
+    description = models.TextField(null=True, blank=True, verbose_name=_("Описание"))
 
     class Meta:
         verbose_name = _("Услуга")
