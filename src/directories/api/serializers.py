@@ -28,8 +28,19 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CategoryModel
-        fields = ("id", "name_ru", "name_ky", "name_en", "icon", "children", "additionally", "slug", "description_ru",
-                  "description_ky", "description_en")
+        fields = (
+            "id",
+            "name_ru",
+            "name_ky",
+            "name_en",
+            "icon",
+            "children",
+            "additionally",
+            "slug",
+            "description_ru",
+            "description_ky",
+            "description_en",
+        )
 
 
 class ServiceSerializer(serializers.ModelSerializer):
@@ -116,8 +127,18 @@ class ServicesAdditionalDetailsSerializer(serializers.ModelSerializer):
 class CategoriesAllSerializer(serializers.ModelSerializer):
     class Meta:
         model = CategoryModel
-        fields = ("id", "name_ru", "name_ky", "name_en", "icon", "additionally", "slug", "description_ru",
-                  "description_ky", "description_en")
+        fields = (
+            "id",
+            "name_ru",
+            "name_ky",
+            "name_en",
+            "icon",
+            "additionally",
+            "slug",
+            "description_ru",
+            "description_ky",
+            "description_en",
+        )
 
 
 class TypeOfAppealSerializer(serializers.ModelSerializer):
