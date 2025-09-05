@@ -313,7 +313,8 @@ class CompanyCategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CategoryModel
-        fields = ("id", "typeof_rooms", "name_ru", "name_ky", "name_en", "icon", "slug")
+        fields = ("id", "typeof_rooms", "name_ru", "name_ky", "name_en", "icon", "slug", "description_ru",
+                  "description_ky", "description_en")
 
 
 class FaqSerializer(serializers.ModelSerializer):
@@ -780,10 +781,10 @@ class ChainOfAgreementStageCreateUpdateSerializer(serializers.ModelSerializer):
                 {"amount": _("Нельзя указывать сумму для первого этапа согласования.")}
             )
         if (
-            self.instance
-            and self.instance.order == 2
-            and not self.instance.amount
-            and not attrs.get("amount")
+                self.instance
+                and self.instance.order == 2
+                and not self.instance.amount
+                and not attrs.get("amount")
         ):
             raise serializers.ValidationError(
                 {"amount": _("Необходимо указать сумму для второго этапа согласования.")}
