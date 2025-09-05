@@ -46,7 +46,18 @@ class CategorySerializer(serializers.ModelSerializer):
 class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = ServiceModel
-        fields = ("id", "name_ru", "name_ky", "name_en", "icon", "unit", "slug")
+        fields = (
+            "id",
+            "name_ru",
+            "name_ky",
+            "name_en",
+            "icon",
+            "unit",
+            "slug",
+            "description_ru",
+            "description_ky",
+            "description_en",
+        )
 
 
 class ServiceAllSerializer(serializers.ModelSerializer):
@@ -66,6 +77,9 @@ class ServiceAllSerializer(serializers.ModelSerializer):
             "max_price",
             "category_id",
             "slug",
+            "description_ru",
+            "description_ky",
+            "description_en",
         )
 
     def get_min_price(self, obj):

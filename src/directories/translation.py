@@ -20,7 +20,7 @@ class CategoryTranslationOptions(TranslationOptions):
 
 @register(ServiceModel)
 class ServiceTranslationOptions(TranslationOptions):
-    fields = ("name",)
+    fields = ("name", "description")
 
 
 @register(TypeOfRoomModel)
