@@ -357,12 +357,12 @@ class CompanyReservationViewSet(
 
     def get_permissions(self):
         if self.action in (
-            "create",
-            "update",
-            "partial_update",
-            "route_movement",
-            "closed_unsuccessfully",
-            "change_manager",
+                "create",
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
+                "change_manager",
         ):
             self.permission_classes = [IsOwnerCompany]
         return super().get_permissions()
@@ -442,7 +442,12 @@ class CompanyReservationAddressViewSet(
 
     def perform_create(self, serializer):
         user = ReservationModel.objects.get(id=self.kwargs.get("reservation_id"))
-        return serializer.save(user_id=user.user.id)
+        if user.user:
+            return serializer.save(user_id=user.user.id)
+        else:
+            raise ValidationError(
+                detail="There is no user in this booking",
+            )
 
 
 class CompanyReservationContactPersonViewSet(
@@ -528,10 +533,10 @@ class CompanyOrderViewSet(
 
     def get_permissions(self):
         if self.action in (
-            "update",
-            "partial_update",
-            "route_movement",
-            "closed_unsuccessfully",
+                "update",
+                "partial_update",
+                "route_movement",
+                "closed_unsuccessfully",
         ):
             self.permission_classes = [IsOwnerCompanyOrderPermission]
         return super().get_permissions()
