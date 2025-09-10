@@ -13,6 +13,7 @@ INSTALLED_APPS = [
     "chain_of_agreement",
     "memos",
     "reviews",
+    "blogs",
     "rest_framework",
     "django_filters",
     "drf_spectacular",
