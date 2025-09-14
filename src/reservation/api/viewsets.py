@@ -16,7 +16,7 @@ from reservation.api import serializers
 from reservation.api.permissions import IsReservationPermission, IsReservationServicePermission
 from reservation.choices import ReservationStateChoices, ReservationStatusChoices
 from reservation.models import ReservationModel, ReservationServiceModel
-from reservation.service import LoginReservationService
+from reservation.service import LoginReservationService, ReservationServiceLogService
 from reservation.utils import get_diff
 
 
@@ -53,7 +53,8 @@ class ReservationViewSet(
     def state_service(self, request, *args, **kwargs):
         instance = self.get_object()
         if instance.state != ReservationStateChoices.SERVICE:
-            raise ValidationError("Invalid state")
+            instance.state = ReservationStateChoices.SERVICE
+            instance.save(update_fields=["state"])
         serializer = self.get_serializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         updated = LoginReservationService.perform_update(instance, serializer, user=request.user)
@@ -76,7 +77,7 @@ class ReservationViewSet(
     @action(methods=["PATCH"], detail=True, url_path="state-address")
     def state_address(self, request, *args, **kwargs):
         instance = self.get_object()
-        if instance.state != ReservationStateChoices.ADDRESS:
+        if instance.state not in [ReservationStateChoices.ADDRESS, ReservationStateChoices.SERVICE,ReservationStateChoices.CONTACT,]:
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
@@ -86,7 +87,12 @@ class ReservationViewSet(
     @action(methods=["PATCH"], detail=True, url_path="state-additionally")
     def state_additionally(self, request, *args, **kwargs):
         instance = self.get_object()
-        if instance.state != ReservationStateChoices.ADDITIONALLY:
+        if instance.state not in [
+            ReservationStateChoices.ADDITIONALLY,
+            ReservationStateChoices.ADDRESS,
+            ReservationStateChoices.SERVICE,
+            ReservationStateChoices.CONTACT,
+        ]:
             raise ValidationError("Invalid state")
         serializer = self.get_serializer(instance, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
@@ -124,6 +130,10 @@ class ReservationServiceViewSet(
 
     def perform_create(self, serializer):
         return serializer.save(reservation_id=self.kwargs.get("reservation_id"))
+
+    def perform_update(self, serializer):
+        instance = self.get_object()
+        return ReservationServiceLogService.perform_update(instance, serializer, user=self.request.user)
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):

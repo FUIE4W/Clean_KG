@@ -110,6 +110,7 @@ class ReservationRetrieveSerializer(serializers.ModelSerializer):
             "acceptance",
             "agreement",
             "price",
+            "changes",
         )
 
 
